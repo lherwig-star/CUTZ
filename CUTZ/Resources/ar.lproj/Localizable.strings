@@ -1,0 +1,376 @@
+/*
+   CUTZ — العربية (Arabisch)
+
+   Der Schlüssel links ist der deutsche Ausgangstext, übersetzt wird
+   nur die rechte Seite. Siehe de.lproj/Localizable.strings.
+
+   ── Hinweise für später ───────────────────────────────────
+
+   Arabisch läuft von rechts nach links. iOS dreht das Layout dafür
+   automatisch um, sobald diese Sprache aktiv ist — dafür muss im Code
+   `leading`/`trailing` stehen statt `left`/`right`. Das ist im Projekt
+   überall so gemacht, und die Pfeilsymbole heißen `chevron.forward`
+   bzw. `chevron.backward` statt `.right`/`.left`, damit sie mitdrehen.
+
+   Diese Übersetzung ist als Hocharabisch (MSA) gehalten. Vor einer
+   Veröffentlichung sollte ein Muttersprachler drübersehen — vor allem
+   bei der Anrede: Im Deutschen duzen wir, das lässt sich nicht
+   eins zu eins übertragen.
+*/
+
+/* ── Wochentage, kurz ── */
+"weekday.short.sunday" = "أحد";
+"weekday.short.monday" = "إثن";
+"weekday.short.tuesday" = "ثلا";
+"weekday.short.wednesday" = "أرب";
+"weekday.short.thursday" = "خمي";
+"weekday.short.friday" = "جمع";
+"weekday.short.saturday" = "سبت";
+
+/* ── Wochentage, ausgeschrieben ── */
+"weekday.long.sunday" = "الأحد";
+"weekday.long.monday" = "الإثنين";
+"weekday.long.tuesday" = "الثلاثاء";
+"weekday.long.wednesday" = "الأربعاء";
+"weekday.long.thursday" = "الخميس";
+"weekday.long.friday" = "الجمعة";
+"weekday.long.saturday" = "السبت";
+
+/* ── Verfügbarkeit ── */
+"availability.today" = "اليوم %@";
+"availability.tomorrow" = "غدًا %@";
+"availability.weekday" = "%1$@ %2$@";
+"availability.date" = "%1$@ %2$@";
+"availability.long.today" = "اليوم · %@";
+"availability.long.tomorrow" = "غدًا · %@";
+"availability.long.date" = "%1$@، %2$@ · %3$@";
+
+/* Tag vor Monat, mit Schrägstrich. */
+"date.dayMonth" = "%1$@/%2$@";
+
+/* ── Öffnungszeiten ── */
+"opening.openUntil" = "مفتوح الآن · حتى %@";
+"opening.closedUntil" = "مغلق · يفتح %1$@ %2$@";
+"opening.closedIndefinitely" = "مغلق حاليًا";
+"opening.today" = "اليوم";
+"opening.tomorrow" = "غدًا";
+"geschlossen" = "مغلق";
+
+/* ── Entfernung, Preis, Dauer ── */
+"distance.meters" = "%lld م";
+"distance.kilometers" = "%@ كم";
+"price.short" = "%lld €";
+"price.from" = "ابتداءً من %@";
+"service.duration" = "%lld د.";
+"duration.minutes" = "%lld دقيقة";
+
+/* ── Tab-Leiste ── */
+"Favoriten" = "المفضلة";
+"Entdecken" = "استكشف";
+"Termine" = "المواعيد";
+
+/* ── Entdecken ── */
+"Barber oder Ort suchen" = "ابحث عن حلاق أو مكان";
+"Suchen" = "بحث";
+"Profil" = "الملف الشخصي";
+"Sofort" = "فورًا";
+"Filter" = "تصفية";
+"Nur sofort verfügbare Termine" = "المواعيد المتاحة فورًا فقط";
+"Kein Barber passt zu deinen Filtern." = "لا يوجد حلاق يطابق عوامل التصفية.";
+"Gerade ist nirgendwo kurzfristig etwas frei. Schalte „Sofort“ aus, um spätere Termine zu sehen." = "لا يوجد موعد متاح في وقت قريب. أوقف «فورًا» لعرض مواعيد لاحقة.";
+"%lld Barber" = "%lld حلاق";
+
+/* ── Barber-Karte ── */
+"%@ verfügbar" = "متاح %@";
+"Zurzeit kein freier Termin" = "لا يوجد موعد متاح";
+"· %lld Bewertungen" = "· %lld تقييمًا";
+"Zu Favoriten hinzufügen" = "إضافة إلى المفضلة";
+"Aus Favoriten entfernen" = "إزالة من المفضلة";
+
+/* ── Filter ── */
+"Zurücksetzen" = "إعادة تعيين";
+"Abbrechen" = "إلغاء";
+"Wann?" = "متى؟";
+"Service" = "الخدمة";
+"Entfernung" = "المسافة";
+"Preis" = "السعر";
+"Bewertung" = "التقييم";
+"Sortieren nach" = "الترتيب حسب";
+"Nur sofort verfügbar" = "المتاح فورًا فقط";
+"Egal" = "الكل";
+"Heute" = "اليوم";
+"Morgen" = "غدًا";
+"Diese Woche" = "هذا الأسبوع";
+"Empfohlen" = "موصى به";
+"filter.upToDistance" = "حتى %lld كم";
+"filter.upToPrice" = "حتى %lld €";
+"filter.fromRating" = "%@ ★ فأعلى";
+"filter.showOne" = "عرض حلاق واحد";
+"filter.showMany" = "عرض %lld حلاق";
+
+/* ── Leistungsarten — Fachbegriffe, im Arabischen ebenfalls üblich ── */
+"Haircut" = "قص الشعر";
+"Skin Fade" = "سكِن فيد";
+"Hair + Beard" = "شعر + لحية";
+"Beard" = "لحية";
+
+/* ── Suche ── */
+"Suche" = "البحث";
+"Fertig" = "تم";
+"Eingabe löschen" = "مسح النص";
+"Suche nach einem Barber, Salon oder Ort." = "ابحث عن حلاق أو صالون أو مكان.";
+
+/* ── Favoriten ── */
+"Noch keine Favoriten" = "لا توجد مفضلات بعد";
+"Tippe bei einem Barber auf das Herz, dann findest du ihn hier wieder." = "اضغط على القلب لدى أي حلاق وستجده هنا.";
+
+/* ── Shop-Profil ── */
+"Team" = "الفريق";
+"Arbeiten" = "الأعمال";
+"Services & Preise" = "الخدمات والأسعار";
+"Standort" = "الموقع";
+"Navigation" = "الاتجاهات";
+"Anrufen" = "اتصال";
+"Termin buchen" = "احجز موعدًا";
+"Schließen" = "إغلاق";
+
+/* ── Bewertungen ── */
+"Bewertungen" = "التقييمات";
+"Noch keine Bewertungen." = "لا توجد تقييمات بعد.";
+"Keine Bewertung passt zu diesem Filter." = "لا يوجد تقييم يطابق هذه التصفية.";
+"%lld von %lld Bewertungen" = "%1$lld من %2$lld تقييمًا";
+"%lld Bewertungen" = "%lld تقييمًا";
+"Sortieren" = "ترتيب";
+"Filtern" = "تصفية";
+"Sortieren und filtern" = "الترتيب والتصفية";
+"Bewertungen sortieren und filtern" = "ترتيب وتصفية التقييمات";
+"Alle" = "الكل";
+"Ab 3 Sternen" = "3 نجوم فأعلى";
+"Ab 4 Sternen" = "4 نجوم فأعلى";
+"Nur 5 Sterne" = "5 نجوم فقط";
+"Neueste zuerst" = "الأحدث أولًا";
+"Beste zuerst" = "الأفضل أولًا";
+"Schlechteste zuerst" = "الأسوأ أولًا";
+
+/* ── Buchungsablauf ── */
+"Was möchtest du?" = "ماذا تريد؟";
+"Wer soll dich schneiden?" = "من سيقص شعرك؟";
+"Wann passt es dir?" = "ما الوقت المناسب لك؟";
+"Passt alles?" = "هل كل شيء صحيح؟";
+"Schnellster Termin" = "أقرب موعد";
+"Egal welcher Barber" = "أي حلاق";
+"Oder direkt jemanden wählen" = "أو اختر شخصًا مباشرة";
+"Zurück" = "رجوع";
+"Weiter" = "متابعة";
+"Service wählen" = "اختر خدمة";
+"Uhrzeit wählen" = "اختر وقتًا";
+"booking.continueAt" = "متابعة · %@";
+"booking.confirmWithPrice" = "احجز موعدًا · %@";
+"booking.withEmployee" = "مع %@";
+"Der Shop hat an diesem Tag geschlossen." = "الصالون مغلق في هذا اليوم.";
+"An diesem Tag sind keine Termine mehr frei." = "لا توجد مواعيد متاحة في هذا اليوم.";
+"Barber" = "الحلاق";
+"Termin" = "الموعد";
+"Gesamt" = "الإجمالي";
+"Antippen, um %@ zu ändern" = "اضغط لتغيير %@";
+
+/* ── Bestätigung ── */
+"Termin gebucht" = "تم حجز الموعد";
+"In deinen Kalender eingetragen" = "تمت الإضافة إلى تقويمك";
+"Nicht im Kalender gespeichert" = "لم يُحفظ في التقويم";
+"Navigation starten" = "ابدأ الاتجاهات";
+
+/* ── Terminübersicht ── */
+"Nächster Termin" = "الموعد القادم";
+"Weitere Termine" = "مواعيد أخرى";
+"Vergangen" = "السابقة";
+"Noch keine Termine" = "لا توجد مواعيد بعد";
+"Such dir unter Entdecken einen Barber und buche deinen ersten Termin." = "ابحث عن حلاق في «استكشف» واحجز موعدك الأول.";
+"Umbuchen" = "تغيير الموعد";
+"Stornieren" = "إلغاء";
+"Erneut buchen" = "احجز مرة أخرى";
+"Termin stornieren?" = "إلغاء الموعد؟";
+"Termin stornieren" = "إلغاء الموعد";
+"Behalten" = "الاحتفاظ به";
+"· Abgesagt" = "· ملغى";
+"%@ bei %@\nam %@" = "%1$@ لدى %2$@\nفي %3$@";
+
+/* ── Profil ── */
+"Noch nicht angemeldet" = "لم تسجّل الدخول بعد";
+"Mit einem Konto siehst du deine Termine auf allen Geräten." = "بحساب واحد ترى مواعيدك على جميع أجهزتك.";
+"Anmelden" = "تسجيل الدخول";
+"Account" = "الحساب";
+"Name" = "الاسم";
+"E-Mail" = "البريد الإلكتروني";
+"Telefon" = "الهاتف";
+"Einstellungen" = "الإعدادات";
+"Benachrichtigungen" = "الإشعارات";
+"Sprache" = "اللغة";
+"Systemsprache" = "لغة النظام";
+"Standort in den iOS-Einstellungen ändern" = "تغيير الموقع في إعدادات iOS";
+"Erlaubt" = "مسموح";
+"Nicht erlaubt" = "غير مسموح";
+"Noch nicht gefragt" = "لم يُطلب بعد";
+"Support" = "الدعم";
+"Hilfe" = "المساعدة";
+"Problem melden" = "الإبلاغ عن مشكلة";
+"Datenschutz" = "الخصوصية";
+"Impressum" = "بيانات الناشر";
+"CUTZ · Version 0.1.0" = "CUTZ · الإصدار 0.1.0";
+
+/* ── Fehlermeldungen ── */
+"Dieser Termin existiert nicht mehr." = "لم يعد هذا الموعد موجودًا.";
+"Absagen fehlgeschlagen" = "فشل الإلغاء";
+
+/* ── VoiceOver ── */
+"rating.outOfFive" = "التقييم %@ من 5";
+"rating.reviewCountSuffix" = "، %lld تقييمًا";
+
+/* ── Rollenwahl beim ersten Start ── */
+"Willkommen bei CUTZ" = "مرحبًا بك في CUTZ";
+"Wie möchtest du CUTZ nutzen?" = "كيف تريد استخدام CUTZ؟";
+"Ich suche einen Termin" = "أبحث عن موعد";
+"Barbershops in deiner Nähe finden, vergleichen und direkt buchen." = "اعثر على صالونات الحلاقة القريبة منك وقارن بينها واحجز مباشرة.";
+"Ich bin Friseur" = "أنا حلاق";
+"Meinen Laden eintragen, Termine verwalten und neue Kunden gewinnen." = "سجّل صالوني وأدر المواعيد واكسب زبائن جدد.";
+"Das lässt sich später jederzeit im Profil ändern." = "يمكنك تغيير ذلك في أي وقت من الملف الشخصي.";
+
+/* ── Hinweis im Kundenprofil ── */
+"Bist du Friseur?" = "هل أنت حلاق؟";
+"Trag deinen Laden ein und verwalte Termine direkt in CUTZ." = "سجّل صالونك وأدر المواعيد داخل CUTZ مباشرة.";
+
+/* ── Friseurseite: Tab-Leiste ── */
+"Übersicht" = "نظرة عامة";
+"Kalender" = "التقويم";
+"Buchungen" = "الحجوزات";
+"Kunden" = "الزبائن";
+"Dieser Bereich wird gerade gebaut." = "هذا القسم قيد الإنشاء.";
+
+/* ── Friseurseite: Sperrzeiten ── */
+"Pause" = "استراحة";
+"Urlaub" = "إجازة";
+"Geschlossen" = "مغلق";
+
+/* ── Friseurseite: Laden anmelden ── */
+"Laden eintragen" = "سجّل صالونك";
+"Dein Laden" = "صالونك";
+"Name des Salons" = "اسم الصالون";
+"Straße und Hausnummer" = "الشارع ورقم المبنى";
+"PLZ" = "الرمز البريدي";
+"Stadt" = "المدينة";
+"Wir rufen unter dieser Nummer an, um zu prüfen, dass der Laden wirklich dir gehört." = "سنتصل بهذا الرقم للتأكد من أن الصالون يخصك فعلًا.";
+"Zur Prüfung einreichen" = "إرسال للمراجعة";
+"Als Kunde nutzen" = "الاستخدام كزبون";
+"In Prüfung" = "قيد المراجعة";
+"Wir prüfen deinen Laden" = "نراجع صالونك";
+"Das dauert meistens einen Werktag. Wir melden uns telefonisch bei dir." = "يستغرق ذلك عادةً يوم عمل واحد. سنتصل بك هاتفيًا.";
+"Noch ohne Server — es kann niemand freigeben." = "لا يوجد خادم بعد — لا يمكن لأحد الموافقة.";
+"Zum Ausprobieren selbst freigeben" = "وافق بنفسك للتجربة";
+"Eintrag zurückziehen" = "سحب الطلب";
+"Eintrag abgelehnt" = "تم رفض الطلب";
+"Möglicherweise ist der Laden schon eingetragen. Melde dich bei uns, dann klären wir das." = "ربما تم تسجيل الصالون مسبقًا. تواصل معنا وسنوضح الأمر.";
+"Erneut versuchen" = "حاول مرة أخرى";
+
+/* ── Friseurseite: Fehlermeldungen ── */
+"Diese Sperrzeit existiert nicht mehr." = "لم تعد فترة الحجب هذه موجودة.";
+"Dieser Laden existiert nicht mehr." = "لم يعد هذا الصالون موجودًا.";
+
+/* ── Friseurseite: Übersicht ── */
+"Profil ansehen" = "عرض الملف الشخصي";
+"Geprüfter Laden" = "صالون موثّق";
+"Statistiken" = "الإحصاءات";
+"Kein Laden verknüpft" = "لا يوجد صالون مرتبط";
+"Trag deinen Laden ein, dann siehst du hier deine Termine." = "سجّل صالونك وستظهر مواعيدك هنا.";
+"An diesem Tag geschlossen" = "مغلق في هذا اليوم";
+"Öffnungszeiten änderst du im Profil." = "يمكنك تغيير ساعات العمل من الملف الشخصي.";
+"Zur Kundenansicht wechseln" = "التبديل إلى واجهة الزبون";
+"Profil bearbeiten" = "تعديل الملف الشخصي";
+"Keine Benachrichtigungen" = "لا توجد إشعارات";
+"Sobald jemand bucht oder absagt, steht es hier." = "بمجرد أن يحجز أحدهم أو يلغي، سيظهر ذلك هنا.";
+"Bestätigt" = "مؤكد";
+"Verfügbar" = "متاح";
+"Termin von Hand eintragen" = "إضافة موعد يدويًا";
+
+/* ── Friseurseite: Laufkundschaft ── */
+"Termin eintragen" = "إضافة موعد";
+"Wer kommt?" = "من سيأتي؟";
+"Leistung" = "الخدمة";
+"Wer schneidet?" = "من سيقص؟";
+"Eintragen" = "إضافة";
+"Zu wenig Zeit" = "الوقت غير كافٍ";
+"In diese Lücke passt keine deiner Leistungen." = "لا تتسع هذه الفجوة لأي من خدماتك.";
+"Beginn" = "يبدأ في";
+"Die freie Lücke geht bis %@." = "تمتد الفجوة المتاحة حتى %@.";
+
+/* ── Friseurseite: Profil bearbeiten ── */
+"Speichern" = "حفظ";
+"Adresse" = "العنوان";
+"Kontakt" = "التواصل";
+"Beschreibung" = "الوصف";
+"Was macht deinen Laden aus?" = "ما الذي يميّز صالونك؟";
+"Steht auf der Kundenseite unter deinem Namen." = "يظهر تحت اسمك في واجهة الزبون.";
+"Bilder" = "الصور";
+"Noch keine Bilder" = "لا توجد صور بعد";
+"Fotos hochladen geht, sobald der Bildspeicher steht." = "سيصبح رفع الصور ممكنًا بمجرد تجهيز مساحة التخزين.";
+/* Zeichenzähler: erste Zahl ist die aktuelle Länge, zweite das Maximum. */
+"profile.characterCount" = "%1$lld/%2$lld";
+
+/* ── Friseurseite: Öffnungszeiten ── */
+"Öffnungszeiten" = "ساعات العمل";
+"Geöffnet" = "مفتوح";
+"Öffnet" = "يفتح";
+"Schließt" = "يغلق";
+"Die Schließzeit muss nach der Öffnungszeit liegen." = "يجب أن يكون وقت الإغلاق بعد وقت الفتح.";
+"Ausnahmen wie Urlaub oder ein früherer Feierabend trägst du im Kalender ein." = "الاستثناءات مثل الإجازات أو الإغلاق المبكر تُسجَّل في التقويم.";
+
+/* ── Friseurseite: Leistungen ── */
+"Services verwalten" = "إدارة الخدمات";
+"Noch keine Leistungen" = "لا توجد خدمات بعد";
+"Ohne mindestens eine Leistung kann niemand bei dir buchen." = "بدون خدمة واحدة على الأقل لا يمكن لأحد الحجز لديك.";
+"Halte eine Zeile gedrückt, um sie zu verschieben. Ganz oben steht, was am häufigsten gebucht wird." = "اضغط مطوّلًا على أي صف لتحريكه. ضع الأكثر حجزًا في الأعلى.";
+"Neuen Service hinzufügen" = "إضافة خدمة جديدة";
+"Neue Leistung" = "خدمة جديدة";
+"Leistung bearbeiten" = "تعديل الخدمة";
+"z. B. Herrenhaarschnitt" = "مثال: قص شعر رجالي";
+"Art" = "النوع";
+"Dauer" = "المدة";
+"Die Dauer bestimmt, wie viel Zeit im Kalender blockiert wird." = "المدة تحدد مقدار الوقت المحجوز في التقويم.";
+
+/* ── Friseurseite: Kalender und Sperrzeiten ── */
+"Zeit sperren" = "حجب وقت";
+"Gesperrte Zeiten" = "الأوقات المحجوبة";
+"Grund" = "السبب";
+"Ganzer Tag" = "يوم كامل";
+"Von" = "من";
+"Bis" = "إلى";
+"Ende" = "ينتهي";
+"Das Ende muss nach dem Beginn liegen." = "يجب أن تكون النهاية بعد البداية.";
+"In dieser Zeit bietet CUTZ deinen Kunden keine Termine an." = "خلال هذا الوقت لن يعرض CUTZ أي مواعيد على زبائنك.";
+"Notiz" = "ملاحظة";
+"Optional, z. B. Fortbildung" = "اختياري، مثال: يوم تدريب";
+"Sperren" = "حجب";
+
+/* ── Friseurseite: Buchungen ── */
+"Kommende" = "القادمة";
+"Abgesagt" = "ملغاة";
+"Zeitraum" = "الفترة";
+"Name oder Leistung" = "الاسم أو الخدمة";
+"Ohne Namen" = "بدون اسم";
+"Keine Buchungen" = "لا توجد حجوزات";
+"Hier stehen alle Termine deines Ladens." = "تظهر هنا جميع مواعيد صالونك.";
+"Zu dieser Suche gibt es nichts." = "لا توجد نتائج لهذا البحث.";
+"Absagen" = "إلغاء";
+"Termin absagen?" = "إلغاء الموعد؟";
+
+/* ── Friseurseite: Kunden ── */
+"Noch keine Kunden" = "لا يوجد زبائن بعد";
+"Sobald jemand bei dir war, steht er hier." = "بمجرد أن يزورك أحدهم سيظهر هنا.";
+"Zu dieser Suche gibt es niemanden." = "لا أحد يطابق هذا البحث.";
+"Neuer Kunde" = "زبون جديد";
+"Nächster" = "التالي";
+"Besuche" = "الزيارات";
+"Zuletzt" = "آخر مرة";
+"Meistens" = "عادةً";
+"Nächster Termin" = "الموعد القادم";
+/* Erste Zahl: Anzahl der Besuche. Zweiter Wert: Datum des letzten. */
+"customer.visitsAndLast" = "%1$lld زيارة · آخرها %2$@";

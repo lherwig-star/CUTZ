@@ -1,0 +1,381 @@
+/*
+   CUTZ — Deutsch (Ausgangssprache)
+
+   ── Wie das hier funktioniert ─────────────────────────────
+
+   Links steht der SCHLÜSSEL, rechts der angezeigte Text.
+
+   Bei den meisten Einträgen ist der Schlüssel der deutsche Satz selbst.
+   Das ist Absicht: Im Code steht dann einfach Text("Termin buchen"),
+   und SwiftUI schlägt automatisch hier nach. Man muss beim Programmieren
+   also nichts Zusätzliches tun — nur die Übersetzungen in en.lproj und
+   ar.lproj nachziehen.
+
+   ACHTUNG: Ändert man den deutschen Text im Code, ändert sich damit der
+   Schlüssel. Dann greifen die Übersetzungen nicht mehr und englische
+   Nutzer sehen plötzlich Deutsch. In dem Fall auch die anderen beiden
+   Dateien anpassen.
+
+   Wo ein Wert eingesetzt wird, stehen Platzhalter:
+     %@      ein Text
+     %lld    eine ganze Zahl
+     %1$@    der ERSTE Wert — nötig, wenn die Reihenfolge je Sprache
+             abweicht (z. B. Tag/Monat)
+*/
+
+/* ── Wochentage, kurz ── */
+"weekday.short.sunday" = "So";
+"weekday.short.monday" = "Mo";
+"weekday.short.tuesday" = "Di";
+"weekday.short.wednesday" = "Mi";
+"weekday.short.thursday" = "Do";
+"weekday.short.friday" = "Fr";
+"weekday.short.saturday" = "Sa";
+
+/* ── Wochentage, ausgeschrieben ── */
+"weekday.long.sunday" = "Sonntag";
+"weekday.long.monday" = "Montag";
+"weekday.long.tuesday" = "Dienstag";
+"weekday.long.wednesday" = "Mittwoch";
+"weekday.long.thursday" = "Donnerstag";
+"weekday.long.friday" = "Freitag";
+"weekday.long.saturday" = "Samstag";
+
+/* ── Verfügbarkeit ── %1$@ Tag/Zeit, %2$@ Zeit ── */
+"availability.today" = "Heute %@";
+"availability.tomorrow" = "Morgen %@";
+"availability.weekday" = "%1$@ %2$@";
+"availability.date" = "%1$@ %2$@";
+"availability.long.today" = "Heute · %@";
+"availability.long.tomorrow" = "Morgen · %@";
+"availability.long.date" = "%1$@, %2$@ · %3$@";
+
+/* Tag und Monat. %1$@ = Tag, %2$@ = Monat, beide zweistellig. */
+"date.dayMonth" = "%1$@.%2$@.";
+
+/* ── Öffnungszeiten ── */
+"opening.openUntil" = "Jetzt geöffnet · bis %@";
+"opening.closedUntil" = "Geschlossen · öffnet %1$@ %2$@";
+"opening.closedIndefinitely" = "Zurzeit geschlossen";
+"opening.today" = "heute";
+"opening.tomorrow" = "morgen";
+"geschlossen" = "geschlossen";
+
+/* ── Entfernung, Preis, Dauer ── */
+"distance.meters" = "%lld m";
+"distance.kilometers" = "%@ km";
+"price.short" = "%lld €";
+"price.from" = "ab %@";
+"service.duration" = "%lld Min.";
+"duration.minutes" = "%lld Minuten";
+
+/* ── Tab-Leiste ── */
+"Favoriten" = "Favoriten";
+"Entdecken" = "Entdecken";
+"Termine" = "Termine";
+
+/* ── Entdecken ── */
+"Barber oder Ort suchen" = "Barber oder Ort suchen";
+"Suchen" = "Suchen";
+"Profil" = "Profil";
+"Sofort" = "Sofort";
+"Filter" = "Filter";
+"Nur sofort verfügbare Termine" = "Nur sofort verfügbare Termine";
+"Kein Barber passt zu deinen Filtern." = "Kein Barber passt zu deinen Filtern.";
+"Gerade ist nirgendwo kurzfristig etwas frei. Schalte „Sofort“ aus, um spätere Termine zu sehen." = "Gerade ist nirgendwo kurzfristig etwas frei. Schalte „Sofort“ aus, um spätere Termine zu sehen.";
+"%lld Barber" = "%lld Barber";
+
+/* ── Barber-Karte ── */
+"%@ verfügbar" = "%@ verfügbar";
+"Zurzeit kein freier Termin" = "Zurzeit kein freier Termin";
+"· %lld Bewertungen" = "· %lld Bewertungen";
+"Zu Favoriten hinzufügen" = "Zu Favoriten hinzufügen";
+"Aus Favoriten entfernen" = "Aus Favoriten entfernen";
+
+/* ── Filter ── */
+"Zurücksetzen" = "Zurücksetzen";
+"Abbrechen" = "Abbrechen";
+"Wann?" = "Wann?";
+"Service" = "Service";
+"Entfernung" = "Entfernung";
+"Preis" = "Preis";
+"Bewertung" = "Bewertung";
+"Sortieren nach" = "Sortieren nach";
+"Nur sofort verfügbar" = "Nur sofort verfügbar";
+"Egal" = "Egal";
+"Heute" = "Heute";
+"Morgen" = "Morgen";
+"Diese Woche" = "Diese Woche";
+"Empfohlen" = "Empfohlen";
+"filter.upToDistance" = "bis %lld km";
+"filter.upToPrice" = "bis %lld €";
+"filter.fromRating" = "ab %@ ★";
+"filter.showOne" = "1 Barber anzeigen";
+"filter.showMany" = "%lld Barber anzeigen";
+
+/* ── Leistungsarten ── */
+"Haircut" = "Haircut";
+"Skin Fade" = "Skin Fade";
+"Hair + Beard" = "Hair + Beard";
+"Beard" = "Beard";
+
+/* ── Suche ── */
+"Suche" = "Suche";
+"Fertig" = "Fertig";
+"Eingabe löschen" = "Eingabe löschen";
+"Suche nach einem Barber, Salon oder Ort." = "Suche nach einem Barber, Salon oder Ort.";
+
+/* ── Favoriten ── */
+"Noch keine Favoriten" = "Noch keine Favoriten";
+"Tippe bei einem Barber auf das Herz, dann findest du ihn hier wieder." = "Tippe bei einem Barber auf das Herz, dann findest du ihn hier wieder.";
+
+/* ── Shop-Profil ── */
+"Team" = "Team";
+"Arbeiten" = "Arbeiten";
+"Services & Preise" = "Services & Preise";
+"Standort" = "Standort";
+"Navigation" = "Navigation";
+"Anrufen" = "Anrufen";
+"Termin buchen" = "Termin buchen";
+"Schließen" = "Schließen";
+
+/* ── Bewertungen ── */
+"Bewertungen" = "Bewertungen";
+"Noch keine Bewertungen." = "Noch keine Bewertungen.";
+"Keine Bewertung passt zu diesem Filter." = "Keine Bewertung passt zu diesem Filter.";
+"%lld von %lld Bewertungen" = "%lld von %lld Bewertungen";
+"%lld Bewertungen" = "%lld Bewertungen";
+"Sortieren" = "Sortieren";
+"Filtern" = "Filtern";
+"Sortieren und filtern" = "Sortieren und filtern";
+"Bewertungen sortieren und filtern" = "Bewertungen sortieren und filtern";
+"Alle" = "Alle";
+"Ab 3 Sternen" = "Ab 3 Sternen";
+"Ab 4 Sternen" = "Ab 4 Sternen";
+"Nur 5 Sterne" = "Nur 5 Sterne";
+"Neueste zuerst" = "Neueste zuerst";
+"Beste zuerst" = "Beste zuerst";
+"Schlechteste zuerst" = "Schlechteste zuerst";
+
+/* ── Buchungsablauf ── */
+"Was möchtest du?" = "Was möchtest du?";
+"Wer soll dich schneiden?" = "Wer soll dich schneiden?";
+"Wann passt es dir?" = "Wann passt es dir?";
+"Passt alles?" = "Passt alles?";
+"Schnellster Termin" = "Schnellster Termin";
+"Egal welcher Barber" = "Egal welcher Barber";
+"Oder direkt jemanden wählen" = "Oder direkt jemanden wählen";
+"Zurück" = "Zurück";
+"Weiter" = "Weiter";
+"Service wählen" = "Service wählen";
+"Uhrzeit wählen" = "Uhrzeit wählen";
+"booking.continueAt" = "Weiter · %@";
+"booking.confirmWithPrice" = "Termin buchen · %@";
+"booking.withEmployee" = "bei %@";
+"Der Shop hat an diesem Tag geschlossen." = "Der Shop hat an diesem Tag geschlossen.";
+"An diesem Tag sind keine Termine mehr frei." = "An diesem Tag sind keine Termine mehr frei.";
+"Barber" = "Barber";
+"Termin" = "Termin";
+"Gesamt" = "Gesamt";
+"Antippen, um %@ zu ändern" = "Antippen, um %@ zu ändern";
+
+/* ── Bestätigung ── */
+"Termin gebucht" = "Termin gebucht";
+"In deinen Kalender eingetragen" = "In deinen Kalender eingetragen";
+"Nicht im Kalender gespeichert" = "Nicht im Kalender gespeichert";
+"Navigation starten" = "Navigation starten";
+
+/* ── Terminübersicht ── */
+"Nächster Termin" = "Nächster Termin";
+"Weitere Termine" = "Weitere Termine";
+"Vergangen" = "Vergangen";
+"Noch keine Termine" = "Noch keine Termine";
+"Such dir unter Entdecken einen Barber und buche deinen ersten Termin." = "Such dir unter Entdecken einen Barber und buche deinen ersten Termin.";
+"Umbuchen" = "Umbuchen";
+"Stornieren" = "Stornieren";
+"Erneut buchen" = "Erneut buchen";
+"Termin stornieren?" = "Termin stornieren?";
+"Termin stornieren" = "Termin stornieren";
+"Behalten" = "Behalten";
+"· Abgesagt" = "· Abgesagt";
+"%@ bei %@\nam %@" = "%@ bei %@\nam %@";
+
+/* ── Profil ── */
+"Noch nicht angemeldet" = "Noch nicht angemeldet";
+"Mit einem Konto siehst du deine Termine auf allen Geräten." = "Mit einem Konto siehst du deine Termine auf allen Geräten.";
+"Anmelden" = "Anmelden";
+"Account" = "Account";
+"Name" = "Name";
+"E-Mail" = "E-Mail";
+"Telefon" = "Telefon";
+"Einstellungen" = "Einstellungen";
+"Benachrichtigungen" = "Benachrichtigungen";
+"Sprache" = "Sprache";
+"Systemsprache" = "Systemsprache";
+"Standort in den iOS-Einstellungen ändern" = "Standort in den iOS-Einstellungen ändern";
+"Erlaubt" = "Erlaubt";
+"Nicht erlaubt" = "Nicht erlaubt";
+"Noch nicht gefragt" = "Noch nicht gefragt";
+"Support" = "Support";
+"Hilfe" = "Hilfe";
+"Problem melden" = "Problem melden";
+"Datenschutz" = "Datenschutz";
+"Impressum" = "Impressum";
+"CUTZ · Version 0.1.0" = "CUTZ · Version 0.1.0";
+
+/* ── Fehlermeldungen ── */
+"Dieser Termin existiert nicht mehr." = "Dieser Termin existiert nicht mehr.";
+"Absagen fehlgeschlagen" = "Absagen fehlgeschlagen";
+
+/* ── VoiceOver ── */
+"rating.outOfFive" = "Bewertung %@ von 5";
+"rating.reviewCountSuffix" = ", %lld Bewertungen";
+
+/* ── Rollenwahl beim ersten Start ── */
+"Willkommen bei CUTZ" = "Willkommen bei CUTZ";
+"Wie möchtest du CUTZ nutzen?" = "Wie möchtest du CUTZ nutzen?";
+"Ich suche einen Termin" = "Ich suche einen Termin";
+"Barbershops in deiner Nähe finden, vergleichen und direkt buchen." = "Barbershops in deiner Nähe finden, vergleichen und direkt buchen.";
+"Ich bin Friseur" = "Ich bin Friseur";
+"Meinen Laden eintragen, Termine verwalten und neue Kunden gewinnen." = "Meinen Laden eintragen, Termine verwalten und neue Kunden gewinnen.";
+"Das lässt sich später jederzeit im Profil ändern." = "Das lässt sich später jederzeit im Profil ändern.";
+
+/* ── Hinweis im Kundenprofil ── */
+"Bist du Friseur?" = "Bist du Friseur?";
+"Trag deinen Laden ein und verwalte Termine direkt in CUTZ." = "Trag deinen Laden ein und verwalte Termine direkt in CUTZ.";
+
+/* ── Friseurseite: Tab-Leiste ── */
+"Übersicht" = "Übersicht";
+"Kalender" = "Kalender";
+"Buchungen" = "Buchungen";
+"Kunden" = "Kunden";
+"Dieser Bereich wird gerade gebaut." = "Dieser Bereich wird gerade gebaut.";
+
+/* ── Friseurseite: Sperrzeiten ── */
+"Pause" = "Pause";
+"Urlaub" = "Urlaub";
+"Geschlossen" = "Geschlossen";
+
+/* ── Friseurseite: Laden anmelden ── */
+"Laden eintragen" = "Laden eintragen";
+"Dein Laden" = "Dein Laden";
+"Name des Salons" = "Name des Salons";
+"Straße und Hausnummer" = "Straße und Hausnummer";
+"PLZ" = "PLZ";
+"Stadt" = "Stadt";
+"Wir rufen unter dieser Nummer an, um zu prüfen, dass der Laden wirklich dir gehört." = "Wir rufen unter dieser Nummer an, um zu prüfen, dass der Laden wirklich dir gehört.";
+"Zur Prüfung einreichen" = "Zur Prüfung einreichen";
+"Als Kunde nutzen" = "Als Kunde nutzen";
+"In Prüfung" = "In Prüfung";
+"Wir prüfen deinen Laden" = "Wir prüfen deinen Laden";
+"Das dauert meistens einen Werktag. Wir melden uns telefonisch bei dir." = "Das dauert meistens einen Werktag. Wir melden uns telefonisch bei dir.";
+"Noch ohne Server — es kann niemand freigeben." = "Noch ohne Server — es kann niemand freigeben.";
+"Zum Ausprobieren selbst freigeben" = "Zum Ausprobieren selbst freigeben";
+"Eintrag zurückziehen" = "Eintrag zurückziehen";
+"Eintrag abgelehnt" = "Eintrag abgelehnt";
+"Möglicherweise ist der Laden schon eingetragen. Melde dich bei uns, dann klären wir das." = "Möglicherweise ist der Laden schon eingetragen. Melde dich bei uns, dann klären wir das.";
+"Erneut versuchen" = "Erneut versuchen";
+
+/* ── Friseurseite: Fehlermeldungen ── */
+"Diese Sperrzeit existiert nicht mehr." = "Diese Sperrzeit existiert nicht mehr.";
+"Dieser Laden existiert nicht mehr." = "Dieser Laden existiert nicht mehr.";
+
+/* ── Friseurseite: Übersicht ── */
+"Profil ansehen" = "Profil ansehen";
+"Geprüfter Laden" = "Geprüfter Laden";
+"Statistiken" = "Statistiken";
+"Kein Laden verknüpft" = "Kein Laden verknüpft";
+"Trag deinen Laden ein, dann siehst du hier deine Termine." = "Trag deinen Laden ein, dann siehst du hier deine Termine.";
+"An diesem Tag geschlossen" = "An diesem Tag geschlossen";
+"Öffnungszeiten änderst du im Profil." = "Öffnungszeiten änderst du im Profil.";
+"Zur Kundenansicht wechseln" = "Zur Kundenansicht wechseln";
+"Profil bearbeiten" = "Profil bearbeiten";
+"Keine Benachrichtigungen" = "Keine Benachrichtigungen";
+"Sobald jemand bucht oder absagt, steht es hier." = "Sobald jemand bucht oder absagt, steht es hier.";
+"Bestätigt" = "Bestätigt";
+"Verfügbar" = "Verfügbar";
+"Termin von Hand eintragen" = "Termin von Hand eintragen";
+
+/* ── Friseurseite: Laufkundschaft ── */
+"Termin eintragen" = "Termin eintragen";
+"Wer kommt?" = "Wer kommt?";
+"Leistung" = "Leistung";
+"Wer schneidet?" = "Wer schneidet?";
+"Eintragen" = "Eintragen";
+"Zu wenig Zeit" = "Zu wenig Zeit";
+"In diese Lücke passt keine deiner Leistungen." = "In diese Lücke passt keine deiner Leistungen.";
+"Beginn" = "Beginn";
+"Die freie Lücke geht bis %@." = "Die freie Lücke geht bis %@.";
+
+/* ── Friseurseite: Profil bearbeiten ── */
+"Speichern" = "Speichern";
+"Adresse" = "Adresse";
+"Kontakt" = "Kontakt";
+"Beschreibung" = "Beschreibung";
+"Was macht deinen Laden aus?" = "Was macht deinen Laden aus?";
+"Steht auf der Kundenseite unter deinem Namen." = "Steht auf der Kundenseite unter deinem Namen.";
+"Bilder" = "Bilder";
+"Noch keine Bilder" = "Noch keine Bilder";
+"Fotos hochladen geht, sobald der Bildspeicher steht." = "Fotos hochladen geht, sobald der Bildspeicher steht.";
+/* Zeichenzähler: erste Zahl ist die aktuelle Länge, zweite das Maximum. */
+"profile.characterCount" = "%1$lld/%2$lld";
+
+/* ── Friseurseite: Öffnungszeiten ── */
+"Öffnungszeiten" = "Öffnungszeiten";
+"Geöffnet" = "Geöffnet";
+"Öffnet" = "Öffnet";
+"Schließt" = "Schließt";
+"Die Schließzeit muss nach der Öffnungszeit liegen." = "Die Schließzeit muss nach der Öffnungszeit liegen.";
+"Ausnahmen wie Urlaub oder ein früherer Feierabend trägst du im Kalender ein." = "Ausnahmen wie Urlaub oder ein früherer Feierabend trägst du im Kalender ein.";
+
+/* ── Friseurseite: Leistungen ── */
+"Services verwalten" = "Services verwalten";
+"Noch keine Leistungen" = "Noch keine Leistungen";
+"Ohne mindestens eine Leistung kann niemand bei dir buchen." = "Ohne mindestens eine Leistung kann niemand bei dir buchen.";
+"Halte eine Zeile gedrückt, um sie zu verschieben. Ganz oben steht, was am häufigsten gebucht wird." = "Halte eine Zeile gedrückt, um sie zu verschieben. Ganz oben steht, was am häufigsten gebucht wird.";
+"Neuen Service hinzufügen" = "Neuen Service hinzufügen";
+"Neue Leistung" = "Neue Leistung";
+"Leistung bearbeiten" = "Leistung bearbeiten";
+"z. B. Herrenhaarschnitt" = "z. B. Herrenhaarschnitt";
+"Art" = "Art";
+"Dauer" = "Dauer";
+"Die Dauer bestimmt, wie viel Zeit im Kalender blockiert wird." = "Die Dauer bestimmt, wie viel Zeit im Kalender blockiert wird.";
+
+/* ── Friseurseite: Kalender und Sperrzeiten ── */
+"Zeit sperren" = "Zeit sperren";
+"Gesperrte Zeiten" = "Gesperrte Zeiten";
+"Grund" = "Grund";
+"Ganzer Tag" = "Ganzer Tag";
+"Von" = "Von";
+"Bis" = "Bis";
+"Ende" = "Ende";
+"Das Ende muss nach dem Beginn liegen." = "Das Ende muss nach dem Beginn liegen.";
+"In dieser Zeit bietet CUTZ deinen Kunden keine Termine an." = "In dieser Zeit bietet CUTZ deinen Kunden keine Termine an.";
+"Notiz" = "Notiz";
+"Optional, z. B. Fortbildung" = "Optional, z. B. Fortbildung";
+"Sperren" = "Sperren";
+
+/* ── Friseurseite: Buchungen ── */
+"Kommende" = "Kommende";
+"Abgesagt" = "Abgesagt";
+"Zeitraum" = "Zeitraum";
+"Name oder Leistung" = "Name oder Leistung";
+"Ohne Namen" = "Ohne Namen";
+"Keine Buchungen" = "Keine Buchungen";
+"Hier stehen alle Termine deines Ladens." = "Hier stehen alle Termine deines Ladens.";
+"Zu dieser Suche gibt es nichts." = "Zu dieser Suche gibt es nichts.";
+"Absagen" = "Absagen";
+"Termin absagen?" = "Termin absagen?";
+
+/* ── Friseurseite: Kunden ── */
+"Noch keine Kunden" = "Noch keine Kunden";
+"Sobald jemand bei dir war, steht er hier." = "Sobald jemand bei dir war, steht er hier.";
+"Zu dieser Suche gibt es niemanden." = "Zu dieser Suche gibt es niemanden.";
+"Neuer Kunde" = "Neuer Kunde";
+"Nächster" = "Nächster";
+"Besuche" = "Besuche";
+"Zuletzt" = "Zuletzt";
+"Meistens" = "Meistens";
+"Nächster Termin" = "Nächster Termin";
+/* Erste Zahl: Anzahl der Besuche. Zweiter Wert: Datum des letzten. */
+"customer.visitsAndLast" = "%1$lld× da · zuletzt %2$@";

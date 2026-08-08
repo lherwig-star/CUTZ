@@ -161,7 +161,7 @@ struct BookingFlowScreen: View {
             Button {
                 withAnimation(.snappy) { viewModel.goBack() }
             } label: {
-                Label("Zurück", systemImage: "chevron.left")
+                Label("Zurück", systemImage: "chevron.backward")
             }
         }
     }
@@ -199,15 +199,24 @@ struct BookingFlowScreen: View {
     private func buttonTitle(_ viewModel: BookingViewModel) -> String {
         switch viewModel.step {
         case .service:
-            return viewModel.selectedService == nil ? "Service wählen" : "Weiter"
+            return viewModel.selectedService == nil
+                ? AppText.string("Service wählen")
+                : AppText.string("Weiter")
         case .employee:
-            return "Weiter"
+            return AppText.string("Weiter")
         case .time:
-            guard let slot = viewModel.selectedSlot else { return "Uhrzeit wählen" }
-            return "Weiter · \(AvailabilityText.timeText(for: slot))"
+            guard let slot = viewModel.selectedSlot else {
+                return AppText.string("Uhrzeit wählen")
+            }
+            return String(
+                format: AppText.string("booking.continueAt"),
+                AvailabilityText.timeText(for: slot)
+            )
         case .summary:
-            guard let price = viewModel.totalPriceText else { return "Termin buchen" }
-            return "Termin buchen · \(price)"
+            guard let price = viewModel.totalPriceText else {
+                return AppText.string("Termin buchen")
+            }
+            return AppText.format("booking.confirmWithPrice", price)
         }
     }
 }

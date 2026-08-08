@@ -16,10 +16,10 @@ enum TimingFilter: CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .any:      return "Egal"
-        case .today:    return "Heute"
-        case .tomorrow: return "Morgen"
-        case .thisWeek: return "Diese Woche"
+        case .any:      return AppText.string("Egal")
+        case .today:    return AppText.string("Heute")
+        case .tomorrow: return AppText.string("Morgen")
+        case .thisWeek: return AppText.string("Diese Woche")
         }
     }
 
@@ -47,10 +47,10 @@ enum BarberSort: CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .recommended: return "Empfohlen"
-        case .distance:    return "Entfernung"
-        case .rating:      return "Bewertung"
-        case .price:       return "Preis"
+        case .recommended: return AppText.string("Empfohlen")
+        case .distance:    return AppText.string("Entfernung")
+        case .rating:      return AppText.string("Bewertung")
+        case .price:       return AppText.string("Preis")
         }
     }
 }

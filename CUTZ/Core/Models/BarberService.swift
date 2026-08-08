@@ -27,15 +27,18 @@ struct BarberService: Identifiable, Codable, Hashable {
     /// der die Kategorie gar nicht angibt.
     var category: ServiceCategory = .haircut
 
-    /// z. B. "28,00 €" — mit korrektem deutschen Komma.
+    /// z. B. "28,00 €" auf Deutsch, "€28.00" auf Englisch.
     var priceFormatted: String {
         let euros = Double(priceCents) / 100
-        return euros.formatted(.currency(code: "EUR").locale(Locale(identifier: "de_DE")))
+        // Die Währung bleibt Euro — wir rechnen nicht um. Nur die
+        // Schreibweise folgt der in der App gewählten Sprache: Wo das
+        // Zeichen steht und ob Komma oder Punkt getrennt wird.
+        return euros.formatted(.currency(code: "EUR").locale(AppText.locale))
     }
 
     /// z. B. "30 Min."
     var durationFormatted: String {
-        "\(durationMinutes) Min."
+        AppText.format("service.duration", durationMinutes)
     }
 
     /// Kurzform ohne Nachkommastellen für Karten: "25 €".
@@ -43,6 +46,6 @@ struct BarberService: Identifiable, Codable, Hashable {
     /// In der Liste zählt schnelle Erfassbarkeit — "25 €" liest sich
     /// nebenbei, "25,00 €" muss man lesen.
     var priceShort: String {
-        "\(priceCents / 100) €"
+        AppText.format("price.short", priceCents / 100)
     }
 }

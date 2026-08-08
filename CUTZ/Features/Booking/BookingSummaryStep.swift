@@ -22,7 +22,7 @@ struct BookingSummaryStep: View {
             Divider().padding(.leading, 16)
 
             row(
-                title: "Service",
+                title: AppText.string("Service"),
                 value: service.name,
                 detail: "\(service.priceShort) · \(service.durationFormatted)",
                 symbol: service.category.symbolName,
@@ -32,8 +32,8 @@ struct BookingSummaryStep: View {
             Divider().padding(.leading, 16)
 
             row(
-                title: "Barber",
-                value: employee?.name ?? "Egal welcher Barber",
+                title: AppText.string("Barber"),
+                value: employee?.name ?? AppText.string("Egal welcher Barber"),
                 detail: employee?.specialtiesText,
                 symbol: "person",
                 step: .employee
@@ -42,9 +42,9 @@ struct BookingSummaryStep: View {
             Divider().padding(.leading, 16)
 
             row(
-                title: "Termin",
+                title: AppText.string("Termin"),
                 value: AvailabilityText.long(for: slot),
-                detail: "\(service.durationMinutes) Minuten",
+                detail: AppText.format("duration.minutes", service.durationMinutes),
                 symbol: "clock",
                 step: .time
             )
@@ -110,7 +110,7 @@ struct BookingSummaryStep: View {
 
                 Spacer(minLength: 0)
 
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }

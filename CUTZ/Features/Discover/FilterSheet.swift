@@ -200,22 +200,22 @@ struct FilterSheet: View {
     // erst mühsam auflösen muss.
 
     private func distanceLabel(_ km: Double) -> String {
-        "bis \(Int(km)) km"
+        AppText.format("filter.upToDistance", Int(km))
     }
 
     private func priceLabel(_ euro: Int) -> String {
-        "bis \(euro) €"
+        AppText.format("filter.upToPrice", euro)
     }
 
     private func ratingLabel(_ rating: Double) -> String {
-        let number = rating.formatted(.number.precision(.fractionLength(1)))
-        return "ab \(number) ★"
+        let number = AppText.number(rating)
+        return AppText.format("filter.fromRating", number)
     }
 
     // MARK: - Bausteine
 
     private func section<Content: View>(
-        _ title: String,
+        _ title: LocalizedStringKey,
         @ViewBuilder content: () -> Content
     ) -> some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -244,7 +244,9 @@ struct FilterSheet: View {
     }
 
     private func applyLabel(_ count: Int) -> String {
-        count == 1 ? "1 Barber anzeigen" : "\(count) Barber anzeigen"
+        count == 1
+            ? AppText.string("filter.showOne")
+            : AppText.format("filter.showMany", count)
     }
 }
 

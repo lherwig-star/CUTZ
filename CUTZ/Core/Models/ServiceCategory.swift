@@ -21,10 +21,10 @@ enum ServiceCategory: String, Codable, CaseIterable, Identifiable, Hashable {
 
     var label: String {
         switch self {
-        case .haircut:      return "Haircut"
-        case .skinFade:     return "Skin Fade"
-        case .hairAndBeard: return "Hair + Beard"
-        case .beard:        return "Beard"
+        case .haircut:      return AppText.string("Haircut")
+        case .skinFade:     return AppText.string("Skin Fade")
+        case .hairAndBeard: return AppText.string("Hair + Beard")
+        case .beard:        return AppText.string("Beard")
         }
     }
 

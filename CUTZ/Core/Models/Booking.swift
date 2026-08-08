@@ -37,6 +37,15 @@ struct Booking: Identifiable, Codable, Hashable {
     var employeeID: UUID? = nil
     var employeeName: String? = nil
 
+    /// Wer kommt. Auf der Kundenseite braucht das niemand — man weiß
+    /// ja, dass man selbst gemeint ist. Auf der Friseurseite ist es
+    /// die wichtigste Angabe im ganzen Termin.
+    ///
+    /// Leer, solange es keine Nutzerkonten gibt (Phase 3). Bei
+    /// Laufkundschaft trägt der Friseur den Namen selbst ein, oft nur
+    /// als Vorname — mehr braucht er auch nicht.
+    var customerName: String = ""
+
     var startsAt: Date
     var durationMinutes: Int
 
@@ -57,12 +66,18 @@ struct Booking: Identifiable, Codable, Hashable {
     /// z. B. "bei Samir" — oder leer, wenn kein Barber festgelegt wurde.
     var employeeText: String? {
         guard let employeeName else { return nil }
-        return "bei \(employeeName)"
+        return AppText.format("booking.withEmployee", employeeName)
     }
 
-    /// z. B. "Fr., 14. Aug. 2026 um 14:30"
+    /// z. B. "Freitag, 14.08. · 14:30"
+    ///
+    /// Früher stand hier `.formatted(date:time:)`. Das richtet sich
+    /// aber nach der Region des Geräts, nicht nach der App-Sprache —
+    /// wer die App auf Arabisch stellt, hätte trotzdem ein deutsches
+    /// Datum gesehen. `AvailabilityText` macht es selbst und folgt
+    /// damit der Einstellung im Profil.
     var startsAtFormatted: String {
-        startsAt.formatted(date: .abbreviated, time: .shortened)
+        AvailabilityText.long(for: startsAt)
     }
 
     /// Liegt der Termin noch in der Zukunft?

@@ -88,7 +88,7 @@ in der Startgröße.
 
 - [ ] Supabase-Projekt anlegen, **beide** als Mitglieder einladen
 - [ ] `supabase/schema.sql` einspielen (liegt fertig im Repo)
-- [ ] Die 5 Testshops als echte Datensätze anlegen
+- [x] Die 5 Testshops als echte Datensätze anlegen → `supabase/seed.sql`
 - [ ] `supabase-swift` als Paket einbinden
 - [ ] `SupabaseBarbershopRepository` schreiben
 - [ ] In `AppModel` eine Zeile tauschen → fertig
@@ -96,6 +96,42 @@ in der Startgröße.
 
 > Die Umstellung ist deshalb so klein, weil die ganze App nur das Protokoll
 > `BarbershopRepository` kennt und nicht, woher die Daten kommen.
+
+**Beide Dateien sind gegen ein echtes PostgreSQL 16 geprüft**, nicht nur
+gelesen: Schema angelegt, Seed zweimal eingespielt (läuft ohne Fehler
+und ohne Dubletten durch), Sperre gegen Doppelbuchungen ausgelöst.
+
+Drei Dinge, die man beim Einspielen wissen sollte:
+
+1. **Die Textwerte sind camelCase** — `'skinFade'`, nicht `'skin_fade'`.
+   Sie müssen zeichengenau den `rawValue`s der Swift-Enums entsprechen.
+   Schreibt man sie in SQL-Schreibweise, schlägt kein Constraint an;
+   stattdessen scheitert später der `JSONDecoder` und die Liste in der
+   App bleibt einfach leer. Die `check`-Bedingungen fangen das ab.
+2. **Die Bewertungen sehen danach anders aus.** In `MockData` steht bei
+   Shop 1 „4,7 ★ · 184 Bewertungen" — von Hand gesetzt. Die Datenbank
+   rechnet selbst, und zu den 14 eingespielten Bewertungen gibt es auch
+   einen Text. Shop 1 steht dann bei 4,25 ★ aus 4 Bewertungen. Kein
+   Fehler, sondern der ehrliche Wert.
+3. **`reviews.user_id` darf jetzt leer sein.** Vorher `not null` — damit
+   ließe sich keine einzige übernommene Bewertung einspielen, denn die
+   gehört zu keinem Konto. `author_name` steht jetzt direkt dabei, so
+   wie im Swift-Modell auch.
+
+> ⚠️ **Offene Produktfrage: Ein Shop gilt als EIN Stuhl.**
+>
+> Die Sperre gegen Doppelbuchungen greift pro Shop, nicht pro
+> Mitarbeiter — ein Laden mit fünf Barbern kann also nur einen Termin
+> um 14:00 annehmen. Die App macht denselben Fehler:
+> `MockBarbershopRepository` filtert belegte Zeiten ebenfalls nur über
+> `shopID`.
+>
+> Datenbank und App sagen also dasselbe, nur beide dasselbe Falsche.
+> Zu ändern ist das nur gemeinsam, und der schwierige Teil ist nicht
+> das SQL: Buchungen ohne festen Barber („egal welcher") müssten beim
+> Speichern trotzdem einem Stuhl zugewiesen werden, und der
+> `SlotCalculator` müsste wissen, wie viele es davon gibt. Details
+> stehen im Kommentar bei `bookings_no_overlap`.
 
 ---
 
@@ -152,6 +188,69 @@ bei jedem Google-Ausfall keine Termine mehr anzeigen kann.
 
 ---
 
+## Die Friseurseite (CUTZ Partner)
+
+Bis Phase 1 war CUTZ eine reine Kunden-App. Jetzt gibt es die andere
+Hälfte — den Bereich, in dem ein Friseur seinen Laden verwaltet.
+
+**Keine zweite App, sondern eine Wahl beim ersten Start.** Getrennte
+Apps (wie Uber und Uber Driver) sind der übliche Weg, kosten aber zwei
+App-Store-Einträge, zwei Freigaben bei jeder Änderung und zwei
+Zertifikate. Wichtiger: Ein Friseur hört von CUTZ meistens durch einen
+Kunden — er lädt dieselbe App und findet die Business-Seite sofort.
+Genau so soll sich das Produkt verbreiten. Deshalb steht im
+Kundenprofil auch ein Hinweis „Bist du Friseur?".
+
+**Anmelden darf sich jeder selbst, freigegeben wird von Hand.** Ohne
+diese Hürde könnte jeder einen fremden Laden für sich beanspruchen und
+dessen Termine verwalten, ohne dass der Inhaber es merkt. Bei einer
+Buchungs-App ist das kein theoretischer Schaden — wer die Termine
+kontrolliert, kontrolliert das Geschäft. Ein Anruf unter der
+hinterlegten Nummer reicht als Prüfung.
+
+### Was steht
+
+- [x] Rollenwahl beim ersten Start, jederzeit umschaltbar
+- [x] Laden anmelden, Wartezustand, Ablehnung
+- [x] **Übersicht** mit maßstäblicher Tagesleiste
+- [x] **Laufkundschaft** direkt in die freie Lücke eintragen
+- [x] **Kalender** mit Sperrzeiten (Pause, Urlaub, früher zu)
+- [x] **Buchungen** durchsuchbar, absagen
+- [x] **Kunden** — leitet sich aus den Buchungen ab, nichts zu pflegen
+- [x] **Profil**: Stammdaten, Öffnungszeiten, Leistungen mit Reihenfolge
+
+### Was fehlt — und warum es fehlt
+
+- [ ] **`shop_members` im Schema.** Es gibt noch kein Konzept „wem
+      gehört dieser Laden". Der Freigabestatus liegt vorerst in
+      `UserDefaults` und ist damit ausdrücklich **keine** Berechtigung,
+      sondern eine Attrappe.
+- [ ] **Die Regel für Buchungen umstellen.** Laut `schema.sql` darf
+      Buchungen nur lesen, wer sie selbst angelegt hat
+      (`auth.uid() = user_id`). Ein Friseur ist nie der Kunde —
+      **„Übersicht" wäre nach dem Umstieg auf Supabase leer.** Das
+      fällt erst auf, wenn die Oberfläche schon steht.
+- [ ] **Sperrzeiten in die Datenbank.** `TimeBlock` gibt es nur im
+      Code. Dazu muss der `SlotCalculator` sie abziehen, sonst wirken
+      sie nur auf der Friseurseite und die Kunden buchen weiter.
+- [ ] **Mehrere Stühle.** Siehe die Warnung bei Phase 2 — für einen
+      Laden mit mehreren Barbern ist die Friseurseite sonst sichtbar
+      kaputt. Das ist damit keine Fußnote mehr, sondern Voraussetzung.
+- [ ] **Bilder hochladen.** Braucht Supabase Storage (Phase 5). Der
+      Abschnitt im Profil sagt das auch, statt einen Knopf anzubieten,
+      der nichts tut.
+- [ ] **Push bei neuer Buchung.** Braucht Server und das
+      kostenpflichtige Apple-Programm.
+- [ ] **Statistiken.** Die Kachel führt noch nirgendwohin. Bewusst:
+      Ohne echte Daten wäre jede Zahl erfunden.
+
+> **Ein Behelf, der wieder verschwinden muss:** Im Wartezustand steht
+> ein Knopf „Zum Ausprobieren selbst freigeben". Ohne ihn käme man nie
+> auf die Friseurseite, weil niemand freigeben kann. Er ist als Behelf
+> beschriftet und fällt mit Phase 2 weg.
+
+---
+
 ## Phase 5 — Ausbau
 
 Erst sinnvoll, wenn die App echte Nutzer hat.
@@ -195,6 +294,28 @@ das sind die einzigen Stellen, an denen ihr euch in die Quere kommen könnt.
 > - `MapScreen`, `SearchScreen` und `ShopRow` sind ersatzlos entfallen —
 >   sie stecken jetzt in `Features/Discover/` und `Core/UI/BarberCard`.
 
+> ⚠️ **Die App ist jetzt dreisprachig — das betrifft jeden neuen Text.**
+>
+> - Texte stehen in `CUTZ/Resources/<sprache>.lproj/Localizable.strings`,
+>   je einmal für `de`, `en` und `ar`. Der Schlüssel ist der deutsche
+>   Satz selbst, `Text("Termin buchen")` funktioniert also unverändert.
+> - **Neuer deutscher Text heißt: alle drei Dateien anfassen.** Fehlt
+>   ein Eintrag, zeigt iOS stillschweigend den Schlüssel an — also
+>   deutschen Text in der englischen App. `LocalizationTests` fängt das ab.
+> - `Text(einString)` übersetzt **nicht**, nur `Text("literal")`. Nimmt
+>   eine Hilfsfunktion Text entgegen, muss der Parameter
+>   `LocalizedStringKey` heißen. Berechnete Texte brauchen
+>   `String(localized: "…")`.
+> - Der Testlauf steht fest auf Deutsch (`project.yml`, Schema →
+>   `test` → `language`). Ohne das richtet sich die App nach dem
+>   Rechner, und auf dem englischen Mac bei GitHub wird aus
+>   "Heute 18:30" ein "Today 18:30" — 20 Tests waren deswegen rot.
+> - Neu: `DistanceText` (Entfernung an einer Stelle formatiert) und
+>   `AvailabilityText.shortWeekdayNames` / `longWeekdayNames`.
+> - Für Arabisch dreht iOS das Layout. Deshalb überall
+>   `leading`/`trailing` statt `left`/`right` und `chevron.forward`
+>   statt `chevron.right`.
+
 ### Nächste konkrete Schritte
 
 **Beide zuerst:** Xcode installieren, Projekt zum Laufen bringen, App einmal
@@ -223,6 +344,22 @@ nie hat jemand die App danach im Simulator gesehen.** Grün heißt hier
 - [ ] Sind die Farbverläufe als Bildersatz akzeptabel oder störend?
 - [ ] Ist der Buchungsablauf wirklich in wenigen Sekunden durch?
 - [ ] Stimmen die Abstände auf kleinen Geräten (iPhone SE)?
+- [ ] Sieht die App auf **Arabisch** vernünftig aus? Das Layout wird
+      gespiegelt, aber ob alles sitzt, sieht man erst im Simulator.
+      Umschalten in der App: Profil → Einstellungen → Sprache.
+- [ ] Wechselt die Sprache wirklich **sofort**, ohne Neustart? Die
+      Tests können nur prüfen, dass die richtigen Texte vorliegen —
+      nicht, dass SwiftUI die Oberfläche danach neu zeichnet.
+- [ ] Die arabische Übersetzung ist Hocharabisch und stammt nicht von
+      einem Muttersprachler. Vor einer Veröffentlichung drüberlesen
+      lassen — vor allem die Anrede, das deutsche „du" lässt sich
+      nicht eins zu eins übertragen.
+- [ ] **Die ganze Friseurseite.** Sie ist gebaut und die Tests laufen,
+      aber gesehen hat sie noch niemand. Besonders die Tagesleiste:
+      Die Kacheln sitzen dort maßstäblich an ihrer Uhrzeit, und ob
+      das bei dicht liegenden Terminen noch lesbar ist, zeigt nur der
+      Simulator. Umschalten: Profil → „Bist du Friseur?", dann im
+      Wartezustand „Zum Ausprobieren selbst freigeben".
 
 ---
 

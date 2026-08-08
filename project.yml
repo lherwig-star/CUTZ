@@ -21,6 +21,9 @@ options:
     iOS: "17.0"
   createIntermediateGroups: true
   groupSortPosition: top
+  # Deutsch ist die Ausgangssprache: In den Sprachdateien stehen die
+  # deutschen Sätze als Schlüssel, übersetzt wird nur die rechte Seite.
+  developmentLanguage: de
 
 # Globale Build-Einstellungen für alle Targets
 settings:
@@ -70,6 +73,15 @@ targets:
         CFBundleDisplayName: CUTZ
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+
+        # Die Sprachen, die CUTZ anbietet. Nur was hier steht, taucht in
+        # den iOS-Einstellungen unter "Sprache" bei der App auf.
+        # Texte liegen in CUTZ/Resources/<sprache>.lproj/
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations:
+          - de
+          - en
+          - ar
         UILaunchScreen:
           UIColorName: ""
         UISupportedInterfaceOrientations:
@@ -101,9 +113,27 @@ schemes:
       targets:
         CUTZ: all
         CUTZTests: [test]
+    # Sprache und Region stehen fest — sonst richtet sich die App nach
+    # dem Rechner, auf dem sie gerade läuft.
+    #
+    # Das ist kein Schönheitsfehler, sondern hat die Tests reihenweise
+    # rot gemacht: Der Mac bei GitHub ist englisch eingestellt, also
+    # lieferte die App korrekt "Today 18:30" — die Tests erwarten aber
+    # "Heute 18:30". Deutsch ist unsere Ausgangssprache, also prüfen
+    # wir gegen Deutsch.
+    #
+    # Ob die Übersetzungen selbst vollständig sind, prüft davon
+    # unabhängig `LocalizationTests` direkt in den Sprachdateien.
+    #
+    # Zum Ausprobieren der anderen Sprachen in Xcode: hier kurz auf
+    # "en" bzw. "ar" stellen, ./scripts/setup.sh, starten.
     run:
       config: Debug
+      language: de
+      region: DE
     test:
       config: Debug
+      language: de
+      region: DE
       targets:
         - CUTZTests
