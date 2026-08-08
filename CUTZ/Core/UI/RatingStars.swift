@@ -16,7 +16,7 @@ struct RatingStars: View {
             ForEach(1...5, id: \.self) { position in
                 Image(systemName: symbolName(for: position))
                     .font(.caption)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Theme.star)
             }
 
             if showsNumber {

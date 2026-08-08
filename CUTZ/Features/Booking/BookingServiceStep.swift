@@ -38,7 +38,7 @@ private struct ServiceCard: View {
             HStack(spacing: 14) {
                 Image(systemName: service.category.symbolName)
                     .font(.title3)
-                    .foregroundStyle(isSelected ? Color.accentColor : .secondary)
+                    .foregroundStyle(isSelected ? Theme.accent : Theme.textSecondary)
                     .frame(width: 32)
 
                 VStack(alignment: .leading, spacing: 3) {
@@ -56,11 +56,11 @@ private struct ServiceCard: View {
                     .fontWeight(.semibold)
             }
             .padding(16)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
             .overlay {
                 RoundedRectangle(cornerRadius: 14)
                     .strokeBorder(
-                        isSelected ? Color.accentColor : Color.clear,
+                        isSelected ? Theme.accent : Color.clear,
                         lineWidth: 2
                     )
             }
@@ -77,5 +77,5 @@ private struct ServiceCard: View {
         )
         .padding()
     }
-    .background(Color(.systemGroupedBackground))
+    .background(Theme.background)
 }

@@ -37,10 +37,18 @@ targets:
     type: application
     platform: iOS
 
-    # Alle Swift-Dateien unter CUTZ/ werden automatisch eingesammelt.
-    # Neue Datei anlegen -> xcodegen generate -> fertig.
+    # Alle Dateien unter CUTZ/ werden automatisch eingesammelt — Swift-
+    # Dateien als Code, alles andere (z. B. Bilder in Resources/) als
+    # mitgelieferte Ressource. Neue Datei anlegen -> xcodegen generate.
+    #
+    # Ausgenommen ist, was nur uns beim Entwickeln interessiert: Die
+    # README erklärt den Ordner, und .DS_Store legt der Finder von selbst
+    # an. Beides gehört nicht in die fertige App.
     sources:
       - path: CUTZ
+        excludes:
+          - "**/.DS_Store"
+          - "Resources/README.md"
 
     settings:
       base:

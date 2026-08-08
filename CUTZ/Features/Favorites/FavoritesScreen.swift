@@ -21,7 +21,7 @@ struct FavoritesScreen: View {
                 }
             }
             .navigationTitle("Favoriten")
-            .background(Color(.systemGroupedBackground))
+            .background(Theme.background)
         }
         .sheet(item: $shopForProfile) { shop in
             NavigationStack {

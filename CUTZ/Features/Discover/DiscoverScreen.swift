@@ -28,7 +28,8 @@ struct DiscoverScreen: View {
             DiscoverMap(
                 shops: visibleShops,
                 selectedShopID: $selectedShopID,
-                cameraPosition: $cameraPosition
+                cameraPosition: $cameraPosition,
+                onOpenShop: { shopForProfile = $0 }
             )
             .ignoresSafeArea()
 
@@ -50,10 +51,10 @@ struct DiscoverScreen: View {
             .padding(.top, 8)
         }
 
-        // Der angetippte Pin wird in der Liste hervorgehoben. Die Liste
-        // bleibt dabei bewusst unten: Sie zeigt eine Karte, und die
-        // Karte darüber bleibt sichtbar. Würde sie aufklappen, verdeckte
-        // sie genau den Pin, den man gerade angetippt hat.
+        // Ein Tipp auf einen Pin öffnet direkt das Profil — dasselbe
+        // Ziel wie ein Tipp auf eine Zeile in der Liste. Beide Wege
+        // führen zum selben Ergebnis, und man muss nicht wissen, welcher
+        // der "richtige" ist.
 
         .sheet(isPresented: $isFilterShown) {
             FilterSheet(filter: $filter, resultCount: countResults)

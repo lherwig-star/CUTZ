@@ -1,4 +1,7 @@
 import SwiftUI
+// Für `UIImage(named:)` — SwiftUIs `Image(_:)` kann nicht prüfen,
+// ob es die Datei überhaupt gibt, und zeigt sonst ein leeres Feld.
+import UIKit
 
 /// Zeigt ein Bild an — oder einen Platzhalter, solange es keins gibt.
 ///
@@ -23,16 +26,30 @@ struct ShopImage: View {
     /// Das echte Bild, falls vorhanden.
     var url: URL? = nil
 
+    /// Name einer mitgelieferten Bilddatei (ohne Endung), die Vorrang
+    /// vor `url` hat. Fehlt die Datei, wird stillschweigend auf `url`
+    /// bzw. den Platzhalter zurückgefallen — die App zeigt also nie
+    /// eine kaputte Stelle, nur weil ein Bild noch nicht abgelegt wurde.
+    var bundledImageName: String? = nil
+
     /// Größe des Symbols in der Mitte.
     var symbolSize: CGFloat = 28
 
-    var symbolName = "scissors"
+    /// Ein SF-Symbol statt des CUTZ-Zeichens — für Personenbilder.
+    /// Bleibt es `nil`, wird das Logo gezeichnet.
+    var symbolName: String? = nil
 
     var body: some View {
         ZStack {
             placeholder
 
-            if let url {
+            if let bundled = bundledImage {
+                // Mitgeliefertes Bild: sofort da, kein Nachladen.
+                bundled
+                    .resizable()
+                    .scaledToFill()
+
+            } else if let url {
                 // `AsyncImage` lädt das Bild im Hintergrund. Solange es
                 // nicht da ist, bleibt der Platzhalter darunter sichtbar.
                 AsyncImage(url: url) { image in
@@ -47,31 +64,99 @@ struct ShopImage: View {
         .clipped()
     }
 
+    /// Sucht die mitgelieferte Datei im App-Bundle.
+    ///
+    /// Wird auf zwei Wegen gesucht, weil beide nötig sind:
+    ///
+    ///  1. `UIImage(named:)` findet Bilder aus einem Asset-Katalog.
+    ///  2. Für lose Dateien — und genau das sind unsere in `Resources/` —
+    ///     reicht das NICHT: `UIImage(named:)` kennt dort nur `.png` ohne
+    ///     Endung. Eine `.jpg` muss man über `Bundle.main.url` mit
+    ///     ausdrücklicher Endung heraussuchen. Deshalb die Schleife.
+    ///
+    /// Findet sich nichts, kommt `nil` zurück und die App fällt auf
+    /// `url` bzw. den Platzhalter zurück — es kann also nichts abstürzen,
+    /// wenn ein Bild noch fehlt.
+    private var bundledImage: Image? {
+        guard let bundledImageName else { return nil }
+        return Self.loadBundled(named: bundledImageName)
+    }
+
+    /// Einmal geladene Bilder werden behalten.
+    ///
+    /// Ohne diesen Zwischenspeicher würde das Bild bei JEDEM Neuzeichnen
+    /// erneut von der Platte gelesen und entpackt. In einer scrollenden
+    /// Liste fällt das sofort als Ruckeln auf.
+    private static var cache: [String: Image?] = [:]
+
+    private static func loadBundled(named name: String) -> Image? {
+        if let cached = cache[name] { return cached }
+
+        var result: Image?
+
+        if let assetImage = UIImage(named: name) {
+            result = Image(uiImage: assetImage)
+        } else {
+            for ext in ["jpg", "jpeg", "png", "heic"] {
+                if let url = Bundle.main.url(forResource: name, withExtension: ext),
+                   let fileImage = UIImage(contentsOfFile: url.path) {
+                    result = Image(uiImage: fileImage)
+                    break
+                }
+            }
+        }
+
+        cache[name] = result
+        return result
+    }
+
     private var placeholder: some View {
         LinearGradient(
             colors: Self.colors(for: seed),
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )
-        .overlay {
+        .overlay { mark }
+    }
+
+    /// Das Zeichen in der Mitte.
+    @ViewBuilder
+    private var mark: some View {
+        if let symbolName {
             Image(systemName: symbolName)
                 .font(.system(size: symbolSize, weight: .light))
-                .foregroundStyle(.white.opacity(0.55))
+                .foregroundStyle(.white.opacity(0.4))
+        } else {
+            // Das CUTZ-Zeichen ist breit und flach, deshalb ein liegendes
+            // Rechteck statt eines Quadrats.
+            CutzMark()
+                .fill(.white.opacity(0.35))
+                .frame(width: symbolSize * 1.5, height: symbolSize)
         }
     }
 
     // MARK: - Farbe aus Text ableiten
 
-    /// Eine feste Palette. Bewusst gedeckte, dunkle Töne — die App soll
-    /// hochwertig wirken, und darauf funktionieren weiße Schrift und
-    /// Symbole zuverlässig.
+    /// Eine feste Palette aus fast farblosen Grautönen.
+    ///
+    /// Vorher waren die Verläufe deutlich bunt (oliv, türkis, lila). Auf
+    /// der hellen Standardoberfläche fiel das nicht auf — im dunklen
+    /// Auftritt waren sie plötzlich das Farbigste auf dem Bildschirm und
+    /// zogen den Blick von den goldenen Sternen weg, der einzigen Farbe,
+    /// die etwas aussagt.
+    ///
+    /// Jetzt unterscheiden sich die Einträge nur noch durch Helligkeit
+    /// und einen Hauch Wärme bzw. Kälte. Das reicht, damit zwei Shops
+    /// nebeneinander nicht identisch wirken — und es bleibt ruhig genug,
+    /// dass die Platzhalter wie unscharfe Fotos wirken statt wie
+    /// Farbkacheln. Sobald echte Bilder da sind, sieht man davon nichts mehr.
     private static let palette: [[Color]] = [
-        [Color(red: 0.16, green: 0.18, blue: 0.24), Color(red: 0.28, green: 0.31, blue: 0.40)],
-        [Color(red: 0.24, green: 0.17, blue: 0.15), Color(red: 0.42, green: 0.29, blue: 0.24)],
-        [Color(red: 0.13, green: 0.22, blue: 0.22), Color(red: 0.22, green: 0.38, blue: 0.36)],
-        [Color(red: 0.21, green: 0.15, blue: 0.24), Color(red: 0.36, green: 0.26, blue: 0.42)],
-        [Color(red: 0.22, green: 0.20, blue: 0.14), Color(red: 0.38, green: 0.34, blue: 0.22)],
-        [Color(red: 0.14, green: 0.19, blue: 0.28), Color(red: 0.23, green: 0.33, blue: 0.47)]
+        [Color(red: 0.15, green: 0.15, blue: 0.16), Color(red: 0.27, green: 0.27, blue: 0.28)],
+        [Color(red: 0.18, green: 0.17, blue: 0.16), Color(red: 0.31, green: 0.29, blue: 0.27)],
+        [Color(red: 0.13, green: 0.14, blue: 0.15), Color(red: 0.24, green: 0.26, blue: 0.28)],
+        [Color(red: 0.17, green: 0.16, blue: 0.17), Color(red: 0.29, green: 0.28, blue: 0.30)],
+        [Color(red: 0.16, green: 0.16, blue: 0.14), Color(red: 0.28, green: 0.28, blue: 0.25)],
+        [Color(red: 0.14, green: 0.15, blue: 0.17), Color(red: 0.25, green: 0.27, blue: 0.30)]
     ]
 
     /// Wählt anhand des Textes einen Eintrag aus der Palette.

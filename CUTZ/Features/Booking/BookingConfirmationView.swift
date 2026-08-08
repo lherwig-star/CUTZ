@@ -33,6 +33,8 @@ struct BookingConfirmationView: View {
             actions
         }
         .padding(20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.background)
     }
 
     // MARK: - Bestandteile
@@ -106,15 +108,11 @@ struct BookingConfirmationView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)
+            .tint(Theme.textPrimary)
             .controlSize(.large)
 
-            Button(action: onDone) {
-                Text("Fertig")
-                    .fontWeight(.semibold)
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            Button("Fertig", action: onDone)
+                .buttonStyle(.primary)
         }
     }
 

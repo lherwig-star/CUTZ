@@ -53,14 +53,15 @@ struct BookingSummaryStep: View {
 
             totalRow
         }
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16))
     }
 
     // MARK: - Bestandteile
 
     private var shopHeader: some View {
         HStack(spacing: 12) {
-            ShopImage(seed: shop.id.uuidString, url: shop.imageURL, symbolSize: 20)
+            ShopImage(seed: shop.id.uuidString, url: shop.imageURL,
+                      bundledImageName: shop.imageName, symbolSize: 20)
                 .frame(width: 56, height: 56)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
 
@@ -142,5 +143,5 @@ struct BookingSummaryStep: View {
         onEdit: { _ in }
     )
     .padding()
-    .background(Color(.systemGroupedBackground))
+    .background(Theme.background)
 }

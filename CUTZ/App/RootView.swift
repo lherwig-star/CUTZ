@@ -43,6 +43,14 @@ struct RootView: View {
                 }
                 .tag(Tab.appointments)
         }
+        // Cremeweiß statt Blau für den ausgewählten Tab — passend zu
+        // `Theme.accent`, der Auswahlfarbe der ganzen App.
+        .tint(Theme.accent)
+        // Die App hat genau EIN Erscheinungsbild, unabhängig von der
+        // iPhone-Einstellung. Ohne das würde `Theme.background` (fast
+        // schwarz) im hellen Systemmodus neben plötzlich wieder hellen
+        // Systemflächen (Listen, Sheets) stehen und nicht mehr zusammenpassen.
+        .preferredColorScheme(.dark)
         // `.task` startet, sobald die View erscheint, und darf `await`
         // benutzen. Das ist der richtige Ort zum Nachladen von Daten.
         .task {
