@@ -2,11 +2,40 @@ import SwiftUI
 
 /// Die Suche, die sich über den Entdecken-Screen legt.
 ///
-/// Gesucht wird derzeit in Name, Beschreibung, Straße, Stadt und
-/// Postleitzahl. Die eigentliche Vergleichslogik liegt in `BarberSearch`
-/// — dadurch lässt sie sich später um Leistungen oder Barbernamen
-/// erweitern, ohne diese View anzufassen.
+/// ── Dieselbe Liste wie unten, nur durchsuchbar ────────────
+///
+/// Die Suche zeigt von Anfang an ALLE Barber — dieselben, in derselben
+/// Reihenfolge, mit derselben Kopfzeile („5 Barber · Sofort · Filter")
+/// wie die hochziehbare Liste auf der Karte. Wer tippt, grenzt die
+/// Liste ein; wer nichts tippt, sieht sie vollständig.
+///
+/// Vorher stand hier bei leerem Feld nur der Hinweis „Suche nach einem
+/// Barber…". Das ist eine Sackgasse: Man öffnet die Suche, sieht
+/// nichts und muss erst raten, was es überhaupt gibt.
+///
+/// ── Warum die Filter geteilt werden und nicht kopiert ─────
+///
+/// Der `filter` ist eine Bindung auf denselben Wert, mit dem auch
+/// Karte und untere Liste arbeiten. Schaltet man hier „Sofort" ein,
+/// gilt das nach dem Schließen auch dort. Zwei getrennte Filtersätze
+/// wären schlimmer als keine: Man stellt etwas ein, macht die Suche zu
+/// und die Liste zeigt etwas anderes.
+///
+/// Gesucht wird in Name, Beschreibung, Straße, Stadt und Postleitzahl.
+/// Die Vergleichslogik liegt in `BarberSearch`.
 struct SearchScreen: View {
+
+    /// Die bereits gefilterten und sortierten Barber. Das Filtern
+    /// erledigt `DiscoverScreen` — dort steht es ohnehin schon für die
+    /// Karte, und zweimal dieselbe Rechnung wäre zweimal Gelegenheit,
+    /// sie unterschiedlich zu machen.
+    let shops: [Barbershop]
+
+    @Binding var filter: BarberFilter
+
+    /// Wie viele Barber eine bestimmte Filtereinstellung übrig ließe.
+    /// Das Filter-Blatt zeigt die Zahl schon vor dem Bestätigen an.
+    let resultCount: (BarberFilter) -> Int
 
     /// Wird aufgerufen, wenn ein Ergebnis angetippt wurde.
     let onSelectShop: (Barbershop) -> Void
@@ -15,6 +44,7 @@ struct SearchScreen: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var query = ""
+    @State private var isFilterShown = false
 
     /// Sorgt dafür, dass die Tastatur beim Öffnen sofort da ist.
     /// Wer die Suche antippt, will tippen — nicht erst nochmal zielen.
@@ -25,9 +55,17 @@ struct SearchScreen: View {
             VStack(spacing: 0) {
                 searchField
 
-                if query.isEmpty {
-                    hint
-                } else if results.isEmpty {
+                BarberListHeader(
+                    count: results.count,
+                    isAvailableNowActive: filter.onlyAvailableNow,
+                    activeFilterCount: filter.activeCount,
+                    onToggleAvailableNow: toggleAvailableNow,
+                    onOpenFilter: { isFilterShown = true }
+                )
+                .padding(.horizontal, 16)
+                .padding(.bottom, 10)
+
+                if results.isEmpty {
                     noResults
                 } else {
                     resultList
@@ -40,6 +78,12 @@ struct SearchScreen: View {
                     Button("Fertig") { dismiss() }
                 }
             }
+        }
+        // Ein Blatt über einem Blatt. Das ist Absicht: Die Sortierung
+        // steht im Filter, und wer in der Suche sortieren will, soll
+        // dafür nicht erst die Suche schließen müssen.
+        .sheet(isPresented: $isFilterShown) {
+            FilterSheet(filter: $filter, resultCount: resultCount)
         }
         .onAppear { isFieldFocused = true }
     }
@@ -97,30 +141,46 @@ struct SearchScreen: View {
         .scrollDismissesKeyboard(.immediately)
     }
 
-    private var hint: some View {
-        VStack(spacing: 10) {
-            Image(systemName: "magnifyingglass")
-                .font(.largeTitle)
-                .foregroundStyle(.tertiary)
-            Text("Suche nach einem Barber, Salon oder Ort.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(.bottom, 80)
-    }
-
+    /// Leer kann jetzt zwei Gründe haben — die Suche oder die Filter.
+    /// Beides zu verwechseln wäre ärgerlich: Im einen Fall tippt man
+    /// weiter, im anderen schaltet man einen Filter aus.
+    @ViewBuilder
     private var noResults: some View {
-        ContentUnavailableView.search(text: query)
+        if query.isEmpty {
+            ContentUnavailableView(
+                "Zu streng gefiltert",
+                systemImage: "line.3.horizontal.decrease.circle",
+                description: Text("Nimm einen Filter zurück, dann tauchen wieder Barber auf.")
+            )
+        } else {
+            ContentUnavailableView.search(text: query)
+        }
     }
 
+    // MARK: - Ergebnisse
+
+    /// Erst filtern und sortieren (das ist schon passiert), dann
+    /// suchen. `BarberSearch.match` behält die Reihenfolge bei, die
+    /// eingestellte Sortierung überlebt die Suche also.
     private var results: [Barbershop] {
-        BarberSearch.match(query: query, in: appModel.shops)
+        BarberSearch.match(query: query, in: shops)
+    }
+
+    private func toggleAvailableNow() {
+        withAnimation(.snappy) {
+            filter.onlyAvailableNow.toggle()
+        }
     }
 }
 
 #Preview {
-    SearchScreen(onSelectShop: { _ in })
-        .environment(AppModel())
+    SearchScreen(
+        shops: MockData.shops,
+        // Ausgeschrieben statt `.none` — sonst könnte man es für das
+        // `nil` eines Optionals halten.
+        filter: .constant(BarberFilter.none),
+        resultCount: { _ in 0 },
+        onSelectShop: { _ in }
+    )
+    .environment(AppModel())
 }

@@ -11,11 +11,20 @@ enum BarberSearch {
     /// Sucht in Name, Beschreibung, Straße, Stadt und Postleitzahl.
     ///
     /// Die Reihenfolge der Ergebnisse folgt der Eingabeliste. Das ist
-    /// Absicht: Die Liste kommt bereits sortiert an, und eine zweite,
-    /// abweichende Sortierung würde nur verwirren.
+    /// Absicht: Die Liste kommt bereits gefiltert und sortiert an, und
+    /// eine zweite, abweichende Sortierung würde nur verwirren.
+    ///
+    /// **Leere Eingabe gibt alles zurück.** Eine Suche, in die nichts
+    /// eingetippt ist, grenzt eben nichts ein — der Suchbildschirm
+    /// zeigt dann dieselbe Liste wie die Karte. Früher kam hier eine
+    /// leere Liste heraus und stattdessen stand ein Hinweistext da;
+    /// man öffnete die Suche und sah erst mal nichts.
+    ///
+    /// So verhält es sich jetzt auch wie `matches(_:in:)` weiter
+    /// unten, das bei leerer Eingabe schon immer `true` gesagt hat.
     static func match(query: String, in shops: [Barbershop]) -> [Barbershop] {
         let needle = normalize(query)
-        guard !needle.isEmpty else { return [] }
+        guard !needle.isEmpty else { return shops }
 
         // Mehrere Wörter müssen ALLE vorkommen — "kassel fade" findet
         // dann nur Läden, auf die beides zutrifft.

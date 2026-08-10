@@ -115,7 +115,8 @@
 "Suche" = "Search";
 "Fertig" = "Done";
 "Eingabe löschen" = "Clear text";
-"Suche nach einem Barber, Salon oder Ort." = "Search for a barber, salon or place.";
+"Zu streng gefiltert" = "Filters too narrow";
+"Nimm einen Filter zurück, dann tauchen wieder Barber auf." = "Remove a filter and barbers will show up again.";
 
 /* ── Favourites ── */
 "Noch keine Favoriten" = "No favourites yet";

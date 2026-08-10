@@ -8,11 +8,14 @@ final class BarberSearchTests: XCTestCase {
 
     private let shops = MockData.shops
 
-    func testEmptyQueryFindsNothing() {
-        // Bewusst nichts statt alles: Solange man nichts eingegeben hat,
-        // soll ein Hinweis stehen, keine Liste aller Läden.
-        XCTAssertTrue(BarberSearch.match(query: "", in: shops).isEmpty)
-        XCTAssertTrue(BarberSearch.match(query: "   ", in: shops).isEmpty)
+    func testEmptyQueryKeepsEverything() {
+        // Wer nichts eingetippt hat, grenzt nichts ein: Der
+        // Suchbildschirm zeigt dann dieselbe Liste wie die Karte.
+        // Leerzeichen zählen dabei nicht als Eingabe.
+        XCTAssertEqual(BarberSearch.match(query: "", in: shops).map(\.id),
+                       shops.map(\.id))
+        XCTAssertEqual(BarberSearch.match(query: "   ", in: shops).map(\.id),
+                       shops.map(\.id))
     }
 
     func testFindsByName() {
@@ -68,6 +71,9 @@ final class BarberSearchTests: XCTestCase {
     }
 
     func testKeepsInputOrder() {
+        // Wichtig, seit die Suche eine bereits sortierte Liste bekommt:
+        // Sortiert sie um, hieße "nach Preis sortiert" nur so lange
+        // etwas, bis man den ersten Buchstaben tippt.
         let result = BarberSearch.match(query: "Kassel", in: shops)
 
         XCTAssertEqual(

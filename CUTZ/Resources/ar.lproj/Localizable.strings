@@ -123,7 +123,8 @@
 "Suche" = "البحث";
 "Fertig" = "تم";
 "Eingabe löschen" = "مسح النص";
-"Suche nach einem Barber, Salon oder Ort." = "ابحث عن حلاق أو صالون أو مكان.";
+"Zu streng gefiltert" = "التصفية ضيقة جدًا";
+"Nimm einen Filter zurück, dann tauchen wieder Barber auf." = "أزل أحد عوامل التصفية وسيظهر الحلاقون مجددًا.";
 
 /* ── Favoriten ── */
 "Noch keine Favoriten" = "لا توجد مفضلات بعد";

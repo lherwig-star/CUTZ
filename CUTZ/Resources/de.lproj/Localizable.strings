@@ -128,7 +128,8 @@
 "Suche" = "Suche";
 "Fertig" = "Fertig";
 "Eingabe löschen" = "Eingabe löschen";
-"Suche nach einem Barber, Salon oder Ort." = "Suche nach einem Barber, Salon oder Ort.";
+"Zu streng gefiltert" = "Zu streng gefiltert";
+"Nimm einen Filter zurück, dann tauchen wieder Barber auf." = "Nimm einen Filter zurück, dann tauchen wieder Barber auf.";
 
 /* ── Favoriten ── */
 "Noch keine Favoriten" = "Noch keine Favoriten";

@@ -58,11 +58,19 @@ struct DiscoverScreen: View {
         .sheet(isPresented: $isFilterShown) {
             FilterSheet(filter: $filter, resultCount: countResults)
         }
+        // Die Suche bekommt dieselbe Liste wie die Karte und dieselben
+        // Filter — nicht eine eigene Kopie davon. Was man dort
+        // einstellt, gilt hier weiter.
         .sheet(isPresented: $isSearchShown) {
-            SearchScreen(onSelectShop: { shop in
-                isSearchShown = false
-                shopForProfile = shop
-            })
+            SearchScreen(
+                shops: visibleShops,
+                filter: $filter,
+                resultCount: countResults,
+                onSelectShop: { shop in
+                    isSearchShown = false
+                    shopForProfile = shop
+                }
+            )
         }
         .sheet(isPresented: $isAccountShown) {
             AccountScreen()
