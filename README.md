@@ -43,6 +43,9 @@ hinter dem Knopf oben rechts. Dort steht nur, was man selten braucht.
 | Kalendereintrag | ✅ |
 | Favoriten (überleben den Neustart) | ✅ |
 | Termine: nächster, vergangene, erneut buchen | ✅ |
+| **Friseurseite**: Tagesplan, Buchungen, Statistiken, Profil | ✅ |
+| **Wiederkehrende Sperrzeiten** (Pause täglich, Ruhetag wöchentlich) | ✅ |
+| **Laufkundschaft** in einen freien Platz eintragen | ✅ |
 | Echte Daten aus der Cloud | ⏳ Phase 2 |
 | Login / eigene Bewertungen schreiben | ⏳ Phase 3 |
 
@@ -51,10 +54,11 @@ hinter dem Knopf oben rechts. Dort steht nur, was man selten braucht.
 > einem App-Neustart wieder weg — das ist so gewollt. Favoriten bleiben,
 > die liegen in den Geräteeinstellungen.
 >
-> **Bilder gibt es noch keine.** Statt grauer Kästen zeichnet `ShopImage`
-> Farbverläufe, die aus der Shop-ID abgeleitet werden — jeder Laden also
-> immer in derselben Farbe. Sobald echte Fotos da sind (Phase 5,
-> Supabase Storage), lädt dieselbe View sie ohne weitere Änderung.
+> **Die Läden sind echt.** In `CUTZ/Core/Data/KasselShops.swift` stehen 16
+> reale Kasseler Betriebe mit Adresse, Telefon und Öffnungszeiten, dazu je
+> ein Titelbild in `CUTZ/Resources/`. Was daran Platzhalter ist — Preise,
+> Bewertungen, Mitarbeiter, und die geschätzten Koordinaten — steht oben in
+> der Datei. **Vor jeder Veröffentlichung lesen.**
 
 Der komplette Fahrplan steht in **[PLAN.md](PLAN.md)**.
 
@@ -149,11 +153,19 @@ CUTZ/
 │   └── UI/                  wiederverwendete Bausteine (RatingStars, ShopRow)
 │
 └── Features/             ✅ Hier arbeitet jeder für sich
-    ├── Map/                 → Finn
-    ├── Search/              → Finn
-    ├── Profile/             → Lukas
-    └── Booking/             → Lukas
+    ├── Discover/            Karte, Suche, Filter    → Finn
+    ├── Profile/             Shop-Profil             → Lukas
+    ├── Booking/             Buchungsablauf, Termine → Lukas
+    ├── Favorites/           gemerkte Läden          → Lukas
+    ├── Account/             Nutzerprofil            → Lukas
+    ├── Partner/             die ganze Friseurseite  → Lukas
+    └── Onboarding/          Rollenwahl              → beide
 ```
+
+**Die App hat zwei Gesichter.** Beim ersten Start fragt sie, ob man Kunde
+oder Friseur ist. Kunden bekommen die drei Tabs von oben, Friseure vier
+eigene: Übersicht · Buchungen · Statistiken · Profil. Details in
+[CLAUDE.md](CLAUDE.md).
 
 Die Aufteilung ist bewusst so geschnitten, dass Finn und Lukas fast nie
 dieselbe Datei anfassen. Merge-Konflikte entstehen dadurch praktisch nur

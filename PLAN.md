@@ -231,7 +231,35 @@ hinterlegten Nummer reicht als Prüfung.
       flacher als ihre Mindesthöhe, und ragten deshalb ineinander
       (Begründung in `DayTimelineLayout`).
 
+### Sofort zu prüfen, wenn jemand die App auf einem Mac startet
+
+Diese Punkte lassen sich nur im Simulator beurteilen — auf Lukas' Seite
+gibt es keinen. Wer als Nächstes an einem Mac sitzt, sollte sie abhaken:
+
+- [ ] **Zoomen mit zwei Fingern.** MapKit kann das von Haus aus, wir haben
+      nichts abgeschaltet. Trotzdem gibt es zusätzlich zwei Zoom-Knöpfe am
+      rechten Rand. Fühlt sich das Zusammenziehen über der eingeklappten
+      Liste gut an, können die Knöpfe wieder weg — weder Apple Karten noch
+      Google Maps haben welche.
+      (Im Simulator zum Zoomen ⌥ Option halten und ziehen.)
+- [ ] **Sitzen die Titelbilder beim richtigen Laden?** Die Zuordnung kommt
+      aus der Lesereihenfolge des Notion-PDFs und ist an fünf von sechzehn
+      Stellen gegengeprüft (Holy Snip, Hair Star, Ali's, One Hair,
+      Gentlemen's). Die übrigen elf sind plausibel, aber ungeprüft.
+- [ ] **Stehen die Nadeln an der richtigen Stelle?** Die Koordinaten der
+      15 neuen Läden sind aus der Straßenlage geschätzt, nicht geocodiert
+      (siehe unten). Erwartbar sind Abweichungen von einigen Hundert Metern.
+- [ ] **Überlappen sich Nadeln trotz Zoom?** An der Kurt-Schumacher-Straße
+      liegen drei Läden dicht beieinander. Wenn es stört, wäre echtes
+      Clustering der nächste Schritt — das kann SwiftUIs `Map` nicht, dafür
+      bräuchte es `MKMapView` über `UIViewRepresentable`.
+
 ### Was fehlt — und warum es fehlt
+
+- [ ] **Koordinaten sauber geocodieren.** Die 15 Läden aus `KasselShops`
+      haben geschätzte Koordinaten — aus der Umgebung ohne Netzzugang war
+      kein Geocoding-Dienst erreichbar. Auf einem Mac ist das ein kurzes
+      Skript gegen Nominatim, einmal über alle Adressen.
 
 - [ ] **`shop_members` im Schema.** Es gibt noch kein Konzept „wem
       gehört dieser Laden". Der Freigabestatus liegt vorerst in
