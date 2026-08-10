@@ -104,10 +104,9 @@ final class NextAvailableSlotTests: XCTestCase {
     // MARK: - Abgeleitete Werte auf dem Shop
 
     func testShortestAndCheapestCanDiffer() {
-        // Bei "Fade Lounge Nord" ist der Buzz Cut sowohl der kürzeste
-        // als auch der günstigste — bei "Königs Barbershop" dagegen ist
-        // "Bart trimmen" das kürzeste UND günstigste. Der Test stellt
-        // vor allem sicher, dass beide Werte überhaupt geliefert werden.
+        // Der Test stellt vor allem sicher, dass jeder Laden überhaupt
+        // eine kürzeste und eine günstigste Leistung liefert — ohne die
+        // steht auf der Barber-Karte kein "ab"-Preis.
         for shop in MockData.shops {
             XCTAssertNotNil(shop.shortestService, "\(shop.name) ohne kürzeste Leistung")
             XCTAssertNotNil(shop.cheapestService, "\(shop.name) ohne günstigste Leistung")
@@ -116,11 +115,13 @@ final class NextAvailableSlotTests: XCTestCase {
     }
 
     func testCategoriesReflectTheServices() {
-        let fadeLounge = MockData.shops[1]
+        // Jeder Laden bietet Schnitt, Bart und Fade an — die Kategorien
+        // müssen sich also aus den Leistungen ergeben.
+        let shop = MockData.shops[1]
 
-        XCTAssertTrue(fadeLounge.categories.contains(.skinFade))
-        XCTAssertTrue(fadeLounge.categories.contains(.beard))
-        XCTAssertTrue(fadeLounge.categories.contains(.haircut))
+        XCTAssertTrue(shop.categories.contains(.skinFade))
+        XCTAssertTrue(shop.categories.contains(.beard))
+        XCTAssertTrue(shop.categories.contains(.haircut))
     }
 
     func testPriceShortHasNoDecimals() {

@@ -19,36 +19,36 @@ final class BarberSearchTests: XCTestCase {
     }
 
     func testFindsByName() {
-        let result = BarberSearch.match(query: "Fade Lounge", in: shops)
+        let result = BarberSearch.match(query: "Holy Snip", in: shops)
 
-        XCTAssertEqual(result.map(\.name), ["Fade Lounge Nord"])
+        XCTAssertEqual(result.map(\.name), ["Holy Snip Barbershop"])
     }
 
     func testIsCaseInsensitive() {
-        let lower = BarberSearch.match(query: "fade lounge", in: shops)
-        let upper = BarberSearch.match(query: "FADE LOUNGE", in: shops)
+        let lower = BarberSearch.match(query: "holy snip", in: shops)
+        let upper = BarberSearch.match(query: "HOLY SNIP", in: shops)
 
         XCTAssertEqual(lower.map(\.id), upper.map(\.id))
         XCTAssertFalse(lower.isEmpty)
     }
 
     func testIgnoresUmlauts() {
-        // "konigs" ohne Umlaut muss "Königs Barbershop" finden.
-        let result = BarberSearch.match(query: "konigs", in: shops)
+        // "omer" ohne Umlaut muss "Haarstudio Star Cut by Ömer" finden.
+        let result = BarberSearch.match(query: "omer", in: shops)
 
-        XCTAssertEqual(result.map(\.name), ["Königs Barbershop"])
+        XCTAssertEqual(result.map(\.name), ["Haarstudio Star Cut by Ömer"])
     }
 
     func testFindsByStreet() {
-        let result = BarberSearch.match(query: "Holländische", in: shops)
+        let result = BarberSearch.match(query: "Wolfhager", in: shops)
 
-        XCTAssertEqual(result.map(\.name), ["Fade Lounge Nord"])
+        XCTAssertEqual(result.map(\.name), ["Gentlemen's Barbershop"])
     }
 
     func testFindsByPostalCode() {
-        let result = BarberSearch.match(query: "34131", in: shops)
+        let result = BarberSearch.match(query: "34125", in: shops)
 
-        XCTAssertEqual(result.map(\.name), ["Wilhelmshöhe Grooming"])
+        XCTAssertEqual(result.map(\.name), ["Haarstudio New Style"])
     }
 
     func testFindsByCityReturnsAll() {
@@ -61,15 +61,19 @@ final class BarberSearchTests: XCTestCase {
     }
 
     func testAllWordsMustMatch() {
-        // "kassel fade" trifft nur den Laden, auf den beides zutrifft.
-        let both = BarberSearch.match(query: "kassel fade", in: shops)
-        XCTAssertEqual(both.map(\.name), ["Fade Lounge Nord"])
+        // "kassel wolfhager" trifft nur den Laden, auf den beides zutrifft.
+        let both = BarberSearch.match(query: "kassel wolfhager", in: shops)
+        XCTAssertEqual(both.map(\.name), ["Gentlemen's Barbershop"])
 
         // Ein Wort, das nirgends vorkommt, lässt nichts übrig.
         let none = BarberSearch.match(query: "kassel hamburg", in: shops)
         XCTAssertTrue(none.isEmpty)
     }
 
+    /// Die Suche läuft über die echten Kasseler Läden aus
+    /// `KasselShops`. Ändert sich diese Liste, müssen die Namen hier
+    /// mitgezogen werden — dafür prüft der Test dann aber auch etwas,
+    /// das es wirklich gibt.
     func testKeepsInputOrder() {
         // Wichtig, seit die Suche eine bereits sortierte Liste bekommt:
         // Sortiert sie um, hieße "nach Preis sortiert" nur so lange

@@ -58,216 +58,80 @@ enum MockData {
         UUID(uuidString: text)!
     }
 
-    static let shops: [Barbershop] = [
-        Barbershop(
-            id: shopID1,
-            name: "Königs Barbershop",
-            description: "Klassischer Herrenschnitt mit heißem Handtuch und Nassrasur. Mitten auf der Königsstraße.",
-            street: "Königsstraße 42",
-            postalCode: "34117",
-            city: "Kassel",
-            latitude: 51.3155,
-            longitude: 9.4930,
-            phone: "+49 561 1234567",
-            imageURL: nil,
-            priceLevel: 2,
-            averageRating: 4.7,
-            reviewCount: 184,
-            services: [
-                BarberService(id: id("a1000000-0000-0000-0000-000000000001"),
-                              name: "Herrenhaarschnitt", durationMinutes: 30,
-                              priceCents: 2600, category: .haircut),
-                BarberService(id: id("a1000000-0000-0000-0000-000000000002"),
-                              name: "Bart trimmen", durationMinutes: 20,
-                              priceCents: 1600, category: .beard),
-                BarberService(id: id("a1000000-0000-0000-0000-000000000003"),
-                              name: "Schnitt & Bart", durationMinutes: 60,
-                              priceCents: 3900, category: .hairAndBeard)
-            ],
-            openingHours: standardHours,
-            employees: [
-                BarberEmployee(id: id("b1000000-0000-0000-0000-000000000001"),
-                               name: "Samir", rating: 4.9, reviewCount: 96,
-                               specialties: [.skinFade, .beard]),
-                BarberEmployee(id: id("b1000000-0000-0000-0000-000000000002"),
-                               name: "Erol", rating: 4.7, reviewCount: 61,
-                               specialties: [.haircut, .hairAndBeard]),
-                BarberEmployee(id: id("b1000000-0000-0000-0000-000000000003"),
-                               name: "Tobias", rating: 4.5, reviewCount: 27,
-                               specialties: [.haircut])
-            ]
-        ),
+    /// Der Pilotkunde. Steht bewusst hier und nicht bei den
+    /// übrigen Kasseler Läden: Bei ihm sind auch Bewertung und
+    /// Öffnungszeiten belegt, und er ist der Laden, mit dem die
+    /// Friseurseite vorgeführt wird.
+    static let oneHair = Barbershop(
+        // ── Pilotkunde: echter Salon ────────────────────
+        //
+        // Der einzige Eintrag mit echten Daten. Name, Adresse,
+        // Koordinaten (über Nominatim geocodiert), Telefonnummer,
+        // Öffnungszeiten und Bewertung stammen vom Salon selbst
+        // bzw. aus dessen Branchenverzeichnis-Einträgen.
+        //
+        // NICHT echt sind: Preise, Dauern und die Mitarbeiter. Der
+        // Salon veröffentlicht keine Preisliste, deshalb stehen dort
+        // marktübliche Werte als Platzhalter — die müssen vor einem
+        // echten Piloten mit dem Inhaber abgeglichen werden.
+        id: shopID3,
+        name: "One Hair",
+        description: "Herrenfriseur in der Kasseler Mitte. Moderne und klassische Schnitte, Bartstyling und Pflege — durchgehend bis 20 Uhr geöffnet.",
+        street: "Friedrich-Ebert-Straße 48",
+        postalCode: "34117",
+        city: "Kassel",
+        latitude: 51.31535,
+        longitude: 9.48188,
+        phone: "+49 561 31743126",
+        // Titelbild: die mitgelieferte Datei hat Vorrang. Fehlt sie
+        // noch, greift die Adresse darunter — die App zeigt also
+        // nie ein leeres Feld.
+        imageURL: URL(string: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=80"),
+        imageName: "onehair-title",
+        priceLevel: 2,
+        averageRating: 4.8,
+        reviewCount: 248,
+        services: [
+            // ⚠️ Platzhalterpreise — siehe Hinweis oben.
+            BarberService(id: id("a3000000-0000-0000-0000-000000000001"),
+                          name: "Herrenhaarschnitt", durationMinutes: 30,
+                          priceCents: 2200, category: .haircut),
+            BarberService(id: id("a3000000-0000-0000-0000-000000000002"),
+                          name: "Schnitt & Bart", durationMinutes: 50,
+                          priceCents: 3400, category: .hairAndBeard),
+            BarberService(id: id("a3000000-0000-0000-0000-000000000003"),
+                          name: "Bart trimmen", durationMinutes: 20,
+                          priceCents: 1400, category: .beard),
+            BarberService(id: id("a3000000-0000-0000-0000-000000000004"),
+                          name: "Fade", durationMinutes: 40,
+                          priceCents: 2800, category: .skinFade)
+        ],
+        openingHours: oneHairHours,
+        employees: [
+            // Namen sind Platzhalter — der Salon nennt öffentlich
+            // keine Mitarbeiter.
+            BarberEmployee(id: id("b3000000-0000-0000-0000-000000000001"),
+                           name: "Mitarbeiter 1", rating: 4.8, reviewCount: 132,
+                           specialties: [.haircut, .skinFade]),
+            BarberEmployee(id: id("b3000000-0000-0000-0000-000000000002"),
+                           name: "Mitarbeiter 2", rating: 4.7, reviewCount: 96,
+                           specialties: [.beard, .hairAndBeard])
+        ],
+        portfolioImageURLs: [
+            URL(string: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80")!,
+            URL(string: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80")!,
+            URL(string: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=80")!
+        ]
+    )
 
-        Barbershop(
-            id: shopID2,
-            name: "Fade Lounge Nord",
-            description: "Spezialisiert auf Fades, Skin Fades und moderne Styles. Junges Team, laute Musik.",
-            street: "Holländische Straße 74",
-            postalCode: "34127",
-            city: "Kassel",
-            latitude: 51.3262,
-            longitude: 9.4878,
-            phone: "+49 561 2345678",
-            imageURL: nil,
-            priceLevel: 3,
-            averageRating: 4.9,
-            reviewCount: 231,
-            services: [
-                BarberService(id: id("a2000000-0000-0000-0000-000000000001"),
-                              name: "Skin Fade", durationMinutes: 45,
-                              priceCents: 3300, category: .skinFade),
-                BarberService(id: id("a2000000-0000-0000-0000-000000000002"),
-                              name: "Buzz Cut", durationMinutes: 15,
-                              priceCents: 1400, category: .haircut),
-                BarberService(id: id("a2000000-0000-0000-0000-000000000003"),
-                              name: "Komplettpaket", durationMinutes: 75,
-                              priceCents: 5500, category: .hairAndBeard),
-                BarberService(id: id("a2000000-0000-0000-0000-000000000004"),
-                              name: "Beard Shape", durationMinutes: 20,
-                              priceCents: 1800, category: .beard)
-            ],
-            openingHours: lateHours,
-            employees: [
-                BarberEmployee(id: id("b2000000-0000-0000-0000-000000000001"),
-                               name: "Deniz", rating: 5.0, reviewCount: 142,
-                               specialties: [.skinFade, .haircut]),
-                BarberEmployee(id: id("b2000000-0000-0000-0000-000000000002"),
-                               name: "Luis", rating: 4.8, reviewCount: 74,
-                               specialties: [.skinFade, .beard])
-            ]
-        ),
-
-        Barbershop(
-            // ── Pilotkunde: echter Salon ────────────────────
-            //
-            // Der einzige Eintrag mit echten Daten. Name, Adresse,
-            // Koordinaten (über Nominatim geocodiert), Telefonnummer,
-            // Öffnungszeiten und Bewertung stammen vom Salon selbst
-            // bzw. aus dessen Branchenverzeichnis-Einträgen.
-            //
-            // NICHT echt sind: Preise, Dauern und die Mitarbeiter. Der
-            // Salon veröffentlicht keine Preisliste, deshalb stehen dort
-            // marktübliche Werte als Platzhalter — die müssen vor einem
-            // echten Piloten mit dem Inhaber abgeglichen werden.
-            id: shopID3,
-            name: "One Hair",
-            description: "Herrenfriseur in der Kasseler Mitte. Moderne und klassische Schnitte, Bartstyling und Pflege — durchgehend bis 20 Uhr geöffnet.",
-            street: "Friedrich-Ebert-Straße 48",
-            postalCode: "34117",
-            city: "Kassel",
-            latitude: 51.31535,
-            longitude: 9.48188,
-            phone: "+49 561 31743126",
-            // Titelbild: die mitgelieferte Datei hat Vorrang. Fehlt sie
-            // noch, greift die Adresse darunter — die App zeigt also
-            // nie ein leeres Feld.
-            imageURL: URL(string: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=80"),
-            imageName: "onehair-title",
-            priceLevel: 2,
-            averageRating: 4.8,
-            reviewCount: 248,
-            services: [
-                // ⚠️ Platzhalterpreise — siehe Hinweis oben.
-                BarberService(id: id("a3000000-0000-0000-0000-000000000001"),
-                              name: "Herrenhaarschnitt", durationMinutes: 30,
-                              priceCents: 2200, category: .haircut),
-                BarberService(id: id("a3000000-0000-0000-0000-000000000002"),
-                              name: "Schnitt & Bart", durationMinutes: 50,
-                              priceCents: 3400, category: .hairAndBeard),
-                BarberService(id: id("a3000000-0000-0000-0000-000000000003"),
-                              name: "Bart trimmen", durationMinutes: 20,
-                              priceCents: 1400, category: .beard),
-                BarberService(id: id("a3000000-0000-0000-0000-000000000004"),
-                              name: "Fade", durationMinutes: 40,
-                              priceCents: 2800, category: .skinFade)
-            ],
-            openingHours: oneHairHours,
-            employees: [
-                // Namen sind Platzhalter — der Salon nennt öffentlich
-                // keine Mitarbeiter.
-                BarberEmployee(id: id("b3000000-0000-0000-0000-000000000001"),
-                               name: "Mitarbeiter 1", rating: 4.8, reviewCount: 132,
-                               specialties: [.haircut, .skinFade]),
-                BarberEmployee(id: id("b3000000-0000-0000-0000-000000000002"),
-                               name: "Mitarbeiter 2", rating: 4.7, reviewCount: 96,
-                               specialties: [.beard, .hairAndBeard])
-            ],
-            portfolioImageURLs: [
-                URL(string: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80")!,
-                URL(string: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80")!,
-                URL(string: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=80")!
-            ]
-        ),
-
-        Barbershop(
-            id: shopID4,
-            name: "Wilhelmshöhe Grooming",
-            description: "Gehobenes Ambiente nahe dem Bergpark, Espresso inklusive. Termin empfohlen.",
-            street: "Wilhelmshöher Allee 259",
-            postalCode: "34131",
-            city: "Kassel",
-            latitude: 51.3124,
-            longitude: 9.4571,
-            phone: "+49 561 4567890",
-            imageURL: nil,
-            priceLevel: 3,
-            averageRating: 4.6,
-            reviewCount: 93,
-            services: [
-                BarberService(id: id("a4000000-0000-0000-0000-000000000001"),
-                              name: "Signature Cut", durationMinutes: 60,
-                              priceCents: 5900, category: .haircut),
-                BarberService(id: id("a4000000-0000-0000-0000-000000000002"),
-                              name: "Nassrasur", durationMinutes: 45,
-                              priceCents: 4200, category: .beard),
-                BarberService(id: id("a4000000-0000-0000-0000-000000000003"),
-                              name: "Cut & Beard Deluxe", durationMinutes: 90,
-                              priceCents: 8900, category: .hairAndBeard)
-            ],
-            openingHours: standardHours,
-            employees: [
-                BarberEmployee(id: id("b4000000-0000-0000-0000-000000000001"),
-                               name: "Julian", rating: 4.8, reviewCount: 64,
-                               specialties: [.haircut, .hairAndBeard]),
-                BarberEmployee(id: id("b4000000-0000-0000-0000-000000000002"),
-                               name: "Marco", rating: 4.4, reviewCount: 29,
-                               specialties: [.beard])
-            ]
-        ),
-
-        Barbershop(
-            id: shopID5,
-            name: "Südstadt Razor",
-            description: "Walk-ins willkommen. Barbier-Handwerk ohne Schnickschnack, seit 2011.",
-            street: "Frankfurter Straße 55",
-            postalCode: "34121",
-            city: "Kassel",
-            latitude: 51.3052,
-            longitude: 9.4906,
-            phone: "+49 561 5678901",
-            imageURL: nil,
-            priceLevel: 2,
-            averageRating: 4.0,
-            reviewCount: 41,
-            services: [
-                BarberService(id: id("a5000000-0000-0000-0000-000000000001"),
-                              name: "Classic Cut", durationMinutes: 30,
-                              priceCents: 2300, category: .haircut),
-                BarberService(id: id("a5000000-0000-0000-0000-000000000002"),
-                              name: "Bart-Styling", durationMinutes: 30,
-                              priceCents: 2000, category: .beard),
-                BarberService(id: id("a5000000-0000-0000-0000-000000000003"),
-                              name: "Fade", durationMinutes: 40,
-                              priceCents: 2800, category: .skinFade)
-            ],
-            openingHours: standardHours,
-            employees: [
-                BarberEmployee(id: id("b5000000-0000-0000-0000-000000000001"),
-                               name: "Kai", rating: 4.2, reviewCount: 33,
-                               specialties: [.haircut, .skinFade])
-            ]
-        )
-    ]
+    /// Alle Läden, die die App kennt.
+    ///
+    /// Der Pilotkunde zuerst, danach die übrigen Kasseler Betriebe
+    /// aus `KasselShops`. Die früher hier stehenden erfundenen Läden
+    /// ("Königs Barbershop", "Fade Lounge Nord", "Wilhelmshöhe
+    /// Grooming", "Südstadt Razor") sind entfallen — auf der Karte
+    /// stehen jetzt nur noch reale Adressen.
+    static let shops: [Barbershop] = [oneHair] + KasselShops.all
 
     static let reviews: [Review] = [
         Review(id: id("c0000000-0000-0000-0000-000000000001"), shopID: shopID1,

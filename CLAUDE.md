@@ -20,6 +20,9 @@ CUTZ/App/        Einstieg (CutzApp), Weiche (RootView), die beiden
                  Tab-Leisten (CustomerRootView, PartnerRootView), AppModel
 CUTZ/Core/       Gemeinsam: Models, Data (Repositories), Localization,
                  Services, UI-Bausteine
+                 Data/KasselShops.swift = die echten Kasseler Betriebe.
+                 Was darin echt ist und was Platzhalter, steht oben in
+                 der Datei — bitte vor jeder Veröffentlichung lesen.
 CUTZ/Features/   Kunden: Discover/ · Profile/ · Booking/ · Favorites/ · Account/
                  Friseur: Partner/
                  Beide:   Onboarding/
