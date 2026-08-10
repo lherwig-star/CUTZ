@@ -39,6 +39,26 @@ struct CutzApp: App {
                 .environment(\.locale, appModel.language.current.locale)
                 .environment(\.layoutDirection, appModel.language.current.layoutDirection)
 
+                // ── Warum die Oberfläche beim Sprachwechsel neu entsteht ──
+                //
+                // `.id(…)` sagt SwiftUI: Ändert sich dieser Wert, ist das
+                // eine ANDERE View. Alles darunter wird weggeworfen und
+                // frisch aufgebaut, statt nur aktualisiert.
+                //
+                // Klingt nach Verschwendung, ist aber der Unterschied
+                // zwischen "funktioniert" und "kaputt": Listen, Tab-Leiste
+                // und Navigation sind unter SwiftUI noch alte UIKit-Bauteile.
+                // Die fragen die Leserichtung EINMAL beim Anlegen ab und
+                // merken sich das. Stellt man von Arabisch zurück auf
+                // Deutsch, wechselt der Text sofort — das Layout dieser
+                // Bauteile bleibt aber von rechts nach links stehen, und
+                // die Oberfläche sieht seitenverkehrt aus.
+                //
+                // Beim Umschalten der Sprache ist ein kurzer Neuaufbau
+                // ohnehin nicht zu bemerken: Man tut es einmal und wartet
+                // ohnehin darauf, dass sich alles ändert.
+                .id(appModel.language.current)
+
                 // ── Ein festes Erscheinungsbild ───────────────────
                 //
                 // CUTZ ist durchgehend dunkel, unabhängig davon, was am

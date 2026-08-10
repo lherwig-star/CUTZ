@@ -39,7 +39,7 @@ struct PartnerDayTimeline: View {
             ForEach(entries) { entry in
                 PartnerEntryCard(
                     entry: entry,
-                    freeStarts: FreeSlots.starts(
+                    freeSlots: FreeSlots.availability(
                         in: entry,
                         minimumMinutes: shortestServiceMinutes
                     ),

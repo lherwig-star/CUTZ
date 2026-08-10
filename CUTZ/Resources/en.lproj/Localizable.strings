@@ -400,4 +400,5 @@
 /* ── Barber side: free spots ── */
 "Services" = "Services";
 "Zu kurz für einen Termin" = "Too short for an appointment";
+"Vorbei" = "Over";
 "partner.addAt" = "Add appointment at %@";

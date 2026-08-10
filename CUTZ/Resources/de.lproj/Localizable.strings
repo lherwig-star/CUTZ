@@ -417,5 +417,6 @@
 /* ── Friseurseite: freie Plätze im Tagesplan ── */
 "Services" = "Services";
 "Zu kurz für einen Termin" = "Zu kurz für einen Termin";
+"Vorbei" = "Vorbei";
 /* Vorlesehilfe für ein Zeitfeld: "Termin um 09:30 eintragen". */
 "partner.addAt" = "Termin um %@ eintragen";

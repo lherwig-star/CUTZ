@@ -61,6 +61,16 @@ final class LanguageSwitchTests: XCTestCase {
 
     // MARK: - Leserichtung
 
+    // Diese beiden Tests prüfen die Zuordnung Sprache → Leserichtung.
+    // Sie reichen NICHT, um die Oberfläche zu retten: Listen, Tab-Leiste
+    // und Navigation sind UIKit-Bauteile, die die Leserichtung einmal
+    // beim Anlegen abfragen und sich merken. Beim Zurückschalten von
+    // Arabisch auf Deutsch blieb die halbe Oberfläche deshalb
+    // seitenverkehrt stehen, obwohl der Wert hier längst wieder
+    // `leftToRight` war. Behoben wird das in `CutzApp` mit `.id(…)`,
+    // das die Oberfläche neu aufbaut — prüfen lässt sich das nur am
+    // laufenden Bildschirm.
+
     func testArabicReadsFromRightToLeft() {
         XCTAssertEqual(AppLanguage.arabic.layoutDirection, .rightToLeft)
     }

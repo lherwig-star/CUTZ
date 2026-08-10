@@ -18,9 +18,9 @@ struct PartnerEntryCard: View {
 
     let entry: DayEntry
 
-    /// Die antippbaren Startzeiten in einer freien Lücke. Rechnet
-    /// `FreeSlots` aus, die Kachel zeigt sie nur.
-    var freeStarts: [Date] = []
+    /// Was in einer freien Lücke möglich ist. Rechnet `FreeSlots` aus,
+    /// die Kachel zeigt es nur. Bei Terminen und Pausen ohne Bedeutung.
+    var freeSlots: FreeSlots.Availability = .tooShort
 
     /// Wird mit der angetippten Startzeit aufgerufen — dort trägt der
     /// Friseur die Laufkundschaft ein.
@@ -141,12 +141,13 @@ struct PartnerEntryCard: View {
             }
             .foregroundStyle(.tertiary)
 
-            if freeStarts.isEmpty {
-                Text("Zu kurz für einen Termin")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-            } else {
-                slotGrid
+            switch freeSlots {
+            case .slots(let starts):
+                slotGrid(starts)
+            case .tooShort:
+                hint("Zu kurz für einen Termin")
+            case .over:
+                hint("Vorbei")
             }
         }
         .padding(10)
@@ -160,18 +161,25 @@ struct PartnerEntryCard: View {
         )
     }
 
+    /// Die Erklärung, warum hier nichts anzutippen ist.
+    private func hint(_ text: LocalizedStringKey) -> some View {
+        Text(text)
+            .font(.caption)
+            .foregroundStyle(.tertiary)
+    }
+
     /// Die Plätze als Raster.
     ///
     /// `adaptive` heißt: SwiftUI legt so viele Felder nebeneinander,
     /// wie bei der Mindestbreite hineinpassen, und bricht selbst um.
     /// Auf einem kleinen iPhone sind das drei, auf einem großen vier —
     /// ohne dass wir das ausrechnen müssen.
-    private var slotGrid: some View {
+    private func slotGrid(_ starts: [Date]) -> some View {
         LazyVGrid(
             columns: [GridItem(.adaptive(minimum: 68), spacing: 6)],
             spacing: 6
         ) {
-            ForEach(freeStarts, id: \.self) { start in
+            ForEach(starts, id: \.self) { start in
                 Button {
                     onPickSlot?(start)
                 } label: {
@@ -244,7 +252,7 @@ struct PartnerEntryCard: View {
         ForEach(entries) { entry in
             PartnerEntryCard(
                 entry: entry,
-                freeStarts: FreeSlots.starts(in: entry, minimumMinutes: 20, now: nine)
+                freeSlots: FreeSlots.availability(in: entry, minimumMinutes: 20, now: nine)
             )
             .frame(height: DayTimelineLayout.height(for: entry))
         }
