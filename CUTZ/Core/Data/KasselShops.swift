@@ -18,6 +18,12 @@ import Foundation
 /// gewählt, damit sich die App vorführen lässt — sie stammen NICHT von
 /// den Betrieben.
 ///
+/// **Die Titelbilder** liegen in `CUTZ/Resources/` und stammen aus
+/// unserer eigenen Sammlung (`<laden>-title.jpg`). Sie werden über
+/// `imageName` geladen, sind also sofort da und brauchen kein Netz.
+/// Vor einer Veröffentlichung ist zu klären, ob wir sie zeigen dürfen —
+/// bei fremden Aufnahmen braucht es die Erlaubnis des Ladens.
+///
 /// ── Warum das ausdrücklich hier steht ─────────────────────
 ///
 /// Das sind reale Läden mit realen Telefonnummern. Eine erfundene
@@ -49,6 +55,7 @@ enum KasselShops {
             longitude: 9.47250,
             phone: "+49 561 50350104",
             imageURL: nil,
+            imageName: "holysnip-title",
             priceLevel: 1,
             averageRating: 4.6,
             reviewCount: 118,
@@ -67,6 +74,7 @@ enum KasselShops {
             longitude: 9.48940,
             phone: nil,
             imageURL: nil,
+            imageName: "alisbarbershop-title",
             priceLevel: 2,
             averageRating: 4.7,
             reviewCount: 142,
@@ -85,6 +93,7 @@ enum KasselShops {
             longitude: 9.46920,
             phone: "+49 561 50350345",
             imageURL: nil,
+            imageName: "classicgentle-title",
             priceLevel: 2,
             averageRating: 4.8,
             reviewCount: 65,
@@ -103,6 +112,7 @@ enum KasselShops {
             longitude: 9.48790,
             phone: "+49 176 63705485",
             imageURL: nil,
+            imageName: "memos-title",
             priceLevel: 1,
             averageRating: 4.7,
             reviewCount: 98,
@@ -121,6 +131,7 @@ enum KasselShops {
             longitude: 9.49380,
             phone: "+49 561 70561016",
             imageURL: nil,
+            imageName: "cutline-title",
             priceLevel: 1,
             averageRating: 4.5,
             reviewCount: 74,
@@ -139,6 +150,7 @@ enum KasselShops {
             longitude: 9.49680,
             phone: "+49 561 9530805",
             imageURL: nil,
+            imageName: "burhan-title",
             priceLevel: 1,
             averageRating: 4.4,
             reviewCount: 61,
@@ -157,6 +169,7 @@ enum KasselShops {
             longitude: 9.48850,
             phone: "+49 561 9798123",
             imageURL: nil,
+            imageName: "starcut-title",
             priceLevel: 2,
             averageRating: 4.6,
             reviewCount: 87,
@@ -175,6 +188,7 @@ enum KasselShops {
             longitude: 9.49440,
             phone: nil,
             imageURL: nil,
+            imageName: "sino-title",
             priceLevel: 2,
             averageRating: 4.5,
             reviewCount: 52,
@@ -193,6 +207,7 @@ enum KasselShops {
             longitude: 9.49520,
             phone: nil,
             imageURL: nil,
+            imageName: "hanans-title",
             priceLevel: 1,
             averageRating: 4.3,
             reviewCount: 38,
@@ -211,6 +226,7 @@ enum KasselShops {
             longitude: 9.48160,
             phone: "+49 561 7015040",
             imageURL: nil,
+            imageName: "keremkirali-title",
             priceLevel: 3,
             averageRating: 4.9,
             reviewCount: 156,
@@ -237,6 +253,7 @@ enum KasselShops {
             longitude: 9.47380,
             phone: "+49 176 30609535",
             imageURL: nil,
+            imageName: "gentlemens-title",
             priceLevel: 2,
             averageRating: 4.8,
             reviewCount: 71,
@@ -255,6 +272,7 @@ enum KasselShops {
             longitude: 9.51080,
             phone: "+49 561 70299925",
             imageURL: nil,
+            imageName: "newstyle-title",
             priceLevel: 1,
             averageRating: 4.2,
             reviewCount: 44,
@@ -273,6 +291,7 @@ enum KasselShops {
             longitude: 9.49496,
             phone: "+49 561 20193456",
             imageURL: nil,
+            imageName: "friseurvip2-title",
             priceLevel: 1,
             averageRating: 4.4,
             reviewCount: 99,
@@ -291,6 +310,7 @@ enum KasselShops {
             longitude: 9.49370,
             phone: "+49 561 13874",
             imageURL: nil,
+            imageName: "hairstar-title",
             priceLevel: 1,
             averageRating: 4.5,
             reviewCount: 66,
@@ -309,6 +329,7 @@ enum KasselShops {
             longitude: 9.49240,
             phone: "+49 561 770407",
             imageURL: nil,
+            imageName: "kasselerfrise-title",
             priceLevel: 2,
             averageRating: 4.6,
             reviewCount: 57,

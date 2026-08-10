@@ -39,12 +39,24 @@ struct DiscoverMap: View {
     /// man die Karte verschiebt oder zoomt.
     @State private var cameraTick = 0
 
+    /// Der Ausschnitt, den man gerade sieht.
+    ///
+    /// Wird für die Zoom-Knöpfe gebraucht: Um hineinzuzoomen, muss man
+    /// wissen, wie weit man gerade draußen ist. `MapCameraPosition`
+    /// verrät das nicht — die Kamera kann auch einem Standort folgen
+    /// oder auf einen Punkt gerichtet sein, dann gibt es gar keinen
+    /// festen Ausschnitt. Deshalb merken wir ihn uns bei jeder
+    /// Bewegung selbst.
+    @State private var visibleRegion: MKCoordinateRegion?
+
     var body: some View {
         MapReader { proxy in
             mapContent
                 .overlay { userDot(proxy: proxy) }
-                .onMapCameraChange(frequency: .continuous) { _ in
+                .overlay(alignment: .trailing) { zoomButtons }
+                .onMapCameraChange(frequency: .continuous) { context in
                     cameraTick &+= 1
+                    visibleRegion = context.region
                 }
         }
     }
@@ -62,7 +74,7 @@ struct DiscoverMap: View {
                 EmptyView()
             }
 
-            ForEach(shops) { shop in
+            ForEach(shopsInDrawingOrder) { shop in
                 Annotation(shop.name, coordinate: shop.coordinate) {
                     MapPin(
                         shop: shop,
@@ -127,6 +139,89 @@ struct DiscoverMap: View {
         .brightness(-0.03)
         .mapControls {
             MapUserLocationButton()
+        }
+    }
+
+    /// Die Läden in Zeichenreihenfolge: der ausgewählte zuletzt.
+    ///
+    /// In Kassel liegen mehrere Läden dicht beieinander — an der Unteren
+    /// Königsstraße gleich zwei, an der Kurt-Schumacher-Straße drei. Ihre
+    /// Nadeln überdecken sich dann. SwiftUI zeichnet in der Reihenfolge
+    /// der Liste, das Letzte liegt oben. Steht der ausgewählte Laden
+    /// hinten, ist er auch dann vollständig zu sehen, wenn ein Nachbar
+    /// eigentlich davor läge.
+    private var shopsInDrawingOrder: [Barbershop] {
+        guard let selectedShopID else { return shops }
+        return shops.filter { $0.id != selectedShopID }
+            + shops.filter { $0.id == selectedShopID }
+    }
+
+    // MARK: - Zoom
+
+    /// Die beiden Zoom-Knöpfe am rechten Rand.
+    ///
+    /// ── Warum es sie überhaupt braucht ────────────────────
+    ///
+    /// Zusammenziehen mit zwei Fingern geht auch — aber die Liste deckt
+    /// die untere Hälfte des Bildschirms ab, und im verbleibenden
+    /// Streifen ist für eine Zwei-Finger-Geste kaum Platz. Mit einer
+    /// Hand am Telefon schon gar nicht.
+    ///
+    /// Sie sitzen mittig am rechten Rand: oben rechts liegt schon
+    /// Apples Standort-Knopf, unten die Liste.
+    private var zoomButtons: some View {
+        VStack(spacing: 1) {
+            zoomButton(symbol: "plus", label: "Hineinzoomen") {
+                zoom(by: 0.5)
+            }
+            zoomButton(symbol: "minus", label: "Herauszoomen") {
+                zoom(by: 2)
+            }
+        }
+        .background(Theme.divider)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .shadow(color: .black.opacity(0.4), radius: 6, y: 2)
+        .padding(.trailing, 12)
+    }
+
+    private func zoomButton(
+        symbol: String,
+        label: LocalizedStringKey,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Theme.textPrimary)
+                .frame(width: 42, height: 42)
+                .background(Theme.surfaceElevated)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+    }
+
+    /// Zoomt um den Mittelpunkt des aktuellen Ausschnitts.
+    ///
+    /// - Parameter factor: kleiner als 1 heißt näher heran, größer als 1
+    ///   weiter weg.
+    ///
+    /// Die Grenzen sind Absicht. Ohne sie zoomt man mit ein paar Tippern
+    /// entweder in einen einzelnen Bürgersteig hinein oder so weit
+    /// heraus, dass Kassel ein Punkt ist — und findet in beiden Fällen
+    /// nicht mehr zurück.
+    private func zoom(by factor: Double) {
+        guard let region = visibleRegion else { return }
+
+        let latitude = min(max(region.span.latitudeDelta * factor, 0.002), 0.5)
+        let longitude = min(max(region.span.longitudeDelta * factor, 0.002), 0.5)
+
+        withAnimation(.easeInOut(duration: 0.25)) {
+            cameraPosition = .region(
+                MKCoordinateRegion(
+                    center: region.center,
+                    span: MKCoordinateSpan(latitudeDelta: latitude, longitudeDelta: longitude)
+                )
+            )
         }
     }
 
