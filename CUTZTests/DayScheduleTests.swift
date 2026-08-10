@@ -211,28 +211,9 @@ final class DayScheduleTests: XCTestCase {
         XCTAssertEqual(entries.first?.kind, .free)
     }
 
-    // MARK: - Beschriftung
-
-    func testHourLabelsCoverTheOpeningHours() {
-        XCTAssertEqual(
-            DaySchedule.hourLabels(for: day, shop: makeShop(), calendar: calendar),
-            Array(9...18)
-        )
-    }
-
-    func testHourLabelsRoundOutwards() {
-        // Öffnet der Laden um 9:30 und schließt um 18:30, soll die
-        // Beschriftung trotzdem bei vollen Stunden stehen.
-        var shop = makeShop()
-        shop.openingHours = (1...7).map {
-            OpeningHour(weekday: $0, opensAtMinute: 9 * 60 + 30, closesAtMinute: 18 * 60 + 30)
-        }
-
-        XCTAssertEqual(
-            DaySchedule.hourLabels(for: day, shop: shop, calendar: calendar),
-            Array(9...19)
-        )
-    }
+    // Die Tests zu `hourLabels` sind entfallen: Die Tagesleiste hat
+    // keine Stundenspalte mehr, jede Kachel trägt ihre Uhrzeit selbst.
+    // Warum, steht in `DayTimelineLayout`.
 
     // MARK: - Anzeigetext
 

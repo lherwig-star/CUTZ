@@ -21,6 +21,9 @@ struct PartnerProfileScreen: View {
                 appSection
                 accountSection
             }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background)
+            .listRowBackground(Theme.surface)
             .navigationTitle("Profil")
             .navigationBarTitleDisplayMode(.inline)
         }
@@ -44,7 +47,7 @@ struct PartnerProfileScreen: View {
                         if appModel.partner.status == .approved {
                             Image(systemName: "checkmark.seal.fill")
                                 .font(.caption)
-                                .foregroundStyle(.tint)
+                                .foregroundStyle(Theme.verified)
                         }
                     }
 
@@ -76,6 +79,16 @@ struct PartnerProfileScreen: View {
                 PartnerOpeningHoursScreen()
             } label: {
                 Label("Öffnungszeiten", systemImage: "clock")
+            }
+
+            // Die Kundenliste war einmal ein eigener Tab. Sie ist
+            // schön zu haben, beantwortet aber keine Frage, die
+            // während der Arbeit aufkommt — deshalb steht sie hier
+            // und nicht mehr unten in der Leiste.
+            NavigationLink {
+                PartnerCustomersScreen()
+            } label: {
+                Label("Kunden", systemImage: "person.2")
             }
         }
     }

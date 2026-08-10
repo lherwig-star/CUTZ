@@ -67,6 +67,18 @@ enum Theme {
     /// dabei ins Mittelgrau rutschen und mit dem Untergrund verschwimmen.
     static let pinBody = Color(red: 0.05, green: 0.05, blue: 0.06)
 
+    /// Das Blau des Prüfsiegels an einem freigegebenen Laden.
+    ///
+    /// Die einzige Stelle neben dem Standortpunkt, an der Blau vorkommt —
+    /// und das mit Absicht: Ein blaues Häkchen heißt seit Twitter und
+    /// Instagram überall dasselbe. In Cremeweiß sähe es aus wie
+    /// Verzierung statt wie eine Aussage.
+    ///
+    /// Ausdrücklich als Wert und nicht über `.tint`: Ohne gesetzten Tint
+    /// nimmt SwiftUI das Systemblau, und das wäre dann Zufall statt
+    /// Entscheidung.
+    static let verified = Color(red: 0.0, green: 0.48, blue: 1.0)
+
     /// Die Sterne. Goldgelb statt Apples Orange — auf dem fast schwarzen
     /// Grund wirkt Orange rötlich und billig, Gold dagegen wertig. Es ist
     /// bewusst die EINZIGE Farbe auf einer Barber-Karte: Wo nur eine Sache

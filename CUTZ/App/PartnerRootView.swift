@@ -2,13 +2,21 @@ import SwiftUI
 
 /// Die Tab-Leiste der Friseurseite.
 ///
-/// Fünf Bereiche statt drei wie bei den Kunden. Das ist Absicht: Ein
-/// Kunde macht mit CUTZ genau eine Sache, ein Friseur verwaltet damit
-/// seinen Betrieb.
+/// Vier Bereiche. Die Reihenfolge folgt der Häufigkeit: "Übersicht"
+/// steht vorn und ist beim Start ausgewählt, weil das der Bildschirm
+/// ist, den man zwanzigmal am Tag kurz aufmacht (wer kommt als
+/// Nächstes?). Ins Profil geht man vielleicht einmal im Monat.
 ///
-/// Die Reihenfolge folgt der Häufigkeit. "Übersicht" steht vorn und
-/// ist beim Start ausgewählt, weil das der Bildschirm ist, den man
-/// zwanzigmal am Tag kurz aufmacht: Wer kommt als Nächstes?
+/// ── Warum es früher fünf waren ────────────────────────────
+///
+/// Es gab zusätzlich "Kalender" und "Kunden". Der Kalender zeigte
+/// denselben Tagesplan wie die Übersicht, nur bildschirmfüllend und
+/// mit dem Knopf zum Sperren — man sah seine Termine also dreimal:
+/// Übersicht, Kalender, Buchungen. Der Knopf steht jetzt in der
+/// Übersicht unter dem Tagesplan, der Tab ist weg.
+///
+/// Die Kundenliste gibt es weiterhin, sie hängt jetzt aber im Profil.
+/// Sie beantwortet keine Frage, die während der Arbeit aufkommt.
 ///
 /// ── Warum durchgehend dunkel ──────────────────────────────
 ///
@@ -37,9 +45,8 @@ struct PartnerRootView: View {
 
     enum Tab {
         case overview
-        case calendar
         case bookings
-        case customers
+        case stats
         case profile
     }
 
@@ -70,22 +77,21 @@ struct PartnerRootView: View {
                 .tabItem { Label("Übersicht", systemImage: "house") }
                 .tag(Tab.overview)
 
-            PartnerCalendarScreen()
-                .tabItem { Label("Kalender", systemImage: "calendar") }
-                .tag(Tab.calendar)
-
             PartnerBookingsScreen()
                 .tabItem { Label("Buchungen", systemImage: "checkmark.square") }
                 .tag(Tab.bookings)
 
-            PartnerCustomersScreen()
-                .tabItem { Label("Kunden", systemImage: "person.2") }
-                .tag(Tab.customers)
+            PartnerStatsScreen()
+                .tabItem { Label("Statistiken", systemImage: "chart.bar") }
+                .tag(Tab.stats)
 
             PartnerProfileScreen()
                 .tabItem { Label("Profil", systemImage: "person") }
                 .tag(Tab.profile)
         }
+        // Cremeweiß statt Systemblau für den ausgewählten Tab — dieselbe
+        // Auswahlfarbe wie auf der Kundenseite.
+        .tint(Theme.accent)
         // Gilt für alles darunter, auch für Blätter, die sich von unten
         // schieben — deshalb hier oben und nicht je Screen einzeln.
         .preferredColorScheme(.dark)

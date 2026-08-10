@@ -1,64 +1,74 @@
 import Foundation
 import CoreGraphics
 
-/// Rechnet aus, wo ein Eintrag in der Tagesleiste sitzt und wie hoch
-/// er ist.
+/// Wie hoch eine Kachel in der Tagesleiste wird.
 ///
-/// ── Warum die Leiste maßstäblich ist ──────────────────────
+/// ── Warum die Kacheln unterschiedlich hoch sind ───────────
 ///
-/// Man könnte die Termine auch einfach untereinander auflisten. Dann
-/// sähen eine Viertelstunde und zwei Stunden aber gleich groß aus —
-/// und genau darum geht es hier: Ein Friseur will auf einen Blick
-/// sehen, ob der Nachmittag voll ist oder ob noch etwas hineinpasst.
+/// Man könnte alle Einträge gleich groß untereinander stellen. Dann
+/// sähen eine Viertelstunde und zwei Stunden aber identisch aus — und
+/// genau darum geht es hier: Ein Friseur will auf einen Blick sehen,
+/// ob der Nachmittag voll ist oder ob noch etwas hineinpasst.
+///
+/// ── Warum es KEINE Uhrzeitenspalte mehr gibt ──────────────
+///
+/// Die erste Fassung hat jede Kachel an ihre echte Uhrzeit gesetzt
+/// (`offset`) und daneben eine Stundenleiste gezeichnet. Das klingt
+/// richtig, ging aber schief: Eine Kachel darf nicht beliebig flach
+/// werden, sonst passt kein Text hinein — also gab es eine
+/// Mindesthöhe. Ein Termin über 20 Minuten war damit 58 Punkte hoch,
+/// maßstäblich hätte er aber nur 21 Punkte gedurft. Die überzähligen
+/// 37 Punkte ragten in den nächsten Eintrag hinein, und im Bildschirm
+/// überlappten sich "Bart trimmen" und die freie Lücke danach.
+///
+/// Beides zugleich geht nicht: entweder millimetergenau am Lineal oder
+/// lesbar. Deshalb liegen die Kacheln jetzt schlicht untereinander
+/// (siehe `PartnerDayTimeline`) und tragen ihre Uhrzeit selbst. Die
+/// Höhe bleibt ein Hinweis auf die Dauer, ist aber nicht mehr die
+/// alleinige Quelle der Wahrheit. Überschneidungen sind damit nicht
+/// mehr nur behoben, sondern gar nicht mehr möglich.
 ///
 /// ── Warum das ein eigener Typ ist ─────────────────────────
 ///
-/// Weil es Rechnung ist, keine Darstellung. So lässt sich prüfen, dass
-/// eine Stunde wirklich doppelt so hoch ist wie eine halbe — und dass
-/// ein Viertelstundentermin nicht auf 16 Punkte zusammenschrumpft, in
-/// denen kein Name mehr lesbar wäre.
+/// Weil es Rechnung ist, keine Darstellung — und Rechnung lässt sich
+/// ohne Bildschirm prüfen.
 enum DayTimelineLayout {
 
-    /// Höhe einer vollen Stunde in Punkten.
+    /// Höhe, die eine volle Stunde bekommt.
     static let hourHeight: CGFloat = 64
 
-    /// Darunter wird kein Eintrag gezeichnet, egal wie kurz er ist.
+    /// Darunter wird kein Termin gezeichnet, egal wie kurz er ist.
     ///
-    /// Ein 15-Minuten-Termin wäre maßstäblich 16 Punkte hoch. Da passt
-    /// keine Zeile Text hinein, und antippen könnte man ihn auch kaum.
-    /// Ab hier gewinnt Lesbarkeit gegen Maßstabstreue.
-    static let minimumHeight: CGFloat = 54
+    /// Zwei Zeilen Text (Name und Leistung) plus Innenabstand brauchen
+    /// so viel Platz. Ab hier gewinnt Lesbarkeit gegen Maßstabstreue.
+    static let minimumHeight: CGFloat = 58
 
-    /// Abstand zwischen zwei Kacheln, damit sie nicht aneinanderkleben.
-    static let gap: CGFloat = 4
+    /// Darüber wächst keine Kachel mehr.
+    ///
+    /// Eine Färbung dauert zweieinhalb Stunden. Ohne Deckel füllte
+    /// dieser eine Termin den halben Bildschirm, obwohl mehr als Name,
+    /// Zeit und Leistung ohnehin nicht darin steht.
+    static let maximumHeight: CGFloat = 148
 
-    /// Wie weit unterhalb des Leistenanfangs der Eintrag beginnt.
-    static func offset(for entry: DayEntry, windowStart: Date) -> CGFloat {
-        let minutes = entry.startsAt.timeIntervalSince(windowStart) / 60
-        return CGFloat(max(0, minutes)) / 60 * hourHeight
-    }
+    /// Freie Lücken sind absichtlich flach und immer gleich hoch.
+    ///
+    /// Sie sind kein Termin, sondern die Einladung, einen einzutragen.
+    /// Wären sie maßstäblich, nähme ein leerer Vormittag mehr Platz ein
+    /// als der ganze gebuchte Rest — im alten Bildschirm war genau das
+    /// der Grund, warum man vor lauter "Verfügbar" die Termine suchen
+    /// musste.
+    static let freeHeight: CGFloat = 44
+
+    /// Abstand zwischen zwei Kacheln.
+    static let spacing: CGFloat = 8
 
     /// Wie hoch die Kachel wird.
     static func height(for entry: DayEntry) -> CGFloat {
+        if case .free = entry.kind {
+            return freeHeight
+        }
+
         let exact = CGFloat(entry.durationMinutes) / 60 * hourHeight
-        return max(minimumHeight, exact - gap)
-    }
-
-    /// Die Gesamthöhe der Leiste.
-    ///
-    /// Richtet sich nach den Öffnungszeiten. Eine Stunde wird
-    /// aufgeschlagen, damit der letzte Eintrag nicht am unteren Rand
-    /// klebt.
-    static func totalHeight(hourLabels: [Int]) -> CGFloat {
-        CGFloat(max(1, hourLabels.count)) * hourHeight
-    }
-
-    /// Passt in die Kachel mehr als eine Zeile?
-    ///
-    /// Kurze Einträge bekommen eine gedrängte Darstellung — sonst
-    /// würde der Text abgeschnitten, und abgeschnittener Text ist
-    /// schlimmer als weniger Text.
-    static func isCompact(_ entry: DayEntry) -> Bool {
-        entry.durationMinutes < 45
+        return min(maximumHeight, max(minimumHeight, exact))
     }
 }

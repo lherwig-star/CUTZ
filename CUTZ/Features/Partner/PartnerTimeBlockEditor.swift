@@ -70,6 +70,9 @@ struct PartnerTimeBlockEditor: View {
                     TextField("Optional, z. B. Fortbildung", text: $note)
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background)
+            .listRowBackground(Theme.surface)
             .navigationTitle("Zeit sperren")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

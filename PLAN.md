@@ -212,12 +212,20 @@ hinterlegten Nummer reicht als Prüfung.
 
 - [x] Rollenwahl beim ersten Start, jederzeit umschaltbar
 - [x] Laden anmelden, Wartezustand, Ablehnung
-- [x] **Übersicht** mit maßstäblicher Tagesleiste
+- [x] **Übersicht**: Tagesplan, Tageszahlen, Sperrzeiten, Laufkundschaft
 - [x] **Laufkundschaft** direkt in die freie Lücke eintragen
-- [x] **Kalender** mit Sperrzeiten (Pause, Urlaub, früher zu)
 - [x] **Buchungen** durchsuchbar, absagen
-- [x] **Kunden** — leitet sich aus den Buchungen ab, nichts zu pflegen
-- [x] **Profil**: Stammdaten, Öffnungszeiten, Leistungen mit Reihenfolge
+- [x] **Statistiken**: Termine, geschätzter Umsatz, Kunden, gefragteste
+      Leistungen — über 7 oder 30 Tage
+- [x] **Profil**: Stammdaten, Öffnungszeiten, Leistungen mit Reihenfolge,
+      Kundenliste
+- [x] **Vier Tabs statt fünf.** „Kalender" zeigte denselben Tagesplan wie
+      die Übersicht, nur größer — man sah seine Termine dreimal.
+      „Kunden" ist ins Profil gewandert. Dabei ist auch die
+      Überschneidung von Terminen und freien Lücken verschwunden: Die
+      Kacheln saßen an ihrer gerechneten Uhrzeit, waren aber nie
+      flacher als ihre Mindesthöhe, und ragten deshalb ineinander
+      (Begründung in `DayTimelineLayout`).
 
 ### Was fehlt — und warum es fehlt
 
@@ -236,6 +244,12 @@ hinterlegten Nummer reicht als Prüfung.
 - [ ] **Mehrere Stühle.** Siehe die Warnung bei Phase 2 — für einen
       Laden mit mehreren Barbern ist die Friseurseite sonst sichtbar
       kaputt. Das ist damit keine Fußnote mehr, sondern Voraussetzung.
+- [ ] **Preis in die Buchung.** `Booking` speichert nur den Namen der
+      Leistung, nicht ihren Preis. Der Umsatz im Statistik-Tab wird
+      deshalb aus der aktuellen Preisliste geschätzt — erhöht der
+      Friseur einen Preis, steigt rückwirkend auch der Umsatz vom
+      letzten Monat. Sauber wird das erst mit einer Preisspalte in
+      `bookings` (Phase 2, `schema.sql`).
 - [ ] **Bilder hochladen.** Braucht Supabase Storage (Phase 5). Der
       Abschnitt im Profil sagt das auch, statt einen Knopf anzubieten,
       der nichts tut.

@@ -54,6 +54,9 @@ struct PartnerServicesScreen: View {
             }
         }
         .environment(\.editMode, .constant(.active))
+        .scrollContentBackground(.hidden)
+        .background(Theme.background)
+        .listRowBackground(Theme.surface)
         .navigationTitle("Services verwalten")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -78,7 +81,7 @@ struct PartnerServicesScreen: View {
             Image(systemName: service.category.symbolName)
                 .font(.subheadline)
                 .frame(width: 38, height: 38)
-                .background(Color(.tertiarySystemBackground), in: RoundedRectangle(cornerRadius: 10))
+                .background(Theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 10))
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(service.name)
@@ -174,6 +177,9 @@ private struct PartnerServiceEditor: View {
                     Text("Die Dauer bestimmt, wie viel Zeit im Kalender blockiert wird.")
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background)
+            .listRowBackground(Theme.surface)
             .navigationTitle(isNew ? "Neue Leistung" : "Leistung bearbeiten")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -38,6 +38,9 @@ struct PartnerOpeningHoursScreen: View {
                 Text("Ausnahmen wie Urlaub oder ein früherer Feierabend trägst du im Kalender ein.")
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Theme.background)
+        .listRowBackground(Theme.surface)
         .navigationTitle("Öffnungszeiten")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $editingWeekday) { selection in
@@ -120,6 +123,9 @@ private struct PartnerOpeningHourEditor: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background)
+            .listRowBackground(Theme.surface)
             .navigationTitle(weekdayName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

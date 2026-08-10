@@ -60,6 +60,7 @@ struct PartnerWalkInSheet: View {
                     form
                 }
             }
+            .background(Theme.background)
             .navigationTitle("Termin eintragen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -127,6 +128,8 @@ struct PartnerWalkInSheet: View {
                 Text("Die freie Lücke geht bis \(AvailabilityText.timeText(for: slot.endsAt)).")
             }
         }
+        .scrollContentBackground(.hidden)
+        .listRowBackground(Theme.surface)
     }
 
     private func save() async {

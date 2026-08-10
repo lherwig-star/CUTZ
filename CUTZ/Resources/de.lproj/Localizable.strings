@@ -67,6 +67,11 @@
 "price.short" = "%lld €";
 "price.from" = "ab %@";
 "service.duration" = "%lld Min.";
+
+/* ── Zeitspannen: "20 Min", "3 Std", "2 Std 20 Min" ── */
+"duration.short.minutes" = "%lld Min";
+"duration.short.hours" = "%lld Std";
+"duration.short.hoursMinutes" = "%1$lld Std %2$lld Min";
 "duration.minutes" = "%lld Minuten";
 
 /* ── Tab-Leiste ── */
@@ -123,7 +128,8 @@
 "Suche" = "Suche";
 "Fertig" = "Fertig";
 "Eingabe löschen" = "Eingabe löschen";
-"Suche nach einem Barber, Salon oder Ort." = "Suche nach einem Barber, Salon oder Ort.";
+"Zu streng gefiltert" = "Zu streng gefiltert";
+"Nimm einen Filter zurück, dann tauchen wieder Barber auf." = "Nimm einen Filter zurück, dann tauchen wieder Barber auf.";
 
 /* ── Favoriten ── */
 "Noch keine Favoriten" = "Noch keine Favoriten";
@@ -246,10 +252,8 @@
 
 /* ── Friseurseite: Tab-Leiste ── */
 "Übersicht" = "Übersicht";
-"Kalender" = "Kalender";
 "Buchungen" = "Buchungen";
 "Kunden" = "Kunden";
-"Dieser Bereich wird gerade gebaut." = "Dieser Bereich wird gerade gebaut.";
 
 /* ── Friseurseite: Sperrzeiten ── */
 "Pause" = "Pause";
@@ -281,7 +285,6 @@
 "Dieser Laden existiert nicht mehr." = "Dieser Laden existiert nicht mehr.";
 
 /* ── Friseurseite: Übersicht ── */
-"Profil ansehen" = "Profil ansehen";
 "Geprüfter Laden" = "Geprüfter Laden";
 "Statistiken" = "Statistiken";
 "Kein Laden verknüpft" = "Kein Laden verknüpft";
@@ -292,9 +295,12 @@
 "Profil bearbeiten" = "Profil bearbeiten";
 "Keine Benachrichtigungen" = "Keine Benachrichtigungen";
 "Sobald jemand bucht oder absagt, steht es hier." = "Sobald jemand bucht oder absagt, steht es hier.";
-"Bestätigt" = "Bestätigt";
-"Verfügbar" = "Verfügbar";
 "Termin von Hand eintragen" = "Termin von Hand eintragen";
+"Frei" = "Frei";
+"Gebucht" = "Gebucht";
+"Sperre entfernen" = "Sperre entfernen";
+/* Wochentag und Datum des gewählten Tages: "Montag, 11.08." */
+"partner.dayTitle" = "%1$@, %2$@";
 
 /* ── Friseurseite: Laufkundschaft ── */
 "Termin eintragen" = "Termin eintragen";
@@ -366,6 +372,7 @@
 "Zu dieser Suche gibt es nichts." = "Zu dieser Suche gibt es nichts.";
 "Absagen" = "Absagen";
 "Termin absagen?" = "Termin absagen?";
+"Termin absagen" = "Termin absagen";
 
 /* ── Friseurseite: Kunden ── */
 "Noch keine Kunden" = "Noch keine Kunden";
@@ -376,6 +383,21 @@
 "Besuche" = "Besuche";
 "Zuletzt" = "Zuletzt";
 "Meistens" = "Meistens";
-"Nächster Termin" = "Nächster Termin";
 /* Erste Zahl: Anzahl der Besuche. Zweiter Wert: Datum des letzten. */
 "customer.visitsAndLast" = "%1$lld× da · zuletzt %2$@";
+
+
+/* ── Friseurseite: Statistiken ── */
+"Letzte 7 Tage" = "Letzte 7 Tage";
+"Letzte 30 Tage" = "Letzte 30 Tage";
+"Umsatz" = "Umsatz";
+"Gebuchte Zeit" = "Gebuchte Zeit";
+"Gefragteste Leistungen" = "Gefragteste Leistungen";
+"Der Umsatz ist geschätzt: gebuchte Leistungen mal aktueller Preis." = "Der Umsatz ist geschätzt: gebuchte Leistungen mal aktueller Preis.";
+"Noch keine Zahlen" = "Noch keine Zahlen";
+"Sobald Termine gebucht werden, steht hier, wie es läuft." = "Sobald Termine gebucht werden, steht hier, wie es läuft.";
+"Noch keine Bewertungen. Sie kommen von deinen Kunden über CUTZ." = "Noch keine Bewertungen. Sie kommen von deinen Kunden über CUTZ.";
+/* Anzahl der Absagen im Zeitraum. */
+"stats.cancelled" = "%lld abgesagt";
+/* Wie oft eine Leistung gebucht wurde: "8×". */
+"stats.serviceCount" = "%lld×";

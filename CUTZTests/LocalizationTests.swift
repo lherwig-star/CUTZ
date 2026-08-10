@@ -84,7 +84,8 @@ final class LocalizationTests: XCTestCase {
             "availability.weekday", "availability.date",          // nur Platzhalter
             "availability.long.date", "distance.meters",
             "distance.kilometers", "price.short",
-            "profile.characterCount"
+            "profile.characterCount",
+            "partner.dayTitle", "stats.serviceCount"   // nur Platzhalter
         ]
 
         let english = try strings(for: "en")

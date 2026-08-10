@@ -199,8 +199,9 @@ private struct MapPin: View {
 /// `DiscoverMap.colorBoost` gegenrechnen und behält sein Blau.
 private struct UserLocationDot: View {
 
-    /// Dasselbe Blau, das iOS für den Standort verwendet.
-    private let blue = Color(red: 0.0, green: 0.48, blue: 1.0)
+    /// Dasselbe Blau wie das Prüfsiegel — und dasselbe, das iOS für
+    /// den Standort verwendet.
+    private let blue = Theme.verified
 
     var body: some View {
         ZStack {

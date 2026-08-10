@@ -42,6 +42,7 @@ struct PartnerBookingsScreen: View {
                     list
                 }
             }
+            .background(Theme.background)
             .navigationTitle("Buchungen")
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $searchText, prompt: Text("Name oder Leistung"))
@@ -100,6 +101,7 @@ struct PartnerBookingsScreen: View {
             }
         }
         .listStyle(.plain)
+        .scrollContentBackground(.hidden)
     }
 
     private var emptyView: some View {

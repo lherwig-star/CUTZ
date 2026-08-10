@@ -191,17 +191,15 @@ struct BarberListSheet: View {
                 .animation(.snappy, value: detent)
                 .padding(.top, 10)
 
-            HStack(spacing: 8) {
-                Text("\(shops.count) Barber")
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-                    .lineLimit(1)
-
-                Spacer(minLength: 0)
-
-                availableNowButton
-                filterButton
-            }
+            // Dieselbe Zeile wie über den Suchergebnissen — sie liegt
+            // deshalb in `BarberListHeader` und nicht hier.
+            BarberListHeader(
+                count: shops.count,
+                isAvailableNowActive: isAvailableNowActive,
+                activeFilterCount: activeFilterCount,
+                onToggleAvailableNow: onToggleAvailableNow,
+                onOpenFilter: onOpenFilter
+            )
             .padding(.horizontal, 16)
             // Muss zur Höhe in `SheetDetent.collapsed` passen: zusammen
             // mit Pfeil und Knopfreihe ergibt das genau die Leiste. Ist
@@ -220,65 +218,6 @@ struct BarberListSheet: View {
                 detent = detent.toggled
             }
         }
-    }
-
-    /// "Sofort" — der Knopf für den spontanen Fall.
-    ///
-    /// Steht bewusst NEBEN dem Filter und nicht darin: Wer jetzt gerade
-    /// einen Haarschnitt braucht, soll mit einem Antippen die Liste auf
-    /// das eingrenzen, was in den nächsten zwei Stunden geht. Genau
-    /// dafür ist die App da.
-    private var availableNowButton: some View {
-        Button(action: onToggleAvailableNow) {
-            HStack(spacing: 5) {
-                Image(systemName: "bolt.fill")
-                Text("Sofort")
-            }
-            .font(.subheadline)
-            .fontWeight(.medium)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 7)
-            .background(availableNowBackground, in: Capsule())
-            .foregroundStyle(availableNowForeground)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Nur sofort verfügbare Termine")
-        .accessibilityAddTraits(isAvailableNowActive ? .isSelected : [])
-    }
-
-    private var availableNowBackground: Color {
-        // `surfaceElevated`, nicht `surface`: Die Knöpfe liegen AUF dem
-        // schwarzen Panel und müssen sich davon abheben, sonst sieht man
-        // nicht mehr, dass man sie antippen kann.
-        isAvailableNowActive ? .green : Theme.surfaceElevated
-    }
-
-    private var availableNowForeground: Color {
-        isAvailableNowActive ? .white : Theme.textPrimary
-    }
-
-    private var filterButton: some View {
-        Button(action: onOpenFilter) {
-            HStack(spacing: 5) {
-                Image(systemName: "slider.horizontal.3")
-                Text("Filter")
-                if activeFilterCount > 0 {
-                    Text("\(activeFilterCount)")
-                        .font(.caption2)
-                        .fontWeight(.bold)
-                        .foregroundStyle(Theme.accentForeground)
-                        .frame(width: 18, height: 18)
-                        .background(Theme.accent, in: Circle())
-                }
-            }
-            .font(.subheadline)
-            .fontWeight(.medium)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 7)
-            .background(Theme.surfaceElevated, in: Capsule())
-            .foregroundStyle(Theme.textPrimary)
-        }
-        .buttonStyle(.plain)
     }
 
     private func dragGesture(totalHeight: CGFloat) -> some Gesture {
