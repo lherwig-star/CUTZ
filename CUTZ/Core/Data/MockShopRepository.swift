@@ -29,10 +29,46 @@ actor MockShopRepository: ShopRepository {
 
     private var bookingsStore: [Booking] = []
     private var blocksStore: [TimeBlock] = []
-    private var shopsStore: [Barbershop] = MockData.shops
+
+    /// Die Testläden plus die, die sich jemand selbst angemeldet hat.
+    private var shopsStore: [Barbershop]
 
     /// Für welche Läden schon Testdaten angelegt wurden.
     private var seededShopIDs: Set<UUID> = []
+
+    // ── Warum ausgerechnet DAS überlebt den Neustart ──────────
+    //
+    // Termine und Sperrzeiten dürfen ruhig jedes Mal neu entstehen —
+    // das sind erfundene Testdaten.
+    //
+    // Der selbst angemeldete Laden nicht. Seine Kennung merkt sich der
+    // `PartnerStore` in den Geräteeinstellungen und überlebt damit den
+    // Neustart. Wäre der Laden dann weg, müsste man ihn bei JEDEM Start
+    // neu eintragen — mitsamt Öffnungszeiten und Leistungen. Zum
+    // Ausprobieren wäre das unbrauchbar.
+    //
+    // Fällt mit Phase 2 weg, dann steht alles in der Datenbank.
+    private static let storageKey = "cutz.mock.registeredShops"
+
+    init() {
+        let registered: [Barbershop] = {
+            guard let data = UserDefaults.standard.data(forKey: Self.storageKey),
+                  let decoded = try? JSONDecoder().decode([Barbershop].self, from: data)
+            else { return [] }
+            return decoded
+        }()
+
+        shopsStore = MockData.shops + registered
+    }
+
+    /// Speichert alles, was nicht aus `MockData` stammt.
+    private func saveRegisteredShops() {
+        let mockIDs = Set(MockData.shops.map(\.id))
+        let registered = shopsStore.filter { !mockIDs.contains($0.id) }
+
+        guard let data = try? JSONEncoder().encode(registered) else { return }
+        UserDefaults.standard.set(data, forKey: Self.storageKey)
+    }
 
     /// Künstliche Verzögerung, damit sich die App schon jetzt so
     /// anfühlt wie später mit echtem Netzwerk.
@@ -76,6 +112,7 @@ actor MockShopRepository: ShopRepository {
         )
 
         shopsStore.append(shop)
+        saveRegisteredShops()
         return shop
     }
 
@@ -166,6 +203,10 @@ actor MockShopRepository: ShopRepository {
             throw ShopRepositoryError.shopNotFound
         }
         shopsStore[index] = shop
+
+        // Auch Änderungen sichern — sonst wären Öffnungszeiten und
+        // Leistungen nach dem nächsten Start wieder die Vorgabe.
+        saveRegisteredShops()
     }
 
     // MARK: - Testdaten
