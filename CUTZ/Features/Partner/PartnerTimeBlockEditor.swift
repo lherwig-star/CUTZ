@@ -105,7 +105,10 @@ struct PartnerTimeBlockEditor: View {
     @ViewBuilder
     private var repetitionSection: some View {
         if !lastsAllDay {
-            Section("Wiederholung") {
+            // Überschrift über `header:` und nicht als erster Parameter:
+            // `Section("Titel") { … } footer: { … }` gibt es in SwiftUI
+            // nicht — entweder Titel ODER die beiden Blöcke.
+            Section {
                 Picker("Wiederholung", selection: $repetition) {
                     ForEach(TimeBlock.Repetition.allCases) { item in
                         Text(item.label).tag(item)
@@ -113,6 +116,8 @@ struct PartnerTimeBlockEditor: View {
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
+            } header: {
+                Text("Wiederholung")
             } footer: {
                 if repetition != .once {
                     Text("Gilt ab dem gewählten Tag, bis du die Sperre wieder löschst.")

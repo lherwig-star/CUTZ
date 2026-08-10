@@ -339,12 +339,15 @@ struct PartnerOverviewScreen: View {
         let day = partnerModel.selectedDay
 
         return partnerModel.timeBlocks
-            .compactMap { block -> (block: TimeBlock, starts: Date)? in
-                guard let time = block.occurrence(on: day) else { return nil }
-                return (block, time.starts)
+            .filter { $0.occurrence(on: day) != nil }
+            .sorted { first, second in
+                // Sortiert nach der Uhrzeit AN DIESEM Tag, nicht nach
+                // `startsAt` — bei einer wöchentlichen Sperre liegt das
+                // Erstvorkommen womöglich Monate zurück.
+                let firstStart = first.occurrence(on: day)?.starts ?? first.startsAt
+                let secondStart = second.occurrence(on: day)?.starts ?? second.startsAt
+                return firstStart < secondStart
             }
-            .sorted { $0.starts < $1.starts }
-            .map(\.block)
     }
 
     // MARK: - Benachrichtigungen
