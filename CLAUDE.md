@@ -34,7 +34,7 @@ Kunde oder Friseur ist (`RoleChoiceScreen`), danach gabelt sich
 | | Kunde | Friseur |
 |---|---|---|
 | Tabs | Favoriten · **Entdecken** · Termine | **Übersicht** · Buchungen · Statistiken · Profil |
-| Aussehen | folgt dem Gerät | immer dunkel |
+| Aussehen | dunkel (wie alles) | dunkel (wie alles) |
 | Ordner | `Features/<Name>/` | `Features/Partner/` |
 | Daten | `BarbershopRepository` | `ShopRepository` |
 
@@ -58,6 +58,19 @@ ausführen. Niemals die `.xcodeproj` von Hand bearbeiten oder committen.
 
 **Info.plist wird ebenfalls generiert** — aus dem `info:`-Block in
 `project.yml`. Neue Berechtigungen dort eintragen, nicht in der Plist.
+
+**Das Aussehen ist festgelegt, nicht geerbt.** CUTZ ist immer dunkel:
+eine Zeile in `CutzApp` (`.preferredColorScheme(.dark)`). Ohne sie
+folgte die App dem iPhone und sähe auf einem hell eingestellten Gerät
+völlig anders aus als auf allen Screenshots.
+
+Die Akzentfarbe — alles Antippbare, der Haken hinter dem Ladennamen,
+der gewählte Tab — steht in `CUTZ/Assets.xcassets/AccentColor`. Damit
+sie überhaupt als Akzentfarbe gilt, braucht es die Zeile
+`ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME` in `project.yml`;
+in einem von Xcode angelegten Projekt stünde sie automatisch drin.
+Farbe ändern heißt also: diese eine Datei ändern, nicht `Color(...)`
+im Code suchen.
 
 **Datenquelle ist ausgetauschbar.** Die App kennt nur die Protokolle
 `BarbershopRepository` (Kunden) und `ShopRepository` (Friseure). Aktuell

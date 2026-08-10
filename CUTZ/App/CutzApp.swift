@@ -38,6 +38,25 @@ struct CutzApp: App {
                 // die Leserichtung auch selbst mitziehen.
                 .environment(\.locale, appModel.language.current.locale)
                 .environment(\.layoutDirection, appModel.language.current.layoutDirection)
+
+                // ── Warum CUTZ immer dunkel ist ───────────────────
+                //
+                // Vorher folgte die Kundenseite dem iPhone. Damit sah
+                // die App auf einem hell eingestellten Gerät völlig
+                // anders aus als auf einem dunklen — dieselbe App,
+                // zwei Gesichter, und keins davon war entschieden.
+                //
+                // Dunkel ist es geworden, weil beides dafür spricht:
+                // Auf schwarzem Grund fallen die Ladenbilder und die
+                // Karte auf statt der Oberfläche drumherum. Und das
+                // Gerät des Friseurs liegt im Laden auf dem Tresen,
+                // oft bei gedämpftem Licht — ein weißer Bildschirm
+                // blendet dabei.
+                //
+                // Steht hier und nicht in den einzelnen Bildschirmen,
+                // damit es auch für Blätter gilt, die sich von unten
+                // schieben.
+                .preferredColorScheme(.dark)
         }
     }
 }

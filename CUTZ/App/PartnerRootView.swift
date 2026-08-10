@@ -15,20 +15,13 @@ import SwiftUI
 /// Übersicht, Kalender, Buchungen. Der Knopf steht jetzt in der
 /// Übersicht unter dem Tagesplan, der Tab ist weg.
 ///
-/// Die Kundenliste gibt es weiterhin, sie hängt jetzt aber im Profil.
-/// Sie beantwortet keine Frage, die während der Arbeit aufkommt.
+/// Die Kundenliste gibt es weiterhin, sie hängt jetzt aber im Profil
+/// und auf einer Kachel in der Übersicht. Sie beantwortet keine Frage,
+/// die während der Arbeit aufkommt.
 ///
-/// ── Warum durchgehend dunkel ──────────────────────────────
-///
-/// Die Kundenseite folgt dem Gerät, diese hier nicht. Zwei Gründe:
-///
-/// Der offensichtliche ist, dass ein Tagesplan mit vielen farbigen
-/// Zuständen auf dunklem Grund ruhiger wirkt — die Termine sollen
-/// auffallen, nicht der Hintergrund.
-///
-/// Der wichtigere: Das Gerät liegt beim Friseur auf dem Tresen und
-/// wird im Vorbeigehen angesehen, oft in einem Laden mit gedämpftem
-/// Licht. Ein weißer Bildschirm blendet dabei.
+/// Dunkel ist die ganze App, nicht nur dieser Teil — das steht
+/// einmal in `CutzApp`. Früher stand es hier, weil die Kundenseite
+/// noch dem Gerät folgte.
 struct PartnerRootView: View {
 
     @Environment(AppModel.self) private var appModel
@@ -61,7 +54,6 @@ struct PartnerRootView: View {
                 .task { await partnerModel.load() }
         } else {
             ProgressView()
-                .preferredColorScheme(.dark)
                 .onAppear {
                     partnerModel = PartnerModel(
                         repository: appModel.shopRepository,
@@ -89,9 +81,6 @@ struct PartnerRootView: View {
                 .tabItem { Label("Profil", systemImage: "person") }
                 .tag(Tab.profile)
         }
-        // Gilt für alles darunter, auch für Blätter, die sich von unten
-        // schieben — deshalb hier oben und nicht je Screen einzeln.
-        .preferredColorScheme(.dark)
     }
 }
 

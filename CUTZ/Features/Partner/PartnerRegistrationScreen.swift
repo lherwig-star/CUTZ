@@ -35,7 +35,6 @@ struct PartnerRegistrationScreen: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
     }
 }
 
