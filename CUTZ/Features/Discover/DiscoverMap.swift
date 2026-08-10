@@ -25,11 +25,42 @@ struct DiscoverMap: View {
     /// Genau dafür ist sie ja da, dass man von einem Ort zum Barber kommt.
     let onOpenShop: (Barbershop) -> Void
 
+    /// Der eigene Standort, falls freigegeben.
+    ///
+    /// Wird gebraucht, um den blauen Punkt an der richtigen Stelle ÜBER
+    /// die Karte zu legen — siehe `userDot`.
+    var userLocation: CLLocationCoordinate2D?
+
+    /// Zählt bei jeder Kamerabewegung hoch.
+    ///
+    /// Der Wert selbst ist bedeutungslos. Er ist nur der Anlass für
+    /// SwiftUI, den blauen Punkt neu zu zeichnen: Der liegt über der
+    /// Karte und muss seine Bildschirmposition neu ausrechnen, sobald
+    /// man die Karte verschiebt oder zoomt.
+    @State private var cameraTick = 0
+
     var body: some View {
+        MapReader { proxy in
+            mapContent
+                .overlay { userDot(proxy: proxy) }
+                .onMapCameraChange(frequency: .continuous) { _ in
+                    cameraTick &+= 1
+                }
+        }
+    }
+
+    private var mapContent: some View {
         Map(position: $cameraPosition) {
 
-            // Blauer Punkt für den eigenen Standort.
-            UserAnnotation()
+            // Apples Standortpunkt wird bewusst LEER gelassen.
+            //
+            // Er muss trotzdem dastehen, damit MapKit den Standort
+            // weiterhin verfolgt und der Zielen-Knopf funktioniert.
+            // Sichtbar gezeichnet wird der Punkt aber außerhalb der
+            // Karte — sonst würde ihn der Graustufenfilter erwischen.
+            UserAnnotation { _ in
+                EmptyView()
+            }
 
             ForEach(shops) { shop in
                 Annotation(shop.name, coordinate: shop.coordinate) {
@@ -70,26 +101,18 @@ struct DiscoverMap: View {
         // kostet Rechenzeit und ist bei einer Stadtkarte ohnehin nicht zu
         // sehen.
         .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
-        // Vollständig entsättigt.
+        // Vollständig entsättigt — die Karte wird echt schwarz-weiß.
         //
-        // ── Warum hier keine Farbe möglich ist ──────────────
+        // Der Filter trifft alles INNERHALB der Karte, also auch die
+        // Pins. Das ist hier erwünscht: Die Pins sind ohnehin schwarz-
+        // weiß. Nur der Standortpunkt soll blau bleiben, und der liegt
+        // deshalb als Überlagerung darüber statt in der Karte.
         //
-        // SwiftUI kann den Filter nicht auf die Kartenkacheln allein
-        // anwenden — er trifft ALLES, was in der Karte liegt, also auch
-        // unsere Pins und den Standortpunkt. Deshalb ist der Punkt weiß
-        // statt blau, und ein blauer Schimmer um die Pins ist ebenfalls
-        // nicht machbar.
-        //
-        // Ein Versuch mit nur teilweiser Entsättigung (18 %) ging schief:
-        // Die Parks wurden wieder deutlich grün, das Blau blieb trotzdem
-        // fast unsichtbar. Der Kompromiss kostete den Schwarz-Weiß-Look,
-        // ohne die Farbe zu bringen — also lieber ganz entsättigt.
-        //
-        // Echte Farbe auf den Pins ginge nur mit fremden Kartenkacheln
-        // (etwa CARTO "dark matter"), die von sich aus schwarz-weiß sind
-        // und deshalb ohne Filter auskommen. Das braucht aber eine
-        // Einbindung über MKMapView samt Quellenangabe und ist damit ein
-        // eigenes Vorhaben.
+        // Nebenbei ausprobiert und verworfen: Sättigung wirkt zwar
+        // multiplikativ, ein innen hochgedrehter Wert lässt sich also
+        // theoretisch gegen den äußeren rechnen. In der Praxis geht das
+        // nicht — Blau ist bereits voll gesättigt und hat nach oben
+        // keinen Spielraum, der Boost verpufft und der Punkt bleibt blass.
         .grayscale(1)
         // Etwas Kontrast, damit die Karte nach dem Entsättigen nicht flau
         // wirkt — aber bewusst zurückhaltend.
@@ -104,6 +127,33 @@ struct DiscoverMap: View {
         .brightness(-0.03)
         .mapControls {
             MapUserLocationButton()
+        }
+    }
+
+    /// Der blaue Standortpunkt — über der Karte statt darin.
+    ///
+    /// Das ist der ganze Trick: Die Farbfilter liegen auf der Karte.
+    /// Was als `.overlay` darüberkommt, wird davon nicht mehr erfasst
+    /// und behält seine Farbe. Deshalb ist der Punkt blau, während die
+    /// Karte darunter schwarz-weiß bleibt.
+    ///
+    /// Der Preis dafür: Die Bildschirmposition muss selbst ausgerechnet
+    /// werden (`proxy.convert`), und das passiert nur, wenn SwiftUI die
+    /// View neu zeichnet — daher `cameraTick`.
+    @ViewBuilder
+    private func userDot(proxy: MapProxy) -> some View {
+        // Ohne diese Zeile wüsste SwiftUI nicht, dass die Überlagerung
+        // von der Kamera abhängt, und würde sie beim Verschieben der
+        // Karte nicht neu berechnen. Der Punkt bliebe dann kleben.
+        let _ = cameraTick
+
+        if let userLocation,
+           let point = proxy.convert(userLocation, to: .local) {
+            UserLocationDot()
+                .position(point)
+                // Sonst würde der Punkt Tipper schlucken, die eigentlich
+                // der Karte gelten.
+                .allowsHitTesting(false)
         }
     }
 }
@@ -138,6 +188,39 @@ private struct MapPin: View {
         .frame(width: width, height: width * 1.32)
         .shadow(color: .black.opacity(0.55), radius: 3, y: 2)
         .scaleEffect(isSelected ? 1.15 : 1.0)
+    }
+}
+
+/// Der eigene Standort — Apples blauer Punkt, selbst gezeichnet.
+///
+/// Warum nachgebaut statt `UserAnnotation()` ohne Inhalt zu nehmen?
+/// Weil Apples Punkt vom Farbfilter der Karte erfasst wird und grau
+/// herauskommt. Ein eigener Punkt lässt sich dagegen mit
+/// `DiscoverMap.colorBoost` gegenrechnen und behält sein Blau.
+private struct UserLocationDot: View {
+
+    /// Dasselbe Blau, das iOS für den Standort verwendet.
+    private let blue = Color(red: 0.0, green: 0.48, blue: 1.0)
+
+    var body: some View {
+        ZStack {
+            // Der weiche Schein außen herum.
+            Circle()
+                .fill(blue.opacity(0.22))
+                .frame(width: 44, height: 44)
+                .blur(radius: 6)
+
+            // Weißer Ring als Absetzung zur Karte — ohne ihn geht der
+            // Punkt auf dunklen Flächen unter.
+            Circle()
+                .fill(.white)
+                .frame(width: 20, height: 20)
+                .shadow(color: .black.opacity(0.35), radius: 3, y: 1)
+
+            Circle()
+                .fill(blue)
+                .frame(width: 15, height: 15)
+        }
     }
 }
 

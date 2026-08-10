@@ -39,7 +39,10 @@ struct BarberCard: View {
             Spacer(minLength: 0)
         }
         .padding(12)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16))
+        // `surfaceElevated`: Die Karten liegen auf dem schwarzen Panel
+        // der Liste und sollen als eigene, antippbare Flächen erkennbar
+        // bleiben.
+        .background(Theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
     }
 
     // MARK: - Bestandteile

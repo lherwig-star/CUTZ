@@ -15,16 +15,37 @@ import SwiftUI
 /// (Blau) für "ausgewählt" stand, wird jetzt `Theme.accent` benutzt.
 enum Theme {
 
-    /// Bildschirmhintergrund. Fast schwarz, nicht Apples mittelgraues
-    /// Standard-Dunkel — das ist der Hauptunterschied zum bloßen Dark Mode.
-    static let background = Color(red: 0.043, green: 0.043, blue: 0.047)
+    /// Bildschirmhintergrund. Praktisch Schwarz.
+    static let background = Color(red: 0.02, green: 0.02, blue: 0.024)
 
-    /// Karten, Zeilen, Sheets — eine Stufe heller als der Hintergrund.
-    static let surface = Color(red: 0.11, green: 0.11, blue: 0.12)
+    /// Karten, Zeilen, Sheets — nur eine Spur heller als der Hintergrund.
+    ///
+    /// Bewusst sehr dunkel und nicht das frühere Mittelgrau: Die Flächen
+    /// lagen farblich zu nah an der Landkarte darunter und sahen dadurch
+    /// aus wie ein Stück Karte statt wie etwas Bedienbares. Jetzt hebt
+    /// sich Schwarz klar gegen das Grau der Karte ab.
+    ///
+    /// Der Unterschied zum Hintergrund ist absichtlich klein — die Kante
+    /// macht ohnehin der feine helle Rand (`divider`), nicht die Fläche.
+    static let surface = Color(red: 0.055, green: 0.055, blue: 0.062)
 
-    /// Nochmal eine Stufe heller: Chips oder Kacheln, die auf einer
-    /// `surface`-Fläche liegen (z. B. Bewertungskarten im Profil).
-    static let surfaceElevated = Color(red: 0.16, green: 0.16, blue: 0.17)
+    /// Eine Stufe darüber: Chips und Kacheln, die auf einer `surface`
+    /// liegen und trotzdem noch antippbar aussehen sollen.
+    static let surfaceElevated = Color(red: 0.10, green: 0.10, blue: 0.11)
+
+    /// Der Verlauf für große Flächen wie das Listen-Panel.
+    ///
+    /// Oben eine Spur heller als unten. Das ahmt nach, wie Licht auf eine
+    /// glänzende schwarze Oberfläche fällt — die Fläche wirkt dadurch
+    /// tief statt flach, ohne dass sie heller wird.
+    static let glossyPanel = LinearGradient(
+        colors: [
+            Color(red: 0.085, green: 0.085, blue: 0.095),
+            Color(red: 0.02, green: 0.02, blue: 0.024)
+        ],
+        startPoint: .top,
+        endPoint: .bottom
+    )
 
     /// Feine Trennlinie auf dunklem Grund.
     static let divider = Color.white.opacity(0.08)

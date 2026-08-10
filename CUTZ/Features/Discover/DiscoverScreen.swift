@@ -29,7 +29,8 @@ struct DiscoverScreen: View {
                 shops: visibleShops,
                 selectedShopID: $selectedShopID,
                 cameraPosition: $cameraPosition,
-                onOpenShop: { shopForProfile = $0 }
+                onOpenShop: { shopForProfile = $0 },
+                userLocation: appModel.location.userLocation?.coordinate
             )
             .ignoresSafeArea()
 

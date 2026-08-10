@@ -23,7 +23,11 @@ enum SheetDetent: CaseIterable {
     /// iOS zeigt die Tab-Leiste als schwebende Kapsel ÜBER dem Inhalt.
     /// Sie gehört damit nicht zum Layout, gegen das man ausrichten
     /// könnte — man muss ihren Platz von Hand freihalten.
-    static let tabBarInset: CGFloat = 96
+    /// Frühere Werte waren 96 und 100 — dabei stand zwischen der
+    /// Bedienleiste und der Tab-Leiste eine auffällig leere Fläche, die
+    /// nichts tat, aber Karte verdeckte. 72 lässt genug Luft, dass sich
+    /// beides nicht berührt, verschenkt aber keinen Platz mehr.
+    static let tabBarInset: CGFloat = 72
 
     /// Abstand, den das Sheet oben zur Suchleiste hält.
     ///
@@ -135,16 +139,26 @@ struct BarberListSheet: View {
                 // Fläche; sie läuft bis zum Bildrand durch, damit
                 // darunter kein Streifen Landkarte hervorschaut.
                 .frame(height: max(currentHeight - Self.tabBarInset, 0))
-                .frame(height: currentHeight, alignment: .top)
-                // Mattiertes Glas statt einer flachen Farbe.
+                // Hier abschneiden, nicht erst außen.
                 //
-                // Dadurch schimmert die Karte darunter durch und das
-                // Panel bekommt Tiefe — dieselbe Optik, die iOS für
-                // Tab-Leisten und Bedienfelder verwendet. Die Barber-
-                // Karten darauf sind weiterhin deckend, die Schrift
-                // bleibt also überall gut lesbar.
+                // `.frame(…)` begrenzt nur den Platz, den die View
+                // beansprucht — der Inhalt darf trotzdem darüber
+                // hinausragen. Lag das `.clipped()` erst hinter dem
+                // äußeren Rahmen, wurde auch erst dort geschnitten, und
+                // die erste Barber-Karte schaute unter der Bedienleiste
+                // hervor. Das fiel lange nicht auf, weil die Tab-Leiste
+                // sie zufällig genau verdeckte.
+                .clipped()
+                .frame(height: currentHeight, alignment: .top)
+                // Glänzendes Schwarz statt mattiertem Glas.
+                //
+                // Das Glas nahm die graue Landkarte darunter auf und
+                // wirkte dadurch selbst grau — die Liste sah aus wie ein
+                // Stück Karte statt wie eine Fläche, auf der man etwas
+                // antippt. Der Verlauf ist oben eine Spur heller als
+                // unten und gibt der Fläche Tiefe, ohne sie aufzuhellen.
                 .background(
-                    .regularMaterial,
+                    Theme.glossyPanel,
                     in: UnevenRoundedRectangle(
                         topLeadingRadius: 22,
                         topTrailingRadius: 22
@@ -158,10 +172,6 @@ struct BarberListSheet: View {
                         .strokeBorder(Color.white.opacity(0.12), lineWidth: 1)
                 }
                 .shadow(color: .black.opacity(0.45), radius: 14, y: -3)
-                // Schneidet ab, was über die eingestellte Höhe hinausragt.
-                // Ohne das zeichnete die Liste unter dem Panel weiter und
-                // eine halbe Karte lag über der Landkarte.
-                .clipped()
             }
         }
         .ignoresSafeArea(edges: .bottom)
@@ -193,11 +203,11 @@ struct BarberListSheet: View {
                 filterButton
             }
             .padding(.horizontal, 16)
-            // 15 statt 10: Damit ist die Bedienleiste genau 80 Punkte
-            // hoch und deckt sich mit `SheetDetent.collapsed`. Bei 10
-            // blieb ein Spalt, durch den die Oberkante der ersten Karte
-            // hervorschaute.
-            .padding(.bottom, 15)
+            // Muss zur Höhe in `SheetDetent.collapsed` passen: zusammen
+            // mit Pfeil und Knopfreihe ergibt das genau die Leiste. Ist
+            // der Abstand kleiner, schaut die Oberkante der ersten Karte
+            // darunter hervor.
+            .padding(.bottom, 13)
         }
         // Der gesamte Kopfbereich ist die Ziehfläche — nicht nur der
         // schmale Strich, den träfe man kaum.
@@ -237,7 +247,10 @@ struct BarberListSheet: View {
     }
 
     private var availableNowBackground: Color {
-        isAvailableNowActive ? .green : Theme.surface
+        // `surfaceElevated`, nicht `surface`: Die Knöpfe liegen AUF dem
+        // schwarzen Panel und müssen sich davon abheben, sonst sieht man
+        // nicht mehr, dass man sie antippen kann.
+        isAvailableNowActive ? .green : Theme.surfaceElevated
     }
 
     private var availableNowForeground: Color {
@@ -262,7 +275,7 @@ struct BarberListSheet: View {
             .fontWeight(.medium)
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .background(Theme.surface, in: Capsule())
+            .background(Theme.surfaceElevated, in: Capsule())
             .foregroundStyle(Theme.textPrimary)
         }
         .buttonStyle(.plain)
