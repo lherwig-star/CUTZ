@@ -51,7 +51,7 @@ struct BookingEmployeeStep: View {
             HStack(spacing: 14) {
                 Image(systemName: "bolt.fill")
                     .font(.title3)
-                    .foregroundStyle(selection == nil ? Theme.accent : Theme.textSecondary)
+                    .foregroundStyle(selection == nil ? Theme.accentInk : Theme.textSecondary)
                     .frame(width: 32)
 
                 VStack(alignment: .leading, spacing: 3) {
@@ -68,7 +68,7 @@ struct BookingEmployeeStep: View {
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
             .overlay {
                 RoundedRectangle(cornerRadius: 14)
-                    .strokeBorder(selection == nil ? Theme.accent : Color.clear, lineWidth: 2)
+                    .strokeBorder(selection == nil ? Theme.accentInk : Color.clear, lineWidth: 2)
             }
         }
         .buttonStyle(.plain)
@@ -118,7 +118,7 @@ private struct EmployeeCard: View {
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
             .overlay {
                 RoundedRectangle(cornerRadius: 14)
-                    .strokeBorder(isSelected ? Theme.accent : Color.clear, lineWidth: 2)
+                    .strokeBorder(isSelected ? Theme.accentInk : Color.clear, lineWidth: 2)
             }
         }
         .buttonStyle(.plain)

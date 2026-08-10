@@ -67,13 +67,18 @@ struct BarberListHeader: View {
 
     private var availableNowBackground: Color {
         // `surfaceElevated`, nicht `surface`: Die Knöpfe liegen AUF dem
-        // schwarzen Panel und müssen sich davon abheben, sonst sieht man
+        // hellen Panel und müssen sich davon abheben, sonst sieht man
         // nicht mehr, dass man sie antippen kann.
-        isAvailableNowActive ? .green : Theme.surfaceElevated
+        //
+        // Eingeschaltet ist der Chip limettengrün — dieselbe Farbe, die
+        // überall in der App "das hier ist ausgewählt" bedeutet. Vorher
+        // war es das Systemgrün; das hieß dasselbe, sah aber aus wie von
+        // woanders.
+        isAvailableNowActive ? Theme.accent : Theme.surfaceElevated
     }
 
     private var availableNowForeground: Color {
-        isAvailableNowActive ? .white : Theme.textPrimary
+        isAvailableNowActive ? Theme.accentForeground : Theme.textPrimary
     }
 
     private var filterButton: some View {
@@ -118,5 +123,5 @@ struct BarberListHeader: View {
     }
     .padding()
     .background(Theme.background)
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

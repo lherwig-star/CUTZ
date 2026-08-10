@@ -42,7 +42,7 @@ struct DiscoverTopBar: View {
             .overlay {
                 Capsule().strokeBorder(Theme.divider, lineWidth: 1)
             }
-            .shadow(color: .black.opacity(0.3), radius: 8, y: 2)
+            .shadow(color: Theme.shadow, radius: 8, y: 2)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Suchen")
@@ -58,7 +58,7 @@ struct DiscoverTopBar: View {
                 .overlay {
                     Circle().strokeBorder(Theme.divider, lineWidth: 1)
                 }
-                .shadow(color: .black.opacity(0.3), radius: 8, y: 2)
+                .shadow(color: Theme.shadow, radius: 8, y: 2)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Profil")

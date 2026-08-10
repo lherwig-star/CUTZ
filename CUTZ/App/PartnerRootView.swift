@@ -81,13 +81,13 @@ struct PartnerRootView: View {
                 .tabItem { Label("Profil", systemImage: "person") }
                 .tag(Tab.profile)
         }
-        // Cremeweiß statt Systemblau für den ausgewählten Tab — dieselbe
+        // Grün statt Systemblau für den ausgewählten Tab — dieselbe
         // Auswahlfarbe wie auf der Kundenseite.
         //
-        // Das dunkle Erscheinungsbild selbst kommt nicht mehr von hier:
-        // `.preferredColorScheme(.dark)` steht einmal in `CutzApp` und
+        // Das Erscheinungsbild selbst kommt nicht von hier:
+        // `.preferredColorScheme(.light)` steht einmal in `CutzApp` und
         // gilt damit für die ganze App.
-        .tint(Theme.accent)
+        .tint(Theme.accentInk)
     }
 }
 

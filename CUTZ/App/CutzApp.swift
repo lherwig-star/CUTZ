@@ -61,16 +61,20 @@ struct CutzApp: App {
 
                 // ── Ein festes Erscheinungsbild ───────────────────
                 //
-                // CUTZ ist durchgehend dunkel, unabhängig davon, was am
+                // CUTZ ist durchgehend hell, unabhängig davon, was am
                 // iPhone eingestellt ist. Ohne das stünde `Theme.background`
-                // (fast schwarz) im hellen Systemmodus neben plötzlich
-                // wieder hellen Systemflächen — Listen, Sheets, Menüs —
-                // und nichts würde mehr zusammenpassen.
+                // (Weiß) im Dunkelmodus neben plötzlich schwarzen
+                // Systemflächen — Listen, Sheets, Menüs, Tastatur — und
+                // nichts würde mehr zusammenpassen.
+                //
+                // Diese eine Zeile ist zusammen mit `Theme` der ganze
+                // Anstrich der App. Wollen wir zurück zum dunklen Entwurf,
+                // sind es genau diese beiden Stellen.
                 //
                 // Steht hier und nicht in den einzelnen Screens, damit es
                 // wirklich für ALLES gilt: Kundenseite, Friseurseite und
                 // die Rollenwahl davor.
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(.light)
         }
     }
 }

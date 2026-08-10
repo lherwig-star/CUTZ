@@ -143,7 +143,7 @@ private struct PendingView: View {
 
             Image(systemName: "clock.badge.checkmark")
                 .font(.system(size: 46, weight: .light))
-                .foregroundStyle(Theme.accent)
+                .foregroundStyle(Theme.accentInk)
 
             VStack(spacing: 8) {
                 Text("Wir prüfen deinen Laden")

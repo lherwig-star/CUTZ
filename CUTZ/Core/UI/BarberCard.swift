@@ -156,5 +156,5 @@ struct BarberCard: View {
     }
     .background(Theme.background)
     .environment(AppModel())
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

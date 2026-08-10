@@ -11,7 +11,7 @@ struct FavoriteButton: View {
     /// Größe des Herzens. Auf der Karte klein, im Profil größer.
     var size: Font = .subheadline
 
-    /// Dunkler Kreis dahinter — nötig, wenn das Herz auf einem Bild
+    /// Milchiger Kreis dahinter — nötig, wenn das Herz auf einem Bild
     /// liegt, weil es sonst je nach Bildfarbe verschwindet.
     var hasBackground = false
 
@@ -45,8 +45,14 @@ struct FavoriteButton: View {
         .accessibilityLabel(isFavorite ? "Aus Favoriten entfernen" : "Zu Favoriten hinzufügen")
     }
 
+    /// Das Herz, solange der Laden NICHT gemerkt ist.
+    ///
+    /// Auf dem milchigen Kreis (`.ultraThinMaterial`) muss es dunkel
+    /// sein. Im dunklen Entwurf war der Kreis fast schwarz und das Herz
+    /// weiß — mit dem hellen Anstrich ist der Kreis hell, und ein weißes
+    /// Herz wäre darauf verschwunden.
     private var foregroundWhenOff: Color {
-        hasBackground ? .white : .secondary
+        hasBackground ? Theme.textPrimary : .secondary
     }
 }
 

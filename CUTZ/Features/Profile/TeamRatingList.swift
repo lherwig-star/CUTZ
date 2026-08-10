@@ -86,5 +86,5 @@ struct TeamRatingList: View {
     ])
     .padding()
     .background(Theme.background)
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

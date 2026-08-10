@@ -150,13 +150,13 @@ struct BarberListSheet: View {
                 // sie zufällig genau verdeckte.
                 .clipped()
                 .frame(height: currentHeight, alignment: .top)
-                // Glänzendes Schwarz statt mattiertem Glas.
+                // Weißes Blatt statt mattiertem Glas.
                 //
                 // Das Glas nahm die graue Landkarte darunter auf und
                 // wirkte dadurch selbst grau — die Liste sah aus wie ein
                 // Stück Karte statt wie eine Fläche, auf der man etwas
                 // antippt. Der Verlauf ist oben eine Spur heller als
-                // unten und gibt der Fläche Tiefe, ohne sie aufzuhellen.
+                // unten und gibt der Fläche Tiefe.
                 .background(
                     Theme.glossyPanel,
                     in: UnevenRoundedRectangle(
@@ -164,14 +164,16 @@ struct BarberListSheet: View {
                         topTrailingRadius: 22
                     )
                 )
-                // Feine helle Kante an der Oberseite — die Abrisskante
+                // Feine Kante an der Oberseite — die Abrisskante
                 // zwischen Karte und Panel, sonst verlaufen beide
                 // ineinander.
                 .overlay {
                     UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22)
-                        .strokeBorder(Color.white.opacity(0.12), lineWidth: 1)
+                        .strokeBorder(Theme.divider, lineWidth: 1)
                 }
-                .shadow(color: .black.opacity(0.45), radius: 14, y: -3)
+                // Der Schatten zeigt nach OBEN (negatives y): Das Panel
+                // liegt über der Karte, nicht darunter.
+                .shadow(color: Theme.shadowStrong, radius: 14, y: -3)
             }
         }
         .ignoresSafeArea(edges: .bottom)
@@ -358,6 +360,6 @@ private struct BarberListRow: View {
     /// Durchsichtig statt gar kein Rahmen — so ist es ein einziger
     /// Ausdruck ohne Bedingung im View-Aufbau.
     private var borderColor: Color {
-        isHighlighted ? Theme.accent : Color.clear
+        isHighlighted ? Theme.accentInk : Color.clear
     }
 }

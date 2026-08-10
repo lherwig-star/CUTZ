@@ -23,7 +23,7 @@ struct RoleChoiceScreen: View {
                 // allererste Bildschirm der App — hier zuerst eine
                 // Systemgrafik zu zeigen, wäre eine vertane Gelegenheit.
                 CutzMark()
-                    .fill(Theme.accent)
+                    .fill(Theme.accentInk)
                     .frame(width: 66, height: 44)
 
                 Text("Willkommen bei CUTZ")
@@ -86,7 +86,7 @@ private struct RoleCard: View {
             HStack(alignment: .top, spacing: 14) {
                 Image(systemName: symbol)
                     .font(.title2)
-                    .foregroundStyle(Theme.accent)
+                    .foregroundStyle(Theme.accentInk)
                     .frame(width: 34, height: 34)
 
                 VStack(alignment: .leading, spacing: 4) {

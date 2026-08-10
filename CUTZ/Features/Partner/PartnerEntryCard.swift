@@ -85,7 +85,7 @@ struct PartnerEntryCard: View {
     /// rechts, dort, wo dann auch der Text beginnt.
     private var accentBar: some View {
         Capsule()
-            .fill(Theme.accent)
+            .fill(Theme.accentInk)
             .frame(width: 3)
             .padding(.vertical, 8)
             .padding(.leading, 4)
@@ -258,5 +258,5 @@ struct PartnerEntryCard: View {
         }
     }
     .padding()
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

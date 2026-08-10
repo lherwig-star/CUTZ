@@ -52,6 +52,7 @@ struct DiscoverMap: View {
     var body: some View {
         MapReader { proxy in
             mapContent
+                .overlay { selectedPin(proxy: proxy) }
                 .overlay { userDot(proxy: proxy) }
                 .overlay(alignment: .trailing) { zoomButtons }
                 .onMapCameraChange(frequency: .continuous) { context in
@@ -116,9 +117,9 @@ struct DiscoverMap: View {
         // Vollständig entsättigt — die Karte wird echt schwarz-weiß.
         //
         // Der Filter trifft alles INNERHALB der Karte, also auch die
-        // Pins. Das ist hier erwünscht: Die Pins sind ohnehin schwarz-
-        // weiß. Nur der Standortpunkt soll blau bleiben, und der liegt
-        // deshalb als Überlagerung darüber statt in der Karte.
+        // Pins. Für die grauen Pins ist das erwünscht. Was Farbe behalten
+        // soll, liegt deshalb als Überlagerung DARÜBER statt in der
+        // Karte: der blaue Standortpunkt und der ausgewählte, grüne Pin.
         //
         // Nebenbei ausprobiert und verworfen: Sättigung wirkt zwar
         // multiplikativ, ein innen hochgedrehter Wert lässt sich also
@@ -129,14 +130,14 @@ struct DiscoverMap: View {
         // Etwas Kontrast, damit die Karte nach dem Entsättigen nicht flau
         // wirkt — aber bewusst zurückhaltend.
         //
-        // Ein erster Versuch mit deutlich mehr Kontrast und abgesenkter
-        // Helligkeit ließ die Karte fast vollständig schwarz werden.
-        // Das sah zwar edel aus, aber Straßen, Flüsse und Stadtviertel
-        // waren kaum noch auseinanderzuhalten — und eine Karte, auf der
-        // man sich nicht mehr orientieren kann, hat ihren Zweck verfehlt.
-        // Die Werte hier lassen die Struktur der Stadt sichtbar.
-        .contrast(1.25)
-        .brightness(-0.03)
+        // Die Werte sind mit dem hellen Anstrich milder geworden. Auf
+        // dunklem Grund musste die Karte gegen Schwarz bestehen und
+        // vertrug kräftige Werte; jetzt liegt sie unter einem weißen
+        // Panel, und derselbe Kontrast ließ die Straßen hart und
+        // schmutzig wirken. Die Struktur der Stadt bleibt sichtbar,
+        // die Fläche bleibt hell — genau darum geht es beim Entwurf.
+        .contrast(1.06)
+        .brightness(0.02)
         .mapControls {
             MapUserLocationButton()
         }
@@ -180,7 +181,7 @@ struct DiscoverMap: View {
         }
         .background(Theme.divider)
         .clipShape(RoundedRectangle(cornerRadius: 12))
-        .shadow(color: .black.opacity(0.4), radius: 6, y: 2)
+        .shadow(color: Theme.shadow, radius: 6, y: 2)
         .padding(.trailing, 12)
     }
 
@@ -222,6 +223,39 @@ struct DiscoverMap: View {
                     span: MKCoordinateSpan(latitudeDelta: latitude, longitudeDelta: longitude)
                 )
             )
+        }
+    }
+
+    /// Der ausgewählte Pin — noch einmal über der Karte, in Farbe.
+    ///
+    /// ── Warum doppelt ────────────────────────────────────
+    ///
+    /// Der Pin steckt bereits als Annotation IN der Karte, und dort
+    /// erwischt ihn der Graustufenfilter: Aus dem Limettengrün würde ein
+    /// helles Grau, und man sähe nicht mehr, welchen Laden man angetippt
+    /// hat. Aufdrehen hilft nicht — `.grayscale(1)` rechnet nur noch mit
+    /// Helligkeit, egal wie satt die Farbe vorher war.
+    ///
+    /// Deshalb derselbe Trick wie beim Standortpunkt: eine zweite,
+    /// farbige Ausgabe DARÜBER. Sie sitzt exakt auf der ersten (eine
+    /// Annotation wird standardmäßig auf ihrer Koordinate zentriert, und
+    /// `.position` tut dasselbe) und verdeckt sie vollständig.
+    ///
+    /// `allowsHitTesting(false)` ist wichtig: Sonst schluckt die Kopie
+    /// den Tipp, der dem echten Pin darunter gilt.
+    @ViewBuilder
+    private func selectedPin(proxy: MapProxy) -> some View {
+        // Wie beim Standortpunkt: ohne diese Zeile wüsste SwiftUI nicht,
+        // dass die Überlagerung von der Kamera abhängt, und der Pin
+        // bliebe beim Verschieben der Karte kleben.
+        let _ = cameraTick
+
+        if let selectedShopID,
+           let shop = shops.first(where: { $0.id == selectedShopID }),
+           let point = proxy.convert(shop.coordinate, to: .local) {
+            MapPin(shop: shop, isSelected: true)
+                .position(point)
+                .allowsHitTesting(false)
         }
     }
 
@@ -275,13 +309,19 @@ private struct MapPin: View {
 
             // Das Zeichen sitzt im runden Kopf, nicht in der Mitte der
             // Gesamtform — sonst rutschte es in die Spitze.
+            //
+            // Zwei verschiedene Farben, weil der Pin zwei verschiedene
+            // Untergründe hat: dunkel im Normalfall (`pinMark`, weiß),
+            // limettengrün wenn ausgewählt (`accentForeground`, fast
+            // schwarz). Die Schriftfarbe der App passt auf keinen von
+            // beiden — die gilt für weiße Flächen.
             CutzMark()
-                .fill(isSelected ? Theme.accentForeground : Theme.textPrimary)
+                .fill(isSelected ? Theme.accentForeground : Theme.pinMark)
                 .frame(width: width * 0.58, height: width * 0.40)
                 .offset(y: -width * 0.14)
         }
         .frame(width: width, height: width * 1.32)
-        .shadow(color: .black.opacity(0.55), radius: 3, y: 2)
+        .shadow(color: Theme.shadowStrong, radius: 3, y: 2)
         .scaleEffect(isSelected ? 1.15 : 1.0)
     }
 }
@@ -311,7 +351,7 @@ private struct UserLocationDot: View {
             Circle()
                 .fill(.white)
                 .frame(width: 20, height: 20)
-                .shadow(color: .black.opacity(0.35), radius: 3, y: 1)
+                .shadow(color: Theme.shadowStrong, radius: 3, y: 1)
 
             Circle()
                 .fill(blue)

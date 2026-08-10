@@ -31,7 +31,7 @@ struct NextAppointmentCard: View {
             Text(AvailabilityText.long(for: booking.startsAt))
                 .font(.title3)
                 .fontWeight(.bold)
-                .foregroundStyle(Theme.accent)
+                .foregroundStyle(Theme.accentInk)
 
             Text(booking.shopName)
                 .font(.title3)

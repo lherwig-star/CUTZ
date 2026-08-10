@@ -38,7 +38,7 @@ private struct ServiceCard: View {
             HStack(spacing: 14) {
                 Image(systemName: service.category.symbolName)
                     .font(.title3)
-                    .foregroundStyle(isSelected ? Theme.accent : Theme.textSecondary)
+                    .foregroundStyle(isSelected ? Theme.accentInk : Theme.textSecondary)
                     .frame(width: 32)
 
                 VStack(alignment: .leading, spacing: 3) {
@@ -60,7 +60,7 @@ private struct ServiceCard: View {
             .overlay {
                 RoundedRectangle(cornerRadius: 14)
                     .strokeBorder(
-                        isSelected ? Theme.accent : Color.clear,
+                        isSelected ? Theme.accentInk : Color.clear,
                         lineWidth: 2
                     )
             }

@@ -120,17 +120,21 @@ struct ShopImage: View {
     }
 
     /// Das Zeichen in der Mitte.
+    ///
+    /// Dunkel und halb durchsichtig: Auf den hellgrauen Verläufen wäre
+    /// ein weißes Zeichen unsichtbar, ein volldeckendes schwarzes würde
+    /// dagegen wie eine Angabe wirken statt wie ein Platzhalter.
     @ViewBuilder
     private var mark: some View {
         if let symbolName {
             Image(systemName: symbolName)
                 .font(.system(size: symbolSize, weight: .light))
-                .foregroundStyle(.white.opacity(0.4))
+                .foregroundStyle(.black.opacity(0.28))
         } else {
             // Das CUTZ-Zeichen ist breit und flach, deshalb ein liegendes
             // Rechteck statt eines Quadrats.
             CutzMark()
-                .fill(.white.opacity(0.35))
+                .fill(.black.opacity(0.25))
                 .frame(width: symbolSize * 1.5, height: symbolSize)
         }
     }
@@ -139,24 +143,27 @@ struct ShopImage: View {
 
     /// Eine feste Palette aus fast farblosen Grautönen.
     ///
-    /// Vorher waren die Verläufe deutlich bunt (oliv, türkis, lila). Auf
-    /// der hellen Standardoberfläche fiel das nicht auf — im dunklen
-    /// Auftritt waren sie plötzlich das Farbigste auf dem Bildschirm und
-    /// zogen den Blick von den goldenen Sternen weg, der einzigen Farbe,
-    /// die etwas aussagt.
+    /// Vorher waren die Verläufe deutlich bunt (oliv, türkis, lila). Sie
+    /// waren damit das Farbigste auf dem Bildschirm und zogen den Blick
+    /// von der einzigen Farbe weg, die etwas aussagt.
     ///
     /// Jetzt unterscheiden sich die Einträge nur noch durch Helligkeit
     /// und einen Hauch Wärme bzw. Kälte. Das reicht, damit zwei Shops
     /// nebeneinander nicht identisch wirken — und es bleibt ruhig genug,
     /// dass die Platzhalter wie unscharfe Fotos wirken statt wie
     /// Farbkacheln. Sobald echte Bilder da sind, sieht man davon nichts mehr.
+    ///
+    /// Mit dem hellen Anstrich sind die Töne HELL geworden. Im dunklen
+    /// Entwurf lagen sie zwischen 0,13 und 0,31 — auf Weiß wären das
+    /// schwarze Löcher in der Liste gewesen, und zwar genau bei den
+    /// Läden, von denen wir noch kein Foto haben.
     private static let palette: [[Color]] = [
-        [Color(red: 0.15, green: 0.15, blue: 0.16), Color(red: 0.27, green: 0.27, blue: 0.28)],
-        [Color(red: 0.18, green: 0.17, blue: 0.16), Color(red: 0.31, green: 0.29, blue: 0.27)],
-        [Color(red: 0.13, green: 0.14, blue: 0.15), Color(red: 0.24, green: 0.26, blue: 0.28)],
-        [Color(red: 0.17, green: 0.16, blue: 0.17), Color(red: 0.29, green: 0.28, blue: 0.30)],
-        [Color(red: 0.16, green: 0.16, blue: 0.14), Color(red: 0.28, green: 0.28, blue: 0.25)],
-        [Color(red: 0.14, green: 0.15, blue: 0.17), Color(red: 0.25, green: 0.27, blue: 0.30)]
+        [Color(red: 0.90, green: 0.90, blue: 0.89), Color(red: 0.80, green: 0.80, blue: 0.79)],
+        [Color(red: 0.91, green: 0.90, blue: 0.87), Color(red: 0.82, green: 0.80, blue: 0.77)],
+        [Color(red: 0.89, green: 0.90, blue: 0.91), Color(red: 0.78, green: 0.80, blue: 0.82)],
+        [Color(red: 0.90, green: 0.89, blue: 0.90), Color(red: 0.81, green: 0.79, blue: 0.81)],
+        [Color(red: 0.90, green: 0.90, blue: 0.87), Color(red: 0.81, green: 0.81, blue: 0.77)],
+        [Color(red: 0.88, green: 0.89, blue: 0.91), Color(red: 0.79, green: 0.81, blue: 0.83)]
     ]
 
     /// Wählt anhand des Textes einen Eintrag aus der Palette.
