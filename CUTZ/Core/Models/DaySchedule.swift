@@ -126,30 +126,6 @@ enum DaySchedule {
         return (opens, closes)
     }
 
-    /// Die vollen Stunden, die links neben der Leiste stehen.
-    ///
-    /// Öffnet der Laden um 9:30, beginnt die Beschriftung trotzdem bei
-    /// 9 — sonst stünde dort eine krumme Zahl.
-    static func hourLabels(
-        for day: Date,
-        shop: Barbershop,
-        calendar: Calendar = .current
-    ) -> [Int] {
-        guard let window = openingWindow(for: day, shop: shop, calendar: calendar) else {
-            return []
-        }
-
-        let first = calendar.component(.hour, from: window.opens)
-        let lastMinute = calendar.component(.hour, from: window.closes) * 60
-            + calendar.component(.minute, from: window.closes)
-
-        // Aufrunden, damit die Schlussstunde noch mitkommt.
-        let last = lastMinute % 60 == 0 ? lastMinute / 60 : lastMinute / 60 + 1
-
-        guard last >= first else { return [] }
-        return Array(first...last)
-    }
-
     // MARK: - Intern
 
     private static func appendFreeGap(

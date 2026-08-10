@@ -10,6 +10,13 @@ import SwiftUI
 ///
 /// Deshalb steht hier auch kein "Kunde anlegen". Eine Kartei, die man
 /// von Hand pflegen muss, pflegt nach drei Wochen niemand mehr.
+///
+/// ── Warum hier kein `NavigationStack` steht ───────────────
+///
+/// Der Bildschirm war einmal ein eigener Tab und brachte deshalb seine
+/// eigene Navigation mit. Jetzt wird er aus dem Profil heraus
+/// aufgeschoben — der Stapel ist also schon da. Ein zweiter darin
+/// ergäbe zwei Zurück-Pfeile übereinander.
 struct PartnerCustomersScreen: View {
 
     @Environment(PartnerModel.self) private var partnerModel
@@ -17,25 +24,23 @@ struct PartnerCustomersScreen: View {
     @State private var searchText = ""
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if visibleCustomers.isEmpty {
-                    emptyView
-                } else {
-                    List(visibleCustomers) { customer in
-                        NavigationLink {
-                            PartnerCustomerDetail(customer: customer)
-                        } label: {
-                            row(customer)
-                        }
+        Group {
+            if visibleCustomers.isEmpty {
+                emptyView
+            } else {
+                List(visibleCustomers) { customer in
+                    NavigationLink {
+                        PartnerCustomerDetail(customer: customer)
+                    } label: {
+                        row(customer)
                     }
-                    .listStyle(.plain)
                 }
+                .listStyle(.plain)
             }
-            .navigationTitle("Kunden")
-            .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $searchText, prompt: Text("Name"))
         }
+        .navigationTitle("Kunden")
+        .navigationBarTitleDisplayMode(.inline)
+        .searchable(text: $searchText, prompt: Text("Name"))
     }
 
     private func row(_ customer: CustomerSummary) -> some View {

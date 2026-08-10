@@ -54,6 +54,11 @@
 "price.short" = "€%lld";
 "price.from" = "from %@";
 "service.duration" = "%lld min";
+
+/* ── Durations ── */
+"duration.short.minutes" = "%lld min";
+"duration.short.hours" = "%lld h";
+"duration.short.hoursMinutes" = "%1$lld h %2$lld min";
 "duration.minutes" = "%lld minutes";
 
 /* ── Tab bar ── */
@@ -233,10 +238,8 @@
 
 /* ── Friseurseite: Tab-Leiste ── */
 "Übersicht" = "Overview";
-"Kalender" = "Calendar";
 "Buchungen" = "Bookings";
 "Kunden" = "Customers";
-"Dieser Bereich wird gerade gebaut." = "This area is still being built.";
 
 /* ── Friseurseite: Sperrzeiten ── */
 "Pause" = "Break";
@@ -268,7 +271,6 @@
 "Dieser Laden existiert nicht mehr." = "This shop no longer exists.";
 
 /* ── Friseurseite: Übersicht ── */
-"Profil ansehen" = "View profile";
 "Geprüfter Laden" = "Verified shop";
 "Statistiken" = "Statistics";
 "Kein Laden verknüpft" = "No shop linked";
@@ -279,9 +281,11 @@
 "Profil bearbeiten" = "Edit profile";
 "Keine Benachrichtigungen" = "No notifications";
 "Sobald jemand bucht oder absagt, steht es hier." = "As soon as someone books or cancels, it shows up here.";
-"Bestätigt" = "Confirmed";
-"Verfügbar" = "Available";
 "Termin von Hand eintragen" = "Add an appointment manually";
+"Frei" = "Free";
+"Gebucht" = "Booked";
+"Sperre entfernen" = "Remove block";
+"partner.dayTitle" = "%1$@, %2$@";
 
 /* ── Friseurseite: Laufkundschaft ── */
 "Termin eintragen" = "Add appointment";
@@ -353,6 +357,7 @@
 "Zu dieser Suche gibt es nichts." = "Nothing matches this search.";
 "Absagen" = "Cancel";
 "Termin absagen?" = "Cancel appointment?";
+"Termin absagen" = "Cancel appointment";
 
 /* ── Friseurseite: Kunden ── */
 "Noch keine Kunden" = "No customers yet";
@@ -363,6 +368,19 @@
 "Besuche" = "Visits";
 "Zuletzt" = "Last time";
 "Meistens" = "Usually";
-"Nächster Termin" = "Next appointment";
 /* Erste Zahl: Anzahl der Besuche. Zweiter Wert: Datum des letzten. */
 "customer.visitsAndLast" = "%1$lld visits · last %2$@";
+
+
+/* ── Barber side: statistics ── */
+"Letzte 7 Tage" = "Last 7 days";
+"Letzte 30 Tage" = "Last 30 days";
+"Umsatz" = "Revenue";
+"Gebuchte Zeit" = "Booked time";
+"Gefragteste Leistungen" = "Most booked services";
+"Der Umsatz ist geschätzt: gebuchte Leistungen mal aktueller Preis." = "Revenue is an estimate: services booked times their current price.";
+"Noch keine Zahlen" = "No numbers yet";
+"Sobald Termine gebucht werden, steht hier, wie es läuft." = "As soon as bookings come in, you will see how business is going.";
+"Noch keine Bewertungen. Sie kommen von deinen Kunden über CUTZ." = "No reviews yet. They come from your customers through CUTZ.";
+"stats.cancelled" = "%lld cancelled";
+"stats.serviceCount" = "%lld×";

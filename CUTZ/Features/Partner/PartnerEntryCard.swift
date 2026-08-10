@@ -3,9 +3,17 @@ import SwiftUI
 /// Eine Kachel in der Tagesleiste — Termin, Pause oder freie Lücke.
 ///
 /// Alle drei sehen absichtlich verschieden aus, nicht nur verschieden
-/// beschriftet: Ein Termin ist gefüllt, eine Pause gedämpft, eine
-/// freie Lücke nur gestrichelt umrandet. So erfasst man den Tag, ohne
-/// zu lesen.
+/// beschriftet:
+///
+/// | Termin      | gefüllt, heller Balken links, Name fett |
+/// | Pause       | gedämpft, kein Balken                   |
+/// | freie Lücke | nur eine flache gestrichelte Zeile      |
+///
+/// So erfasst man den Tag, ohne zu lesen. Vorher trug jeder Termin
+/// zusätzlich ein grünes "Bestätigt" — das steht jetzt nicht mehr da.
+/// Ein Hinweis, der an jedem einzelnen Eintrag hängt, unterscheidet
+/// nichts mehr und ist nur noch Rauschen. Sichtbar wird ein Zustand
+/// erst, wenn er vom Normalfall abweicht.
 struct PartnerEntryCard: View {
 
     let entry: DayEntry
@@ -31,62 +39,76 @@ struct PartnerEntryCard: View {
         Button {
             onOpenBooking?(booking)
         } label: {
-            HStack(alignment: .top, spacing: 10) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(entry.timeRangeText)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+            HStack(spacing: 12) {
+                timeColumn
 
-                    Text(booking.serviceName)
+                VStack(alignment: .leading, spacing: 3) {
+                    // Der Name steht oben und fett. Die Frage am
+                    // Friseurstuhl lautet "wer kommt jetzt?" — die
+                    // Leistung sieht man spätestens, wenn der Kunde
+                    // sitzt.
+                    Text(booking.customerName.isEmpty
+                         ? AppText.string("Ohne Namen")
+                         : booking.customerName)
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(1)
 
-                    if !DayTimelineLayout.isCompact(entry) {
-                        Label {
-                            Text(booking.customerName)
-                                .lineLimit(1)
-                        } icon: {
-                            Image(systemName: "person.crop.circle.fill")
-                        }
+                    Text(booking.serviceName)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    }
+                        .lineLimit(1)
                 }
 
                 Spacer(minLength: 0)
 
-                // Der Status steht rechts oben, damit er beim
-                // Überfliegen an derselben Stelle sitzt.
-                Text("Bestätigt")
-                    .font(.caption2.weight(.medium))
-                    .foregroundStyle(.green)
-                    .padding(.horizontal, 7)
-                    .padding(.vertical, 3)
-                    .background(.green.opacity(0.15), in: Capsule())
+                Image(systemName: "chevron.forward")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
             }
-            .padding(10)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .background(Color(.secondarySystemBackground),
+                        in: RoundedRectangle(cornerRadius: 12))
+            .overlay(alignment: .leading) { accentBar }
         }
         .buttonStyle(.plain)
+    }
+
+    /// Der farbige Streifen am Anfang der Kachel.
+    ///
+    /// `.leading` und nicht `.left`: Auf Arabisch sitzt er dadurch
+    /// rechts, dort, wo dann auch der Text beginnt.
+    private var accentBar: some View {
+        Capsule()
+            .fill(Color.accentColor)
+            .frame(width: 3)
+            .padding(.vertical, 8)
+            .padding(.leading, 4)
     }
 
     // MARK: - Pause und Sperre
 
     private func blockedCard(_ block: TimeBlock) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(entry.timeRangeText)
-                .font(.caption)
-                .foregroundStyle(.tertiary)
+        HStack(spacing: 12) {
+            timeColumn
 
             Text(block.title)
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
+
+            Spacer(minLength: 0)
+
+            Image(systemName: "nosign")
+                .font(.caption)
+                .foregroundStyle(.tertiary)
         }
-        .padding(10)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Color(.tertiarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .background(Color(.tertiarySystemBackground).opacity(0.6),
+                    in: RoundedRectangle(cornerRadius: 12))
     }
 
     // MARK: - Freie Lücke
@@ -95,16 +117,15 @@ struct PartnerEntryCard: View {
         Button {
             onAddWalkIn?(entry)
         } label: {
-            HStack {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(entry.timeRangeText)
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
+            HStack(spacing: 8) {
+                Text(entry.timeRangeText)
+                    .font(.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(.tertiary)
 
-                    Text("Verfügbar")
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(.secondary)
-                }
+                Text("Frei")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
 
                 Spacer(minLength: 0)
 
@@ -112,16 +133,17 @@ struct PartnerEntryCard: View {
                 // nicht in einem Menü versteckt: Jemand steht im Laden
                 // und wartet — das muss mit einem Griff gehen.
                 Image(systemName: "plus")
-                    .font(.footnote.weight(.semibold))
-                    .frame(width: 26, height: 26)
+                    .font(.caption.weight(.semibold))
+                    .frame(width: 24, height: 24)
                     .background(Color(.secondarySystemBackground), in: Circle())
             }
-            .padding(10)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: 12)
                     .strokeBorder(
-                        Color.secondary.opacity(0.35),
+                        Color.secondary.opacity(0.25),
                         style: StrokeStyle(lineWidth: 1, dash: [5, 4])
                     )
             )
@@ -129,24 +151,59 @@ struct PartnerEntryCard: View {
         .buttonStyle(.plain)
         .accessibilityLabel("Termin von Hand eintragen")
     }
+
+    // MARK: - Gemeinsame Bausteine
+
+    /// Anfang und Ende untereinander, in fester Breite.
+    ///
+    /// Feste Breite, damit die Uhrzeiten aller Kacheln bündig
+    /// untereinander stehen — sonst rutscht die Spalte bei "09:00"
+    /// und "11:30" hin und her. `monospacedDigit` sorgt dafür, dass
+    /// auch die Ziffern gleich breit sind.
+    private var timeColumn: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(AvailabilityText.timeText(for: entry.startsAt))
+                .font(.subheadline.weight(.semibold))
+                .monospacedDigit()
+
+            Text(AvailabilityText.timeText(for: entry.endsAt))
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+                .monospacedDigit()
+        }
+        .frame(width: 46, alignment: .leading)
+    }
 }
 
 #Preview {
-    let now = Calendar.current.startOfDay(for: .now).addingTimeInterval(9 * 3600)
+    // 9:00 an einem beliebigen Tag — die Vorschau soll immer gleich
+    // aussehen, egal wann man sie öffnet.
+    let nine = Calendar.current.startOfDay(for: .now).addingTimeInterval(9 * 3600)
+    let halfPast = nine.addingTimeInterval(30 * 60)
+    let noon = nine.addingTimeInterval(3 * 3600)
 
-    return VStack(spacing: 8) {
-        PartnerEntryCard(entry: DayEntry(
-            kind: .free, startsAt: now, endsAt: now.addingTimeInterval(3600)
-        ))
-        .frame(height: 60)
+    let booking = Booking(
+        id: UUID(), shopID: UUID(), shopName: "One Hair", shopAddress: "",
+        serviceID: UUID(), serviceName: "Herrenhaarschnitt",
+        customerName: "Max Müller", startsAt: nine, durationMinutes: 30
+    )
 
-        PartnerEntryCard(entry: DayEntry(
-            kind: .blocked(TimeBlock(
-                shopID: UUID(), startsAt: now, endsAt: now.addingTimeInterval(3600)
-            )),
-            startsAt: now, endsAt: now.addingTimeInterval(3600)
-        ))
-        .frame(height: 60)
+    let entries = [
+        DayEntry(kind: .booking(booking), startsAt: nine, endsAt: halfPast),
+        DayEntry(kind: .free, startsAt: halfPast, endsAt: noon),
+        DayEntry(
+            kind: .blocked(TimeBlock(shopID: UUID(), startsAt: noon,
+                                     endsAt: noon.addingTimeInterval(3600))),
+            startsAt: noon,
+            endsAt: noon.addingTimeInterval(3600)
+        )
+    ]
+
+    return VStack(spacing: DayTimelineLayout.spacing) {
+        ForEach(entries) { entry in
+            PartnerEntryCard(entry: entry)
+                .frame(height: DayTimelineLayout.height(for: entry))
+        }
     }
     .padding()
     .preferredColorScheme(.dark)

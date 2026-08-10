@@ -62,6 +62,11 @@
 "price.short" = "%lld €";
 "price.from" = "ابتداءً من %@";
 "service.duration" = "%lld د.";
+
+/* ── المدد الزمنية ── */
+"duration.short.minutes" = "%lld د";
+"duration.short.hours" = "%lld س";
+"duration.short.hoursMinutes" = "%1$lld س %2$lld د";
 "duration.minutes" = "%lld دقيقة";
 
 /* ── Tab-Leiste ── */
@@ -241,10 +246,8 @@
 
 /* ── Friseurseite: Tab-Leiste ── */
 "Übersicht" = "نظرة عامة";
-"Kalender" = "التقويم";
 "Buchungen" = "الحجوزات";
 "Kunden" = "الزبائن";
-"Dieser Bereich wird gerade gebaut." = "هذا القسم قيد الإنشاء.";
 
 /* ── Friseurseite: Sperrzeiten ── */
 "Pause" = "استراحة";
@@ -276,7 +279,6 @@
 "Dieser Laden existiert nicht mehr." = "لم يعد هذا الصالون موجودًا.";
 
 /* ── Friseurseite: Übersicht ── */
-"Profil ansehen" = "عرض الملف الشخصي";
 "Geprüfter Laden" = "صالون موثّق";
 "Statistiken" = "الإحصاءات";
 "Kein Laden verknüpft" = "لا يوجد صالون مرتبط";
@@ -287,9 +289,11 @@
 "Profil bearbeiten" = "تعديل الملف الشخصي";
 "Keine Benachrichtigungen" = "لا توجد إشعارات";
 "Sobald jemand bucht oder absagt, steht es hier." = "بمجرد أن يحجز أحدهم أو يلغي، سيظهر ذلك هنا.";
-"Bestätigt" = "مؤكد";
-"Verfügbar" = "متاح";
 "Termin von Hand eintragen" = "إضافة موعد يدويًا";
+"Frei" = "متاح";
+"Gebucht" = "محجوز";
+"Sperre entfernen" = "إزالة الحجب";
+"partner.dayTitle" = "%1$@، %2$@";
 
 /* ── Friseurseite: Laufkundschaft ── */
 "Termin eintragen" = "إضافة موعد";
@@ -361,6 +365,7 @@
 "Zu dieser Suche gibt es nichts." = "لا توجد نتائج لهذا البحث.";
 "Absagen" = "إلغاء";
 "Termin absagen?" = "إلغاء الموعد؟";
+"Termin absagen" = "إلغاء الموعد";
 
 /* ── Friseurseite: Kunden ── */
 "Noch keine Kunden" = "لا يوجد زبائن بعد";
@@ -371,6 +376,19 @@
 "Besuche" = "الزيارات";
 "Zuletzt" = "آخر مرة";
 "Meistens" = "عادةً";
-"Nächster Termin" = "الموعد القادم";
 /* Erste Zahl: Anzahl der Besuche. Zweiter Wert: Datum des letzten. */
 "customer.visitsAndLast" = "%1$lld زيارة · آخرها %2$@";
+
+
+/* ── جانب الحلاق: الإحصاءات ── */
+"Letzte 7 Tage" = "آخر ٧ أيام";
+"Letzte 30 Tage" = "آخر ٣٠ يومًا";
+"Umsatz" = "الإيرادات";
+"Gebuchte Zeit" = "الوقت المحجوز";
+"Gefragteste Leistungen" = "الخدمات الأكثر طلبًا";
+"Der Umsatz ist geschätzt: gebuchte Leistungen mal aktueller Preis." = "الإيرادات تقديرية: الخدمات المحجوزة مضروبة في سعرها الحالي.";
+"Noch keine Zahlen" = "لا توجد أرقام بعد";
+"Sobald Termine gebucht werden, steht hier, wie es läuft." = "بمجرد أن تُحجز مواعيد، سترى هنا كيف تسير الأمور.";
+"Noch keine Bewertungen. Sie kommen von deinen Kunden über CUTZ." = "لا توجد تقييمات بعد. تأتي من زبائنك عبر CUTZ.";
+"stats.cancelled" = "%lld ملغى";
+"stats.serviceCount" = "%lld×";

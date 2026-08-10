@@ -77,6 +77,16 @@ struct PartnerProfileScreen: View {
             } label: {
                 Label("Öffnungszeiten", systemImage: "clock")
             }
+
+            // Die Kundenliste war einmal ein eigener Tab. Sie ist
+            // schön zu haben, beantwortet aber keine Frage, die
+            // während der Arbeit aufkommt — deshalb steht sie hier
+            // und nicht mehr unten in der Leiste.
+            NavigationLink {
+                PartnerCustomersScreen()
+            } label: {
+                Label("Kunden", systemImage: "person.2")
+            }
         }
     }
 

@@ -33,7 +33,7 @@ Kunde oder Friseur ist (`RoleChoiceScreen`), danach gabelt sich
 
 | | Kunde | Friseur |
 |---|---|---|
-| Tabs | Favoriten · **Entdecken** · Termine | **Übersicht** · Kalender · Buchungen · Kunden · Profil |
+| Tabs | Favoriten · **Entdecken** · Termine | **Übersicht** · Buchungen · Statistiken · Profil |
 | Aussehen | folgt dem Gerät | immer dunkel |
 | Ordner | `Features/<Name>/` | `Features/Partner/` |
 | Daten | `BarbershopRepository` | `ShopRepository` |
@@ -80,7 +80,8 @@ Möglichkeit nur den eigenen Ordner anfassen. Änderungen in `Core/` oder
 kann, liegt in einem eigenen Typ mit statischen Funktionen und hat
 Tests: `SlotCalculator`, `ReviewFiltering`, `BarberFiltering`,
 `BarberSearch`, `AvailabilityText`, `OpeningStatus`, `DaySchedule`,
-`DayTimelineLayout`, `CustomerSummary`. Views zeigen nur an.
+`DayTimelineLayout`, `CustomerSummary`, `PartnerDaySummary`,
+`PartnerStats`. Views zeigen nur an.
 
 **Feature-Ordner sind Eigentum — `Features/Partner/` auch.** Dort liegt
 die ganze Friseurseite. Wer daran arbeitet, sollte die Kundenseite
