@@ -236,6 +236,17 @@ hinterlegten Nummer reicht als Prüfung.
 Diese Punkte lassen sich nur im Simulator beurteilen — auf Lukas' Seite
 gibt es keinen. Wer als Nächstes an einem Mac sitzt, sollte sie abhaken:
 
+- [ ] **Der helle Anstrich.** CUTZ ist von Fast-Schwarz auf Weiß mit
+      Limettengrün umgestellt (`Core/UI/Theme.swift` plus die eine Zeile
+      `.preferredColorScheme(.light)` in `CutzApp`). Am Bildschirm zu
+      beurteilen sind vor allem: Lesbarkeit des Grüns (`accent` füllt,
+      `accentInk` schreibt), die grünen Sterne — sie waren vorher golden —,
+      und ob die Karte unter dem weißen Panel nicht zu blass wirkt.
+      Zurückdrehen heißt: diese beiden Stellen, nicht dreißig Views.
+- [ ] **Bleibt der ausgewählte Kartenpin grün?** Er wird zusätzlich über
+      der Karte gezeichnet, weil ihm der Graustufenfilter sonst die Farbe
+      nähme. Sitzt die Kopie beim Verschieben und Zoomen genau auf der
+      Nadel darunter?
 - [ ] **Zoomen mit zwei Fingern.** MapKit kann das von Haus aus, wir haben
       nichts abgeschaltet. Trotzdem gibt es zusätzlich zwei Zoom-Knöpfe am
       rechten Rand. Fühlt sich das Zusammenziehen über der eingeklappten
