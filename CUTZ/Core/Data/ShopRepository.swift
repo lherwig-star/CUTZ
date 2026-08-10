@@ -52,6 +52,14 @@ protocol ShopRepository: Sendable {
     /// Alle Sperrzeiten eines Ladens.
     func timeBlocks(forShop shopID: UUID) async throws -> [TimeBlock]
 
+    /// Die Bewertungen des eigenen Ladens.
+    ///
+    /// Der Kunde sieht dieselben über `BarbershopRepository` — hier
+    /// steht es trotzdem noch einmal, weil in Phase 2 die
+    /// Berechtigungen andere sind: Ein Friseur darf alle Bewertungen
+    /// seines Ladens lesen, ein Kunde nur die öffentlich sichtbaren.
+    func reviews(forShop shopID: UUID) async throws -> [Review]
+
     func addTimeBlock(_ block: TimeBlock) async throws
 
     func removeTimeBlock(id: UUID) async throws

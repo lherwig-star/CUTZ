@@ -141,6 +141,15 @@ actor MockShopRepository: ShopRepository {
             .sorted { $0.startsAt < $1.startsAt }
     }
 
+    func reviews(forShop shopID: UUID) async throws -> [Review] {
+        await simulateNetworkDelay()
+
+        // Dieselben Testbewertungen, die auch die Kundenseite zeigt.
+        // Ein selbst angemeldeter Laden hat noch keine — das ist
+        // richtig so und der Bildschirm sagt es auch.
+        return MockData.reviews.filter { $0.shopID == shopID }
+    }
+
     // MARK: - Schreiben
 
     func addTimeBlock(_ block: TimeBlock) async throws {
@@ -278,11 +287,19 @@ actor MockShopRepository: ShopRepository {
             )
         }
 
-        // Mittagspause.
+        // Mittagspause — täglich, so wie sie in echt auch ist. Nebenbei
+        // zeigt sie, wofür die Wiederholung da ist: Ohne sie stünde
+        // die Pause nur heute im Plan und morgen wieder nicht.
         if let start = calendar.date(byAdding: .minute, value: 12 * 60, to: today),
            let end = calendar.date(byAdding: .minute, value: 13 * 60, to: today) {
             blocksStore.append(
-                TimeBlock(shopID: shop.id, startsAt: start, endsAt: end, reason: .pause)
+                TimeBlock(
+                    shopID: shop.id,
+                    startsAt: start,
+                    endsAt: end,
+                    reason: .pause,
+                    repetition: .daily
+                )
             )
         }
     }

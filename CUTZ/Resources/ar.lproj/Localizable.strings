@@ -393,3 +393,16 @@
 "Noch keine Bewertungen. Sie kommen von deinen Kunden über CUTZ." = "لا توجد تقييمات بعد. تأتي من زبائنك عبر CUTZ.";
 "stats.cancelled" = "%lld ملغى";
 "stats.serviceCount" = "%lld×";
+
+/* ── جانب الحلاق: فترات الحجب المتكررة ── */
+"Wiederholung" = "التكرار";
+"Einmalig" = "مرة واحدة";
+"Jeden Tag" = "كل يوم";
+"Jede Woche" = "كل أسبوع";
+"timeBlock.everyWeekday" = "كل %@";
+"Gilt ab dem gewählten Tag, bis du die Sperre wieder löschst." = "يسري من اليوم المحدد حتى تحذف الحجب.";
+
+/* ── جانب الحلاق: الأوقات المتاحة ── */
+"Services" = "الخدمات";
+"Zu kurz für einen Termin" = "قصير جدًا لموعد";
+"partner.addAt" = "إضافة موعد في %@";

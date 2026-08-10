@@ -50,22 +50,22 @@ enum DayTimelineLayout {
     /// Zeit und Leistung ohnehin nicht darin steht.
     static let maximumHeight: CGFloat = 148
 
-    /// Freie Lücken sind absichtlich flach und immer gleich hoch.
-    ///
-    /// Sie sind kein Termin, sondern die Einladung, einen einzutragen.
-    /// Wären sie maßstäblich, nähme ein leerer Vormittag mehr Platz ein
-    /// als der ganze gebuchte Rest — im alten Bildschirm war genau das
-    /// der Grund, warum man vor lauter "Verfügbar" die Termine suchen
-    /// musste.
-    static let freeHeight: CGFloat = 44
-
     /// Abstand zwischen zwei Kacheln.
     static let spacing: CGFloat = 8
 
-    /// Wie hoch die Kachel wird.
-    static func height(for entry: DayEntry) -> CGFloat {
+    /// Wie hoch die Kachel wird — oder `nil`, wenn sie selbst
+    /// entscheidet.
+    ///
+    /// `nil` gilt für freie Lücken: Sie zeigen die einzelnen
+    /// Startzeiten als antippbare Felder, und davon passen mal drei
+    /// und mal zwölf hinein. Eine feste Höhe würde sie abschneiden.
+    ///
+    /// Der Rückgabetyp ist genau deshalb optional: `.frame(height:)`
+    /// nimmt ein `CGFloat?` entgegen und lässt die Höhe bei `nil` in
+    /// Ruhe. So braucht die View keine Fallunterscheidung.
+    static func height(for entry: DayEntry) -> CGFloat? {
         if case .free = entry.kind {
-            return freeHeight
+            return nil
         }
 
         let exact = CGFloat(entry.durationMinutes) / 60 * hourHeight

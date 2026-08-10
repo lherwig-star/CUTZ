@@ -5,9 +5,9 @@ import SwiftUI
 /// Alle drei sehen absichtlich verschieden aus, nicht nur verschieden
 /// beschriftet:
 ///
-/// | Termin      | gefüllt, heller Balken links, Name fett |
-/// | Pause       | gedämpft, kein Balken                   |
-/// | freie Lücke | nur eine flache gestrichelte Zeile      |
+/// | Termin      | gefüllt, heller Balken links, Name fett   |
+/// | Pause       | gedämpft, kein Balken                     |
+/// | freie Lücke | gestrichelt, darin die Uhrzeiten zum Tippen |
 ///
 /// So erfasst man den Tag, ohne zu lesen. Vorher trug jeder Termin
 /// zusätzlich ein grünes "Bestätigt" — das steht jetzt nicht mehr da.
@@ -18,9 +18,13 @@ struct PartnerEntryCard: View {
 
     let entry: DayEntry
 
-    /// Wird beim Antippen einer freien Lücke aufgerufen — dort trägt
-    /// der Friseur die Laufkundschaft ein.
-    var onAddWalkIn: ((DayEntry) -> Void)? = nil
+    /// Die antippbaren Startzeiten in einer freien Lücke. Rechnet
+    /// `FreeSlots` aus, die Kachel zeigt sie nur.
+    var freeStarts: [Date] = []
+
+    /// Wird mit der angetippten Startzeit aufgerufen — dort trägt der
+    /// Friseur die Laufkundschaft ein.
+    var onPickSlot: ((Date) -> Void)? = nil
 
     /// Wird beim Antippen eines Termins aufgerufen.
     var onOpenBooking: ((Booking) -> Void)? = nil
@@ -113,43 +117,75 @@ struct PartnerEntryCard: View {
 
     // MARK: - Freie Lücke
 
+    /// Die Lücke mit ihren einzelnen Plätzen.
+    ///
+    /// Nicht ein Knopf für die ganze Lücke, sondern einer je Uhrzeit.
+    /// Vorher stand hier "09:20 – 10:30 Frei" mit einem Plus daneben —
+    /// damit musste sich der Friseur selbst überlegen, wann darin ein
+    /// Termin anfangen kann. Jetzt tippt er die Uhrzeit an, die er
+    /// vergeben will, und füllt sie aus.
     private var freeCard: some View {
-        Button {
-            onAddWalkIn?(entry)
-        } label: {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 6) {
                 Text(entry.timeRangeText)
                     .font(.caption)
                     .monospacedDigit()
-                    .foregroundStyle(.tertiary)
 
                 Text("Frei")
                     .font(.caption)
-                    .foregroundStyle(.tertiary)
 
                 Spacer(minLength: 0)
-
-                // Der Knopf für Laufkundschaft. Direkt in der Lücke und
-                // nicht in einem Menü versteckt: Jemand steht im Laden
-                // und wartet — das muss mit einem Griff gehen.
-                Image(systemName: "plus")
-                    .font(.caption.weight(.semibold))
-                    .frame(width: 24, height: 24)
-                    .background(Color(.secondarySystemBackground), in: Circle())
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .strokeBorder(
-                        Color.secondary.opacity(0.25),
-                        style: StrokeStyle(lineWidth: 1, dash: [5, 4])
-                    )
-            )
+            .foregroundStyle(.tertiary)
+
+            if freeStarts.isEmpty {
+                Text("Zu kurz für einen Termin")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+            } else {
+                slotGrid
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Termin von Hand eintragen")
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 12)
+                .strokeBorder(
+                    Color.secondary.opacity(0.25),
+                    style: StrokeStyle(lineWidth: 1, dash: [5, 4])
+                )
+        )
+    }
+
+    /// Die Plätze als Raster.
+    ///
+    /// `adaptive` heißt: SwiftUI legt so viele Felder nebeneinander,
+    /// wie bei der Mindestbreite hineinpassen, und bricht selbst um.
+    /// Auf einem kleinen iPhone sind das drei, auf einem großen vier —
+    /// ohne dass wir das ausrechnen müssen.
+    private var slotGrid: some View {
+        LazyVGrid(
+            columns: [GridItem(.adaptive(minimum: 68), spacing: 6)],
+            spacing: 6
+        ) {
+            ForEach(freeStarts, id: \.self) { start in
+                Button {
+                    onPickSlot?(start)
+                } label: {
+                    Text(AvailabilityText.timeText(for: start))
+                        .font(.footnote.weight(.medium))
+                        .monospacedDigit()
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .background(Color(.secondarySystemBackground),
+                                    in: RoundedRectangle(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(
+                    AppText.format("partner.addAt", AvailabilityText.timeText(for: start))
+                )
+            }
+        }
     }
 
     // MARK: - Gemeinsame Bausteine
@@ -201,8 +237,11 @@ struct PartnerEntryCard: View {
 
     return VStack(spacing: DayTimelineLayout.spacing) {
         ForEach(entries) { entry in
-            PartnerEntryCard(entry: entry)
-                .frame(height: DayTimelineLayout.height(for: entry))
+            PartnerEntryCard(
+                entry: entry,
+                freeStarts: FreeSlots.starts(in: entry, minimumMinutes: 20, now: nine)
+            )
+            .frame(height: DayTimelineLayout.height(for: entry))
         }
     }
     .padding()

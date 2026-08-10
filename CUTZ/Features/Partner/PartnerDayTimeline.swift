@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Der Tag als Liste: Termine, Pausen und die freien Lücken dazwischen
-/// — in der Reihenfolge, in der sie kommen.
+/// Der Tag als Liste: Termine, Pausen und die freien Plätze
+/// dazwischen — in der Reihenfolge, in der sie kommen.
 ///
-/// Die Reihenfolge und die Lücken rechnet `DaySchedule` aus, die Höhen
+/// Die Reihenfolge und die Lücken rechnet `DaySchedule` aus, die
+/// einzelnen freien Startzeiten `FreeSlots`, die Höhen
 /// `DayTimelineLayout`. Hier steht nur, wie es aussieht.
 ///
 /// ── Warum ein simpler Stapel und kein Raster ──────────────
@@ -21,7 +22,16 @@ struct PartnerDayTimeline: View {
 
     let entries: [DayEntry]
 
+    /// Wie lang die kürzeste Leistung des Ladens dauert.
+    ///
+    /// Bestimmt, welche freien Plätze überhaupt angeboten werden: In
+    /// zehn Minuten geht nichts, wenn das Kürzeste zwanzig dauert.
+    var shortestServiceMinutes: Int = FreeSlots.stepMinutes
+
+    /// Wird mit dem gewählten Platz aufgerufen — von dort bis zum Ende
+    /// der Lücke.
     var onAddWalkIn: ((DayEntry) -> Void)? = nil
+
     var onOpenBooking: ((Booking) -> Void)? = nil
 
     var body: some View {
@@ -29,7 +39,19 @@ struct PartnerDayTimeline: View {
             ForEach(entries) { entry in
                 PartnerEntryCard(
                     entry: entry,
-                    onAddWalkIn: onAddWalkIn,
+                    freeStarts: FreeSlots.starts(
+                        in: entry,
+                        minimumMinutes: shortestServiceMinutes
+                    ),
+                    onPickSlot: { start in
+                        // Vom angetippten Platz bis zum Ende der Lücke:
+                        // So weiß das Eintrage-Blatt, wie viel Zeit
+                        // wirklich zur Verfügung steht, und bietet nur
+                        // Leistungen an, die auch hineinpassen.
+                        onAddWalkIn?(
+                            DayEntry(kind: .free, startsAt: start, endsAt: entry.endsAt)
+                        )
+                    },
                     onOpenBooking: onOpenBooking
                 )
                 .frame(height: DayTimelineLayout.height(for: entry))

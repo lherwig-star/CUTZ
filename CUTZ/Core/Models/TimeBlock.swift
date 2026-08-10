@@ -17,6 +17,36 @@ import Foundation
 /// steht vor verschlossener Tür. Genau einmal — danach ist er weg.
 struct TimeBlock: Identifiable, Codable, Hashable {
 
+    /// Wie oft sich die Sperre wiederholt.
+    ///
+    /// ── Warum das kein eigener Typ ist ────────────────────
+    ///
+    /// Man könnte eine zweite Sorte "wiederkehrende Sperre" anlegen.
+    /// Dann gäbe es aber zwei Listen, zwei Editoren und zwei Stellen,
+    /// an denen der Tagesplan nachsehen muss. Eine Mittagspause ist
+    /// aber dasselbe Ding wie ein einzelner gesperrter Nachmittag —
+    /// nur dass sie jeden Tag gilt.
+    ///
+    /// Deshalb hier nur ein Feld mehr. `startsAt` und `endsAt` sind
+    /// dann das ERSTE Vorkommen; die Uhrzeit daraus wiederholt sich.
+    /// Welche Sperre an einem bestimmten Tag greift, rechnet
+    /// `occurrence(on:)` weiter unten aus.
+    enum Repetition: String, Codable, CaseIterable, Identifiable {
+        case once
+        case daily
+        case weekly
+
+        var id: String { rawValue }
+
+        var label: String {
+            switch self {
+            case .once:   return AppText.string("Einmalig")
+            case .daily:  return AppText.string("Jeden Tag")
+            case .weekly: return AppText.string("Jede Woche")
+            }
+        }
+    }
+
     /// Wofür die Zeit blockiert ist.
     enum Reason: String, Codable, CaseIterable, Identifiable {
         case pause
@@ -48,6 +78,9 @@ struct TimeBlock: Identifiable, Codable, Hashable {
 
     var reason: Reason = .pause
 
+    /// Wiederholt sich die Sperre? Vorgabe ist einmalig.
+    var repetition: Repetition = .once
+
     /// Freitext, falls der Grund nicht in die drei Fälle passt.
     var note: String = ""
 
@@ -57,6 +90,24 @@ struct TimeBlock: Identifiable, Codable, Hashable {
         note.isEmpty ? reason.label : note
     }
 
+    /// "Einmalig", "Jeden Tag", "Jeden Montag".
+    var repetitionText: String {
+        switch repetition {
+        case .once:
+            return AppText.string("Einmalig")
+        case .daily:
+            return AppText.string("Jeden Tag")
+        case .weekly:
+            // Der Wochentag kommt aus `AvailabilityText` und nicht aus
+            // `Calendar.weekdaySymbols` — sonst folgte er der Region
+            // des Geräts statt dem Sprachschalter im Profil.
+            return AppText.format(
+                "timeBlock.everyWeekday",
+                AvailabilityText.longWeekday(of: startsAt)
+            )
+        }
+    }
+
     init(
         id: UUID = UUID(),
         shopID: UUID,
@@ -64,6 +115,7 @@ struct TimeBlock: Identifiable, Codable, Hashable {
         startsAt: Date,
         endsAt: Date,
         reason: Reason = .pause,
+        repetition: Repetition = .once,
         note: String = ""
     ) {
         self.id = id
@@ -72,6 +124,77 @@ struct TimeBlock: Identifiable, Codable, Hashable {
         self.startsAt = startsAt
         self.endsAt = endsAt
         self.reason = reason
+        self.repetition = repetition
         self.note = note
+    }
+
+    // MARK: - An welchem Tag greift die Sperre?
+
+    /// Von wann bis wann diese Sperre an einem bestimmten Tag gilt —
+    /// oder `nil`, wenn sie den Tag nicht betrifft.
+    ///
+    /// ── Warum das hier steht und nicht im Tagesplan ───────
+    ///
+    /// Weil es Rechnung ist und die Sorte Rechnung, bei der man sich
+    /// vertut: Wochentage, Tagesgrenzen, ein Urlaub über zwei Wochen.
+    /// Hier lässt es sich ohne Oberfläche prüfen
+    /// (`TimeBlockRepetitionTests`).
+    ///
+    /// Bei einmaligen Sperren wird auf den Tag zugeschnitten. Ein
+    /// Urlaub von Montag bis Freitag liefert also für jeden dieser
+    /// Tage die Zeit, die AN DIESEM Tag gesperrt ist. Vorher tauchte
+    /// so ein Urlaub nur am ersten Tag auf und der Rest der Woche sah
+    /// frei aus.
+    func occurrence(
+        on day: Date,
+        calendar: Calendar = .current
+    ) -> (starts: Date, ends: Date)? {
+
+        let dayStart = calendar.startOfDay(for: day)
+        guard let nextDayStart = calendar.date(byAdding: .day, value: 1, to: dayStart) else {
+            return nil
+        }
+
+        switch repetition {
+        case .once:
+            // Überlappen sich Sperre und Tag überhaupt?
+            guard startsAt < nextDayStart, endsAt > dayStart else { return nil }
+            return (max(startsAt, dayStart), min(endsAt, nextDayStart))
+
+        case .daily:
+            guard dayStart >= calendar.startOfDay(for: startsAt) else { return nil }
+            return sameTime(on: dayStart, calendar: calendar)
+
+        case .weekly:
+            guard dayStart >= calendar.startOfDay(for: startsAt),
+                  calendar.component(.weekday, from: day)
+                    == calendar.component(.weekday, from: startsAt)
+            else { return nil }
+            return sameTime(on: dayStart, calendar: calendar)
+        }
+    }
+
+    /// Dieselbe Uhrzeit, anderer Tag.
+    ///
+    /// Über `date(bySettingHour:…)` und nicht durch Addieren von
+    /// Sekunden: An den zwei Tagen im Jahr, an denen die Uhr umgestellt
+    /// wird, hat ein Tag 23 oder 25 Stunden. Gerechnete Sekunden
+    /// verschöben die Pause dann um eine Stunde.
+    private func sameTime(
+        on dayStart: Date,
+        calendar: Calendar
+    ) -> (starts: Date, ends: Date)? {
+
+        let time = calendar.dateComponents([.hour, .minute], from: startsAt)
+
+        guard let start = calendar.date(
+            bySettingHour: time.hour ?? 0,
+            minute: time.minute ?? 0,
+            second: 0,
+            of: dayStart
+        ) else { return nil }
+
+        let length = endsAt.timeIntervalSince(startsAt)
+        return (start, start.addingTimeInterval(length))
     }
 }

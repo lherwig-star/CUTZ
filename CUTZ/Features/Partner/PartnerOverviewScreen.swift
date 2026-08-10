@@ -12,18 +12,20 @@ import SwiftUI
 /// verlangt, liegt eine Ebene tiefer — während der Arbeit pflegt
 /// niemand Daten.
 ///
-/// ── Was hier früher zu viel war ───────────────────────────
+/// ── Was hier steht und warum ──────────────────────────────
 ///
-/// Über dem Tagesplan standen vier Kacheln: Statistiken, Bewertungen,
-/// Services, Einstellungen. Drei davon führten ins Leere, und keine
-/// gehörte zu der Frage, wegen der man den Bildschirm aufmacht.
-/// Statistiken sind jetzt ein eigener Tab, Services und Einstellungen
-/// stehen im Profil. An der Stelle steht heute die Antwort auf "wie
-/// voll ist mein Tag" — drei Zahlen statt vier Knöpfen.
+/// Von oben nach unten: der Laden, die vier Kacheln in alles, was man
+/// öfter braucht, dann der Tag selbst — Woche, drei Zahlen, Plan,
+/// gesperrte Zeiten.
 ///
-/// Und den Kalender-Tab gibt es nicht mehr. Er zeigte denselben
-/// Tagesplan noch einmal, nur mit dem Knopf zum Sperren. Der Knopf
-/// steht jetzt hier, direkt unter dem Plan.
+/// Die Kacheln waren zwischenzeitlich ganz verschwunden. Das war zu
+/// viel des Guten: Weg sollte nur "Statistiken", weil Zahlen einen
+/// eigenen Tab verdienen. Jetzt sind sie wieder da — und diesmal
+/// führt jede irgendwohin.
+///
+/// Den Kalender-Tab gibt es dagegen weiterhin nicht. Er zeigte
+/// denselben Tagesplan noch einmal, nur mit dem Knopf zum Sperren.
+/// Der Knopf steht jetzt hier, direkt unter dem Plan.
 struct PartnerOverviewScreen: View {
 
     @Environment(AppModel.self) private var appModel
@@ -32,6 +34,22 @@ struct PartnerOverviewScreen: View {
     @State private var showsNotifications = false
     @State private var isBlockingTime = false
     @State private var walkInSlot: DayEntry?
+
+    /// Wohin eine angetippte Kachel führt.
+    ///
+    /// Ein einzelner Zustand statt vier Wahrheitswerten: So kann gar
+    /// nicht erst der Fall entstehen, dass zwei Ziele gleichzeitig
+    /// offen sein sollen.
+    @State private var destination: QuickDestination?
+
+    enum QuickDestination: String, Identifiable, Hashable {
+        case reviews
+        case services
+        case openingHours
+        case customers
+
+        var id: String { rawValue }
+    }
 
     var body: some View {
         NavigationStack {
@@ -50,6 +68,17 @@ struct PartnerOverviewScreen: View {
             }
             .navigationTitle("Übersicht")
             .navigationBarTitleDisplayMode(.inline)
+            // Aufgeschoben statt als Blatt von unten: Es sind Orte in
+            // der App, keine Zwischenfragen. Zurück geht es mit dem
+            // Pfeil oben links, wie überall sonst.
+            .navigationDestination(item: $destination) { item in
+                switch item {
+                case .reviews:      PartnerReviewsScreen()
+                case .services:     PartnerServicesScreen()
+                case .openingHours: PartnerOpeningHoursScreen()
+                case .customers:    PartnerCustomersScreen()
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -78,6 +107,14 @@ struct PartnerOverviewScreen: View {
                 PartnerShopHeader(
                     shop: shop,
                     isVerified: appModel.partner.status == .approved
+                )
+
+                PartnerQuickTiles(
+                    averageRating: shop.averageRating,
+                    onReviews: { destination = .reviews },
+                    onServices: { destination = .services },
+                    onOpeningHours: { destination = .openingHours },
+                    onCustomers: { destination = .customers }
                 )
 
                 dayCard
@@ -123,7 +160,7 @@ struct PartnerOverviewScreen: View {
             PartnerWeekStrip(selectedDay: $model.selectedDay)
 
             summaryRow
-            timeline(model: model)
+            timeline
         }
         .padding(16)
         .background(Color(.secondarySystemBackground).opacity(0.5),
@@ -186,8 +223,8 @@ struct PartnerOverviewScreen: View {
     // MARK: - Der Tagesplan
 
     @ViewBuilder
-    private func timeline(model: PartnerModel) -> some View {
-        let entries = model.entriesForSelectedDay
+    private var timeline: some View {
+        let entries = partnerModel.entriesForSelectedDay
 
         if entries.isEmpty {
             // Ruhetag. Ein leerer Plan wäre missverständlich — er sähe
@@ -202,6 +239,7 @@ struct PartnerOverviewScreen: View {
         } else {
             PartnerDayTimeline(
                 entries: entries,
+                shortestServiceMinutes: shortestServiceMinutes,
                 onAddWalkIn: { walkInSlot = $0 },
                 onOpenBooking: { _ in }
             )
@@ -221,6 +259,16 @@ struct PartnerOverviewScreen: View {
             }
             .buttonStyle(.plain)
         }
+    }
+
+    /// Wie lang die kürzeste Leistung des Ladens dauert.
+    ///
+    /// Bestimmt, welche freien Plätze im Tagesplan überhaupt angeboten
+    /// werden. Ohne Leistungen fällt es auf das Raster zurück — dann
+    /// kann man zwar noch nichts buchen, aber der Plan sieht wenigstens
+    /// nicht kaputt aus.
+    private var shortestServiceMinutes: Int {
+        partnerModel.shop?.services.map(\.durationMinutes).min() ?? FreeSlots.stepMinutes
     }
 
     // MARK: - Gesperrte Zeiten
@@ -245,9 +293,7 @@ struct PartnerOverviewScreen: View {
                             Text(block.title)
                                 .font(.subheadline.weight(.medium))
 
-                            Text(AvailabilityText.timeText(for: block.startsAt)
-                                 + " – "
-                                 + AvailabilityText.timeText(for: block.endsAt))
+                            Text(blockSubtitle(block))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -270,11 +316,35 @@ struct PartnerOverviewScreen: View {
         }
     }
 
+    /// "12:00 – 13:00 · Jeden Tag"
+    ///
+    /// Die Wiederholung steht dabei, weil der Papierkorb daneben die
+    /// GANZE Reihe löscht und nicht nur den heutigen Tag. Das muss man
+    /// vorher sehen können.
+    private func blockSubtitle(_ block: TimeBlock) -> String {
+        let day = partnerModel.selectedDay
+        let time = block.occurrence(on: day) ?? (starts: block.startsAt, ends: block.endsAt)
+
+        let range = AvailabilityText.timeText(for: time.starts)
+            + " – "
+            + AvailabilityText.timeText(for: time.ends)
+
+        guard block.repetition != .once else { return range }
+        return range + " · " + block.repetitionText
+    }
+
+    /// Die Sperren, die den gewählten Tag betreffen — auch die, die
+    /// sich wiederholen oder über mehrere Tage gehen.
     private var blocksForSelectedDay: [TimeBlock] {
-        let calendar = Calendar.current
+        let day = partnerModel.selectedDay
+
         return partnerModel.timeBlocks
-            .filter { calendar.isDate($0.startsAt, inSameDayAs: partnerModel.selectedDay) }
-            .sorted { $0.startsAt < $1.startsAt }
+            .compactMap { block -> (block: TimeBlock, starts: Date)? in
+                guard let time = block.occurrence(on: day) else { return nil }
+                return (block, time.starts)
+            }
+            .sorted { $0.starts < $1.starts }
+            .map(\.block)
     }
 
     // MARK: - Benachrichtigungen

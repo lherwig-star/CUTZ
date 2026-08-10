@@ -212,8 +212,12 @@ hinterlegten Nummer reicht als Prüfung.
 
 - [x] Rollenwahl beim ersten Start, jederzeit umschaltbar
 - [x] Laden anmelden, Wartezustand, Ablehnung
-- [x] **Übersicht**: Tagesplan, Tageszahlen, Sperrzeiten, Laufkundschaft
-- [x] **Laufkundschaft** direkt in die freie Lücke eintragen
+- [x] **Übersicht**: Laden, vier Kacheln, Tagesplan, Tageszahlen,
+      Sperrzeiten
+- [x] **Freie Plätze zum Antippen** im Raster der Kundenseite
+      (`FreeSlots`) — Uhrzeit tippen, Kunde eintragen, fertig
+- [x] **Wiederkehrende Sperrzeiten**: täglich oder wöchentlich. Die
+      Mittagspause trägt man einmal ein, nicht 250-mal im Jahr
 - [x] **Buchungen** durchsuchbar, absagen
 - [x] **Statistiken**: Termine, geschätzter Umsatz, Kunden, gefragteste
       Leistungen — über 7 oder 30 Tage
@@ -241,6 +245,15 @@ hinterlegten Nummer reicht als Prüfung.
 - [ ] **Sperrzeiten in die Datenbank.** `TimeBlock` gibt es nur im
       Code. Dazu muss der `SlotCalculator` sie abziehen, sonst wirken
       sie nur auf der Friseurseite und die Kunden buchen weiter.
+      **Das gilt besonders seit den Wiederholungen:** Die Mittagspause
+      steht jetzt in jedem Tag der Friseurseite — ein Kunde kann sie
+      trotzdem noch buchen. `TimeBlock.occurrence(on:)` ist genau die
+      Funktion, die der `SlotCalculator` dafür braucht.
+- [ ] **Wiederholung mit Ende.** Eine wöchentliche Sperre gilt, bis man
+      sie löscht. "Jeden Montag bis Ende September" geht noch nicht —
+      dafür bräuchte `TimeBlock` ein `repeatsUntil`. Erst einbauen,
+      wenn jemand danach fragt: Ein Feld mehr ist eine Entscheidung
+      mehr in einem Formular, das schon vier hat.
 - [ ] **Mehrere Stühle.** Siehe die Warnung bei Phase 2 — für einen
       Laden mit mehreren Barbern ist die Friseurseite sonst sichtbar
       kaputt. Das ist damit keine Fußnote mehr, sondern Voraussetzung.

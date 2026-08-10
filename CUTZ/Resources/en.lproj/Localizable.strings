@@ -385,3 +385,16 @@
 "Noch keine Bewertungen. Sie kommen von deinen Kunden über CUTZ." = "No reviews yet. They come from your customers through CUTZ.";
 "stats.cancelled" = "%lld cancelled";
 "stats.serviceCount" = "%lld×";
+
+/* ── Barber side: repeating blocks ── */
+"Wiederholung" = "Repeat";
+"Einmalig" = "Once";
+"Jeden Tag" = "Every day";
+"Jede Woche" = "Every week";
+"timeBlock.everyWeekday" = "Every %@";
+"Gilt ab dem gewählten Tag, bis du die Sperre wieder löschst." = "Applies from the chosen day until you delete the block.";
+
+/* ── Barber side: free spots ── */
+"Services" = "Services";
+"Zu kurz für einen Termin" = "Too short for an appointment";
+"partner.addAt" = "Add appointment at %@";

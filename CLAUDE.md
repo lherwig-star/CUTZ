@@ -80,8 +80,12 @@ Möglichkeit nur den eigenen Ordner anfassen. Änderungen in `Core/` oder
 kann, liegt in einem eigenen Typ mit statischen Funktionen und hat
 Tests: `SlotCalculator`, `ReviewFiltering`, `BarberFiltering`,
 `BarberSearch`, `AvailabilityText`, `OpeningStatus`, `DaySchedule`,
-`DayTimelineLayout`, `CustomerSummary`, `PartnerDaySummary`,
-`PartnerStats`. Views zeigen nur an.
+`DayTimelineLayout`, `FreeSlots`, `CustomerSummary`,
+`PartnerDaySummary`, `PartnerStats`. Views zeigen nur an.
+
+Dasselbe gilt für Rechnung, die an einem Modell hängt:
+`TimeBlock.occurrence(on:)` sagt, ob eine Sperrzeit an einem Tag
+greift — auch wenn sie sich täglich oder wöchentlich wiederholt.
 
 **Feature-Ordner sind Eigentum — `Features/Partner/` auch.** Dort liegt
 die ganze Friseurseite. Wer daran arbeitet, sollte die Kundenseite

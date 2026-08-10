@@ -29,6 +29,9 @@ final class PartnerModel {
 
     private(set) var timeBlocks: [TimeBlock] = []
 
+    /// Die Bewertungen des eigenen Ladens.
+    private(set) var reviews: [Review] = []
+
     private(set) var isLoading = false
     private(set) var errorMessage: String?
 
@@ -47,6 +50,7 @@ final class PartnerModel {
             shop = nil
             bookings = []
             timeBlocks = []
+            reviews = []
             return
         }
 
@@ -72,6 +76,7 @@ final class PartnerModel {
                 shop = nil
                 bookings = []
                 timeBlocks = []
+                reviews = []
                 isLoading = false
                 return
             }
@@ -79,6 +84,7 @@ final class PartnerModel {
             shop = found
             bookings = try await repository.bookings(forShop: shopID)
             timeBlocks = try await repository.timeBlocks(forShop: shopID)
+            reviews = try await repository.reviews(forShop: shopID)
         } catch {
             // Ausdrücklich NICHT zurücksetzen: Ein Fehler heißt "wir
             // konnten nicht nachsehen", nicht "es gibt ihn nicht". In

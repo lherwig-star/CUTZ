@@ -78,7 +78,8 @@ final class LocalizationTests: XCTestCase {
         let german = try strings(for: "de")
         let allowed: Set<String> = [
             "Haircut", "Skin Fade", "Hair + Beard", "Beard",     // Fachbegriffe
-            "Name", "Service", "Team", "Barber", "Filter",        // in en identisch
+            "Name", "Service", "Services", "Team", "Barber",      // in en identisch
+            "Filter",
             "Account", "Support", "Navigation",
             "CUTZ · Version 0.1.0",
             "availability.weekday", "availability.date",          // nur Platzhalter

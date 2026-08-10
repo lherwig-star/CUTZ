@@ -21,6 +21,7 @@ struct PartnerTimeBlockEditor: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var reason: TimeBlock.Reason = .pause
+    @State private var repetition: TimeBlock.Repetition = .once
     @State private var startsAt = Date()
     @State private var endsAt = Date()
 
@@ -66,6 +67,8 @@ struct PartnerTimeBlockEditor: View {
                     }
                 }
 
+                repetitionSection
+
                 Section("Notiz") {
                     TextField("Optional, z. B. Fortbildung", text: $note)
                 }
@@ -85,6 +88,37 @@ struct PartnerTimeBlockEditor: View {
             }
         }
         .onAppear(perform: setDefaults)
+    }
+
+    /// Wiederholt sich die Sperre?
+    ///
+    /// ── Warum das der wichtigste Teil dieses Bildschirms ist ──
+    ///
+    /// Die Mittagspause ist jeden Tag dieselbe. Ohne Wiederholung
+    /// müsste der Friseur sie 250-mal im Jahr von Hand eintragen —
+    /// nach der zweiten Woche macht das niemand mehr, und der Kalender
+    /// verkauft wieder Termine, die es nicht gibt.
+    ///
+    /// Bei "Ganzer Tag" gibt es die Auswahl nicht: Ein Urlaub, der
+    /// sich jede Woche wiederholt, ist kein Urlaub. Mehrtägige Sperren
+    /// trägt man als Zeitraum ein, nicht als Wiederholung.
+    @ViewBuilder
+    private var repetitionSection: some View {
+        if !lastsAllDay {
+            Section("Wiederholung") {
+                Picker("Wiederholung", selection: $repetition) {
+                    ForEach(TimeBlock.Repetition.allCases) { item in
+                        Text(item.label).tag(item)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+            } footer: {
+                if repetition != .once {
+                    Text("Gilt ab dem gewählten Tag, bis du die Sperre wieder löschst.")
+                }
+            }
+        }
     }
 
     /// Vorbelegt mit einer Mittagspause an dem Tag, den man gerade
@@ -115,6 +149,9 @@ struct PartnerTimeBlockEditor: View {
                 startsAt: from,
                 endsAt: to,
                 reason: reason,
+                // Ganztägige Sperren wiederholen sich nie — die
+                // Auswahl steht dann gar nicht erst da.
+                repetition: lastsAllDay ? .once : repetition,
                 note: note.trimmingCharacters(in: .whitespaces)
             )
         )

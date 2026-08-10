@@ -81,9 +81,15 @@ enum DaySchedule {
             bookings
                 .filter { !$0.isCancelled && calendar.isDate($0.startsAt, inSameDayAs: day) }
                 .map { DayEntry(kind: .booking($0), startsAt: $0.startsAt, endsAt: $0.endsAt) }
-            + blocks
-                .filter { calendar.isDate($0.startsAt, inSameDayAs: day) }
-                .map { DayEntry(kind: .blocked($0), startsAt: $0.startsAt, endsAt: $0.endsAt) }
+            + blocks.compactMap { block in
+                // Ob und wann eine Sperre an diesem Tag greift, weiß
+                // sie selbst — sie kann sich täglich oder wöchentlich
+                // wiederholen und über mehrere Tage gehen.
+                guard let time = block.occurrence(on: day, calendar: calendar) else {
+                    return nil
+                }
+                return DayEntry(kind: .blocked(block), startsAt: time.starts, endsAt: time.ends)
+            }
 
         let sorted = occupied.sorted { $0.startsAt < $1.startsAt }
 

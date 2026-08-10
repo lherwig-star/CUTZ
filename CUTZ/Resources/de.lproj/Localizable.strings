@@ -401,3 +401,18 @@
 "stats.cancelled" = "%lld abgesagt";
 /* Wie oft eine Leistung gebucht wurde: "8×". */
 "stats.serviceCount" = "%lld×";
+
+/* ── Friseurseite: wiederkehrende Sperrzeiten ── */
+"Wiederholung" = "Wiederholung";
+"Einmalig" = "Einmalig";
+"Jeden Tag" = "Jeden Tag";
+"Jede Woche" = "Jede Woche";
+/* Wochentag einer wöchentlichen Sperre: "Jeden Montag". */
+"timeBlock.everyWeekday" = "Jeden %@";
+"Gilt ab dem gewählten Tag, bis du die Sperre wieder löschst." = "Gilt ab dem gewählten Tag, bis du die Sperre wieder löschst.";
+
+/* ── Friseurseite: freie Plätze im Tagesplan ── */
+"Services" = "Services";
+"Zu kurz für einen Termin" = "Zu kurz für einen Termin";
+/* Vorlesehilfe für ein Zeitfeld: "Termin um 09:30 eintragen". */
+"partner.addAt" = "Termin um %@ eintragen";

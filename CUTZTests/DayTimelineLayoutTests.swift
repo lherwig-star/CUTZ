@@ -22,6 +22,19 @@ final class DayTimelineLayoutTests: XCTestCase {
         )
     }
 
+    /// Die Höhe eines Termins, ausgepackt.
+    ///
+    /// `height(for:)` gibt `CGFloat?` zurück, weil freie Lücken keine
+    /// feste Höhe haben — sie wachsen mit der Zahl der Plätze darin.
+    /// Für Termine muss dagegen immer eine Zahl herauskommen, und
+    /// genau das hält `XCTUnwrap` fest.
+    private func height(_ entry: DayEntry) throws -> CGFloat {
+        try XCTUnwrap(
+            DayTimelineLayout.height(for: entry),
+            "Ein Termin braucht eine feste Höhe."
+        )
+    }
+
     /// Ein Termin über die angegebene Dauer. Inhalt egal — geprüft
     /// wird nur die Höhe.
     private func booking(minutes: Int) -> DayEntry {
@@ -41,75 +54,53 @@ final class DayTimelineLayoutTests: XCTestCase {
 
     // MARK: - Termine
 
-    func testLongerAppointmentsAreTaller() {
+    func testLongerAppointmentsAreTaller() throws {
         XCTAssertGreaterThan(
-            DayTimelineLayout.height(for: booking(minutes: 120)),
-            DayTimelineLayout.height(for: booking(minutes: 60))
+            try height(booking(minutes: 120)),
+            try height(booking(minutes: 60))
         )
     }
 
-    func testOneHourIsProportional() {
+    func testOneHourIsProportional() throws {
         // Zwischen Mindesthöhe und Deckel gilt der Maßstab.
-        XCTAssertEqual(
-            DayTimelineLayout.height(for: booking(minutes: 60)),
-            DayTimelineLayout.hourHeight
-        )
+        XCTAssertEqual(try height(booking(minutes: 60)), DayTimelineLayout.hourHeight)
     }
 
-    func testVeryShortAppointmentStaysReadable() {
+    func testVeryShortAppointmentStaysReadable() throws {
         // Eine Viertelstunde wäre maßstäblich 16 Punkte hoch. Da passt
         // kein Name mehr hinein.
-        XCTAssertEqual(
-            DayTimelineLayout.height(for: booking(minutes: 15)),
-            DayTimelineLayout.minimumHeight
-        )
+        XCTAssertEqual(try height(booking(minutes: 15)), DayTimelineLayout.minimumHeight)
     }
 
-    func testNoAppointmentIsSmallerThanTheMinimum() {
+    func testNoAppointmentIsSmallerThanTheMinimum() throws {
         for minutes in [1, 5, 10, 15, 20, 30, 45, 60] {
             XCTAssertGreaterThanOrEqual(
-                DayTimelineLayout.height(for: booking(minutes: minutes)),
+                try height(booking(minutes: minutes)),
                 DayTimelineLayout.minimumHeight,
                 "\(minutes) Minuten ergeben eine zu flache Kachel."
             )
         }
     }
 
-    func testVeryLongAppointmentIsCapped() {
+    func testVeryLongAppointmentIsCapped() throws {
         // Eine Färbung über zweieinhalb Stunden darf den Bildschirm
         // nicht allein füllen.
-        XCTAssertEqual(
-            DayTimelineLayout.height(for: booking(minutes: 150)),
-            DayTimelineLayout.maximumHeight
-        )
+        XCTAssertEqual(try height(booking(minutes: 150)), DayTimelineLayout.maximumHeight)
     }
 
     // MARK: - Freie Lücken
 
-    func testFreeGapsAreAlwaysTheSameHeight() {
-        // Egal ob zwanzig Minuten oder der halbe Nachmittag: Eine Lücke
-        // ist ein Angebot, kein Termin. Wäre sie maßstäblich, nähme ein
-        // leerer Vormittag mehr Platz ein als die Arbeit des ganzen Tages.
-        XCTAssertEqual(
-            DayTimelineLayout.height(for: entry(minutes: 20)),
-            DayTimelineLayout.freeHeight
-        )
-        XCTAssertEqual(
-            DayTimelineLayout.height(for: entry(minutes: 240)),
-            DayTimelineLayout.freeHeight
-        )
-    }
-
-    func testFreeGapsAreFlatterThanAppointments() {
-        XCTAssertLessThan(
-            DayTimelineLayout.height(for: entry(minutes: 60)),
-            DayTimelineLayout.height(for: booking(minutes: 60))
-        )
+    func testFreeGapsHaveNoFixedHeight() {
+        // Eine Lücke ist kein Termin, sondern eine Liste antippbarer
+        // Uhrzeiten — mal drei, mal zwölf. Eine feste Höhe würde sie
+        // abschneiden. `nil` heißt für SwiftUI: Höhe in Ruhe lassen.
+        XCTAssertNil(DayTimelineLayout.height(for: entry(minutes: 20)))
+        XCTAssertNil(DayTimelineLayout.height(for: entry(minutes: 240)))
     }
 
     // MARK: - Keine Überschneidung mehr
 
-    func testShortAppointmentDoesNotOutgrowTheNextOne() {
+    func testShortAppointmentDoesNotOutgrowTheNextOne() throws {
         // Der eigentliche Fehler der ersten Fassung: Ein Termin über 20
         // Minuten war 58 Punkte hoch, saß aber an einer Stelle, an der
         // nur 21 Punkte Platz waren — und ragte in den nächsten Eintrag
@@ -134,9 +125,6 @@ final class DayTimelineLayoutTests: XCTestCase {
             endsAt: lateBooking.endsAt
         )
 
-        XCTAssertEqual(
-            DayTimelineLayout.height(for: earlyStart),
-            DayTimelineLayout.height(for: lateStart)
-        )
+        XCTAssertEqual(try height(earlyStart), try height(lateStart))
     }
 }
