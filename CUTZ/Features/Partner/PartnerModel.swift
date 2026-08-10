@@ -54,10 +54,36 @@ final class PartnerModel {
         errorMessage = nil
 
         do {
-            shop = try await repository.shop(withID: shopID)
+            let found = try await repository.shop(withID: shopID)
+
+            // ── Sackgasse vermeiden ───────────────────────────
+            //
+            // Die Ladenkennung überlebt in `UserDefaults`, der Laden
+            // selbst aber nicht unbedingt. Findet sich zu einer
+            // gemerkten Kennung nichts mehr, säße der Friseur vor
+            // "Kein Laden verknüpft" fest: freigegeben, also kein
+            // Anmeldeformular mehr — und ohne Laden auch nichts zu
+            // sehen.
+            //
+            // Deshalb nehmen wir die Anmeldung dann zurück. Dann steht
+            // wieder das Formular da, und man kann von vorn anfangen.
+            guard let found else {
+                partner.reset()
+                shop = nil
+                bookings = []
+                timeBlocks = []
+                isLoading = false
+                return
+            }
+
+            shop = found
             bookings = try await repository.bookings(forShop: shopID)
             timeBlocks = try await repository.timeBlocks(forShop: shopID)
         } catch {
+            // Ausdrücklich NICHT zurücksetzen: Ein Fehler heißt "wir
+            // konnten nicht nachsehen", nicht "es gibt ihn nicht". In
+            // Phase 2 wäre das sonst ein Serveraussetzer, der einem
+            // Friseur die Anmeldung löscht.
             errorMessage = error.localizedDescription
         }
 
