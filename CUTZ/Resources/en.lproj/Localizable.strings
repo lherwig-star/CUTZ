@@ -137,6 +137,7 @@
 
 /* ── Reviews ── */
 "Bewertungen" = "Reviews";
+"Gesamtbewertung" = "Overall rating";
 "Noch keine Bewertungen." = "No reviews yet.";
 "Keine Bewertung passt zu diesem Filter." = "No review matches this filter.";
 "%lld von %lld Bewertungen" = "%1$lld of %2$lld reviews";

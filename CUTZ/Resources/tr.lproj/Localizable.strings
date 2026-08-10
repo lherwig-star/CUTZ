@@ -139,6 +139,7 @@
 
 /* ── Değerlendirmeler ── */
 "Bewertungen" = "Değerlendirmeler";
+"Gesamtbewertung" = "Genel puan";
 "Noch keine Bewertungen." = "Henüz değerlendirme yok.";
 "Keine Bewertung passt zu diesem Filter." = "Bu filtreye uyan değerlendirme yok.";
 "%lld von %lld Bewertungen" = "%lld / %lld değerlendirme";

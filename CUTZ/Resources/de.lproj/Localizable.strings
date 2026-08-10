@@ -150,6 +150,7 @@
 
 /* ── Bewertungen ── */
 "Bewertungen" = "Bewertungen";
+"Gesamtbewertung" = "Gesamtbewertung";
 "Noch keine Bewertungen." = "Noch keine Bewertungen.";
 "Keine Bewertung passt zu diesem Filter." = "Keine Bewertung passt zu diesem Filter.";
 "%lld von %lld Bewertungen" = "%lld von %lld Bewertungen";
