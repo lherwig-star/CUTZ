@@ -30,6 +30,7 @@ struct PartnerStatsScreen: View {
                     content
                 }
             }
+            .background(Theme.background)
             .navigationTitle("Statistiken")
             .navigationBarTitleDisplayMode(.inline)
         }
@@ -111,7 +112,7 @@ struct PartnerStatsScreen: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(Color(.secondarySystemBackground),
+        .background(Theme.surfaceElevated,
                     in: RoundedRectangle(cornerRadius: 16))
     }
 
@@ -151,7 +152,7 @@ struct PartnerStatsScreen: View {
                 }
             }
             .padding(16)
-            .background(Color(.secondarySystemBackground).opacity(0.5),
+            .background(Theme.surface,
                         in: RoundedRectangle(cornerRadius: 20))
         }
     }
@@ -189,7 +190,7 @@ struct PartnerStatsScreen: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16)
-            .background(Color(.secondarySystemBackground).opacity(0.5),
+            .background(Theme.surface,
                         in: RoundedRectangle(cornerRadius: 20))
         }
     }

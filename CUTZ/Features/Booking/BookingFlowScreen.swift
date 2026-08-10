@@ -91,7 +91,7 @@ struct BookingFlowScreen: View {
                     .padding(.bottom, 6)
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Theme.background)
         .safeAreaInset(edge: .bottom) {
             primaryButton(viewModel)
         }
@@ -179,22 +179,19 @@ struct BookingFlowScreen: View {
                 }
             }
         } label: {
-            Group {
-                if viewModel.isBooking {
-                    ProgressView()
-                } else {
-                    Text(buttonTitle(viewModel))
-                        .fontWeight(.semibold)
-                }
+            if viewModel.isBooking {
+                ProgressView()
+                    .tint(Theme.accentForeground)
+            } else {
+                Text(buttonTitle(viewModel))
             }
-            .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.borderedProminent)
-        .controlSize(.large)
+        .buttonStyle(.primary)
         .disabled(!viewModel.canGoForward)
+        .opacity(viewModel.canGoForward ? 1 : 0.4)
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .background(.bar)
+        .background(Theme.background)
     }
 
     /// Der Knopf sagt immer, was als Nächstes passiert — und im letzten
@@ -246,7 +243,7 @@ private struct StepIndicator: View {
     }
 
     private func color(for step: BookingViewModel.Step) -> Color {
-        step.rawValue <= current.rawValue ? .accentColor : Color(.systemGray4)
+        step.rawValue <= current.rawValue ? Theme.accent : Theme.surface
     }
 }
 

@@ -72,7 +72,7 @@ struct PartnerEntryCard: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .background(Color(.secondarySystemBackground),
+            .background(Theme.surfaceElevated,
                         in: RoundedRectangle(cornerRadius: 12))
             .overlay(alignment: .leading) { accentBar }
         }
@@ -85,7 +85,7 @@ struct PartnerEntryCard: View {
     /// rechts, dort, wo dann auch der Text beginnt.
     private var accentBar: some View {
         Capsule()
-            .fill(Color.accentColor)
+            .fill(Theme.accent)
             .frame(width: 3)
             .padding(.vertical, 8)
             .padding(.leading, 4)
@@ -111,7 +111,7 @@ struct PartnerEntryCard: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .background(Color(.tertiarySystemBackground).opacity(0.6),
+        .background(Theme.surface,
                     in: RoundedRectangle(cornerRadius: 12))
     }
 
@@ -135,6 +135,9 @@ struct PartnerEntryCard: View {
                     .font(.caption)
 
                 Spacer(minLength: 0)
+                // Der frühere Plus-Knopf ist weg: Eingetragen wird über
+                // die Uhrzeiten-Felder darunter, nicht mehr pauschal in
+                // die ganze Lücke.
             }
             .foregroundStyle(.tertiary)
 
@@ -177,7 +180,9 @@ struct PartnerEntryCard: View {
                         .monospacedDigit()
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
-                        .background(Color(.secondarySystemBackground),
+                        // `Theme` statt Systemfarbe — die Felder sollen
+                        // wie alle Chips der App aussehen, nicht wie iOS.
+                        .background(Theme.surfaceElevated,
                                     in: RoundedRectangle(cornerRadius: 10))
                 }
                 .buttonStyle(.plain)

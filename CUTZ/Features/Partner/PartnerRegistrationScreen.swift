@@ -24,6 +24,10 @@ struct PartnerRegistrationScreen: View {
                 case .approved:      EmptyView()
                 }
             }
+            // Gemeinsam für alle drei Zustände statt einzeln — sonst
+            // müsste jede der drei Ansichten es selbst mitbringen, und
+            // eine vierte würde es leicht vergessen.
+            .background(Theme.background)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     // Der Weg zurück auf die Kundenseite. Ohne den säße
@@ -86,16 +90,23 @@ private struct RegistrationForm: View {
                     Task { await submit() }
                 } label: {
                     if isSending {
-                        ProgressView().frame(maxWidth: .infinity)
+                        ProgressView().tint(Theme.accentForeground)
                     } else {
                         Text("Zur Prüfung einreichen")
-                            .frame(maxWidth: .infinity)
                     }
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.primary)
+                .opacity(!canSubmit || isSending ? 0.4 : 1)
                 .disabled(!canSubmit || isSending)
+                .listRowBackground(Color.clear)
             }
         }
+        // Wie im Account-Bereich: `Form`/`List` bringen sonst Apples
+        // eigenen Systemhintergrund mit, der im erzwungenen Dark Mode
+        // ein anderes, helleres Grau ist als unser `Theme.background`.
+        .scrollContentBackground(.hidden)
+        .background(Theme.background)
+        .listRowBackground(Theme.surface)
         .navigationTitle("Laden eintragen")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -132,7 +143,7 @@ private struct PendingView: View {
 
             Image(systemName: "clock.badge.checkmark")
                 .font(.system(size: 46, weight: .light))
-                .foregroundStyle(.tint)
+                .foregroundStyle(Theme.accent)
 
             VStack(spacing: 8) {
                 Text("Wir prüfen deinen Laden")
@@ -193,7 +204,7 @@ private struct RejectedView: View {
             Button("Erneut versuchen") {
                 appModel.partner.reset()
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.primary)
         }
         .navigationTitle("Eintrag abgelehnt")
         .navigationBarTitleDisplayMode(.inline)

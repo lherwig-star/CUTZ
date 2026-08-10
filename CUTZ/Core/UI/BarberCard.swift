@@ -25,21 +25,24 @@ struct BarberCard: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            ShopImage(seed: shop.id.uuidString, url: shop.imageURL, symbolSize: 24)
+            ShopImage(seed: shop.id.uuidString, url: shop.imageURL,
+                      bundledImageName: shop.imageName, symbolSize: 24)
                 .frame(width: 92, height: 92)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
 
-            VStack(alignment: .leading, spacing: 5) {
+            VStack(alignment: .leading, spacing: 4) {
                 header
+                addressLine
                 ratingLine
-                detailLine
-                availabilityBadge
             }
 
             Spacer(minLength: 0)
         }
         .padding(12)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+        // `surfaceElevated`: Die Karten liegen auf dem schwarzen Panel
+        // der Liste und sollen als eigene, antippbare Flächen erkennbar
+        // bleiben.
+        .background(Theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
     }
 
     // MARK: - Bestandteile
@@ -56,64 +59,76 @@ struct BarberCard: View {
         }
     }
 
+    /// Straße und Stadt — ohne Postleitzahl.
+    ///
+    /// Die Postleitzahl sagt niemandem etwas, der die Stadt ohnehin kennt,
+    /// und sie macht die Zeile nur länger. Im Profil steht sie vollständig.
+    private var addressLine: some View {
+        Text("\(shop.street), \(shop.city)")
+            .font(.caption)
+            .foregroundStyle(Theme.textSecondary)
+            .lineLimit(1)
+    }
+
+    /// Bewertung, Preis — und rechts außen die Entfernung.
+    ///
+    /// Die Entfernung steht bewusst am rechten Rand: Beim Untereinander-
+    /// Vergleichen mehrerer Karten bilden die Werte so eine Spalte, die
+    /// man mit einem Blick von oben nach unten lesen kann.
     private var ratingLine: some View {
         HStack(spacing: 4) {
             Image(systemName: "star.fill")
                 .font(.caption2)
-                .foregroundStyle(.orange)
+                .foregroundStyle(Theme.star)
 
             Text(AppText.number(shop.averageRating))
                 .font(.subheadline)
                 .fontWeight(.semibold)
 
-            Text("· \(shop.reviewCount) Bewertungen")
+            Text(metaText)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.textSecondary)
+
+            Spacer(minLength: 4)
+
+            if let distanceText {
+                Text(distanceText)
+                    .font(.caption)
+                    .foregroundStyle(Theme.textSecondary)
+            }
         }
     }
 
-    /// Entfernung und Preis in einer Zeile — beides sind Zahlen, die man
-    /// nebeneinander vergleicht.
+    /// "(231) · ab 14 €"
     ///
-    /// Der Text wird vorher zusammengesetzt statt im View-Körper aus
-    /// mehreren `if let` gebaut. Das ist kürzer zu lesen und spart dem
-    /// Compiler Arbeit: Verschachtelte Optionals in einem `HStack`
-    /// treiben die Übersetzungszeit spürbar hoch.
-    private var detailLine: some View {
-        Text(detailText)
-            .font(.caption)
-            .foregroundStyle(.secondary)
-    }
-
-    private var detailText: String {
-        var parts: [String] = []
-        if let distanceText {
-            parts.append(distanceText)
-        }
+    /// Vorher zusammengesetzt statt im View-Körper aus mehreren `if let`
+    /// gebaut: kürzer zu lesen und spart dem Compiler Arbeit, weil
+    /// verschachtelte Optionals in einem `HStack` die Übersetzungszeit
+    /// spürbar hochtreiben.
+    private var metaText: String {
+        var parts = ["(\(shop.reviewCount))"]
         if let priceText = shop.priceFromText {
             parts.append(priceText)
         }
         return parts.joined(separator: " · ")
     }
 
-    @ViewBuilder
-    private var availabilityBadge: some View {
-        if let nextSlot {
-            Text("\(AvailabilityText.short(for: nextSlot)) verfügbar")
-                .font(.caption)
-                .fontWeight(.medium)
-                .foregroundStyle(.green)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
-                .background(.green.opacity(0.12), in: Capsule())
-                .padding(.top, 2)
-        } else {
-            Text("Zurzeit kein freier Termin")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .padding(.top, 2)
-        }
-    }
+    // Die Zeile "Heute 10:00 verfügbar" stand hier früher als vierte
+    // Zeile und ist bewusst entfernt worden.
+    //
+    // Sie machte jede Karte eine Zeile höher, und in einer Liste stand
+    // bei fast jedem Laden dasselbe. Damit war sie kein Unterscheidungs-
+    // merkmal mehr, sondern nur noch Fülltext — man vergleicht Läden
+    // nach Name, Bewertung, Preis und Entfernung, und genau diese vier
+    // Angaben bleiben stehen.
+    //
+    // Verloren geht dadurch nichts: Wer wirklich sofort einen Termin
+    // sucht, hat dafür den Knopf "Sofort" über der Liste. Und im Profil
+    // steht der nächste freie Termin weiterhin ganz oben.
+    //
+    // `nextSlot` bleibt trotzdem Teil der Karte — der Sofort-Filter
+    // arbeitet damit, und die Angabe wieder einzublenden ist so eine
+    // Frage von zwei Zeilen.
 
     /// Unter 1 km in Metern, darüber in Kilometern.
     private var distanceText: String? {
@@ -139,6 +154,7 @@ struct BarberCard: View {
         }
         .padding()
     }
-    .background(Color(.systemGroupedBackground))
+    .background(Theme.background)
     .environment(AppModel())
+    .preferredColorScheme(.dark)
 }

@@ -46,6 +46,9 @@ struct CustomerRootView: View {
                 }
                 .tag(Tab.appointments)
         }
+        // Cremeweiß statt Blau für den ausgewählten Tab — passend zu
+        // `Theme.accent`, der Auswahlfarbe der ganzen App.
+        .tint(Theme.accent)
         // `.task` startet, sobald die View erscheint, und darf `await`
         // benutzen. Das ist der richtige Ort zum Nachladen von Daten.
         .task {

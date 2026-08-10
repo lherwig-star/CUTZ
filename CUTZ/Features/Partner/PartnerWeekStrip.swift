@@ -52,9 +52,9 @@ struct PartnerWeekStrip: View {
                     .font(.title3.weight(.semibold))
             }
             .frame(width: 48, height: 56)
-            .foregroundStyle(isSelected ? Color.black : Color.primary)
+            .foregroundStyle(isSelected ? Theme.accentForeground : Theme.textPrimary)
             .background(
-                isSelected ? Color.white : Color(.secondarySystemBackground),
+                isSelected ? Theme.accent : Theme.surfaceElevated,
                 in: RoundedRectangle(cornerRadius: 14)
             )
         }

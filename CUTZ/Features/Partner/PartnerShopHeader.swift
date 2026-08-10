@@ -33,7 +33,7 @@ struct PartnerShopHeader: View {
                     if isVerified {
                         Image(systemName: "checkmark.seal.fill")
                             .font(.footnote)
-                            .foregroundStyle(.tint)
+                            .foregroundStyle(Theme.verified)
                             .accessibilityLabel("Geprüfter Laden")
                     }
                 }

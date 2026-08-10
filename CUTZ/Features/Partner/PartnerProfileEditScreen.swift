@@ -34,6 +34,9 @@ struct PartnerProfileEditScreen: View {
                 ProgressView()
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Theme.background)
+        .listRowBackground(Theme.surface)
         .navigationTitle("Profil bearbeiten")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

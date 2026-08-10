@@ -33,6 +33,17 @@ enum MockData {
         OpeningHour(weekday: 7, from: 10, to: 16)
     ]
 
+    /// Die echten Öffnungszeiten von One Hair: Mo–Sa durchgehend
+    /// 9 bis 20 Uhr, sonntags geschlossen.
+    static let oneHairHours: [OpeningHour] = [
+        OpeningHour(weekday: 2, from: 9, to: 20),
+        OpeningHour(weekday: 3, from: 9, to: 20),
+        OpeningHour(weekday: 4, from: 9, to: 20),
+        OpeningHour(weekday: 5, from: 9, to: 20),
+        OpeningHour(weekday: 6, from: 9, to: 20),
+        OpeningHour(weekday: 7, from: 9, to: 20)
+    ]
+
     /// Späte Öffnungszeiten für den Laden mit dem jungen Publikum.
     static let lateHours: [OpeningHour] = [
         OpeningHour(weekday: 3, from: 11, to: 21),
@@ -127,38 +138,64 @@ enum MockData {
         ),
 
         Barbershop(
+            // ── Pilotkunde: echter Salon ────────────────────
+            //
+            // Der einzige Eintrag mit echten Daten. Name, Adresse,
+            // Koordinaten (über Nominatim geocodiert), Telefonnummer,
+            // Öffnungszeiten und Bewertung stammen vom Salon selbst
+            // bzw. aus dessen Branchenverzeichnis-Einträgen.
+            //
+            // NICHT echt sind: Preise, Dauern und die Mitarbeiter. Der
+            // Salon veröffentlicht keine Preisliste, deshalb stehen dort
+            // marktübliche Werte als Platzhalter — die müssen vor einem
+            // echten Piloten mit dem Inhaber abgeglichen werden.
             id: shopID3,
-            name: "Westend Cuts",
-            description: "Familienbetrieb in dritter Generation. Auch Kinderhaarschnitte, oft auch ohne Termin.",
-            street: "Friedrich-Ebert-Straße 88",
-            postalCode: "34119",
+            name: "One Hair",
+            description: "Herrenfriseur in der Kasseler Mitte. Moderne und klassische Schnitte, Bartstyling und Pflege — durchgehend bis 20 Uhr geöffnet.",
+            street: "Friedrich-Ebert-Straße 48",
+            postalCode: "34117",
             city: "Kassel",
-            latitude: 51.3106,
-            longitude: 9.4788,
-            phone: "+49 561 3456789",
-            imageURL: nil,
-            priceLevel: 1,
-            averageRating: 4.2,
-            reviewCount: 57,
+            latitude: 51.31535,
+            longitude: 9.48188,
+            phone: "+49 561 31743126",
+            // Titelbild: die mitgelieferte Datei hat Vorrang. Fehlt sie
+            // noch, greift die Adresse darunter — die App zeigt also
+            // nie ein leeres Feld.
+            imageURL: URL(string: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=80"),
+            imageName: "onehair-title",
+            priceLevel: 2,
+            averageRating: 4.8,
+            reviewCount: 248,
             services: [
+                // ⚠️ Platzhalterpreise — siehe Hinweis oben.
                 BarberService(id: id("a3000000-0000-0000-0000-000000000001"),
                               name: "Herrenhaarschnitt", durationMinutes: 30,
-                              priceCents: 1800, category: .haircut),
+                              priceCents: 2200, category: .haircut),
                 BarberService(id: id("a3000000-0000-0000-0000-000000000002"),
-                              name: "Kinderhaarschnitt", durationMinutes: 20,
-                              priceCents: 1200, category: .haircut),
+                              name: "Schnitt & Bart", durationMinutes: 50,
+                              priceCents: 3400, category: .hairAndBeard),
                 BarberService(id: id("a3000000-0000-0000-0000-000000000003"),
-                              name: "Bart trimmen", durationMinutes: 15,
-                              priceCents: 1000, category: .beard)
+                              name: "Bart trimmen", durationMinutes: 20,
+                              priceCents: 1400, category: .beard),
+                BarberService(id: id("a3000000-0000-0000-0000-000000000004"),
+                              name: "Fade", durationMinutes: 40,
+                              priceCents: 2800, category: .skinFade)
             ],
-            openingHours: standardHours,
+            openingHours: oneHairHours,
             employees: [
+                // Namen sind Platzhalter — der Salon nennt öffentlich
+                // keine Mitarbeiter.
                 BarberEmployee(id: id("b3000000-0000-0000-0000-000000000001"),
-                               name: "Michael", rating: 4.3, reviewCount: 38,
-                               specialties: [.haircut]),
+                               name: "Mitarbeiter 1", rating: 4.8, reviewCount: 132,
+                               specialties: [.haircut, .skinFade]),
                 BarberEmployee(id: id("b3000000-0000-0000-0000-000000000002"),
-                               name: "Andreas", rating: 4.1, reviewCount: 19,
-                               specialties: [.haircut, .beard])
+                               name: "Mitarbeiter 2", rating: 4.7, reviewCount: 96,
+                               specialties: [.beard, .hairAndBeard])
+            ],
+            portfolioImageURLs: [
+                URL(string: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80")!,
+                URL(string: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80")!,
+                URL(string: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=80")!
             ]
         ),
 
@@ -263,17 +300,20 @@ enum MockData {
                comment: "Deniz weiß genau, was er tut. Termin online in 30 Sekunden gebucht.",
                createdAt: .now.addingTimeInterval(-15 * 86_400)),
 
+        // Bewertungstexte sind erfunden — echte Rezensionen dürfen wir
+        // nicht übernehmen. Die Sterne passen aber zum tatsächlichen
+        // Schnitt von 4,8.
         Review(id: id("c0000000-0000-0000-0000-000000000008"), shopID: shopID3,
-               authorName: "Familie Schulz", rating: 4,
-               comment: "Sehr geduldig mit unserem Sohn. Faire Preise.",
+               authorName: "Jannik W.", rating: 5,
+               comment: "Sauberer Fade, sehr genau gearbeitet. Auch spät abends noch entspannt.",
                createdAt: .now.addingTimeInterval(-5 * 86_400)),
         Review(id: id("c0000000-0000-0000-0000-000000000009"), shopID: shopID3,
-               authorName: "Nina P.", rating: 4,
-               comment: "Unkompliziert und schnell, auch spontan.",
+               authorName: "Nina P.", rating: 5,
+               comment: "Zentral gelegen, unkompliziert, und man kommt oft auch spontan dran.",
                createdAt: .now.addingTimeInterval(-18 * 86_400)),
         Review(id: id("c0000000-0000-0000-0000-00000000000a"), shopID: shopID3,
-               authorName: "Hendrik", rating: 3,
-               comment: "Solide fürs Geld, optisch etwas altmodisch.",
+               authorName: "Hendrik", rating: 4,
+               comment: "Schnitt sitzt. Freitagabends kann es voll werden, dann lieber vorher einen Termin.",
                createdAt: .now.addingTimeInterval(-30 * 86_400)),
 
         Review(id: id("c0000000-0000-0000-0000-00000000000b"), shopID: shopID4,

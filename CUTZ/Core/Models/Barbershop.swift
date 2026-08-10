@@ -34,6 +34,18 @@ struct Barbershop: Identifiable, Codable, Hashable {
     var phone: String?
     var imageURL: URL?
 
+    /// Name einer Bilddatei, die mit der App ausgeliefert wird
+    /// (in `CUTZ/Resources/`, ohne Dateiendung).
+    ///
+    /// Hat Vorrang vor `imageURL`. Gedacht für einzelne Läden, deren
+    /// Foto uns schon vorliegt — etwa den Pilotkunden. Ein mitgeliefertes
+    /// Bild ist sofort da, braucht kein Internet und kann nicht plötzlich
+    /// verschwinden, weil eine fremde Adresse nicht mehr erreichbar ist.
+    ///
+    /// Ab Phase 2 kommen die Bilder für alle Läden über Supabase Storage,
+    /// dann wird das hier wieder überflüssig.
+    var imageName: String?
+
     /// Preisniveau von 1 bis 3 — wird als €, €€ oder €€€ angezeigt.
     var priceLevel: Int
 

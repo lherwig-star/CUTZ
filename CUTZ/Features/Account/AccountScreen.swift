@@ -27,6 +27,9 @@ struct AccountScreen: View {
                 supportSection
                 legalSection
             }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background)
+            .listRowBackground(Theme.surface)
             .navigationTitle("Profil")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -62,10 +65,11 @@ struct AccountScreen: View {
                 // Absichtlich noch ohne Funktion.
             } label: {
                 Text("Anmelden")
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.primary)
+            .opacity(0.4)
             .disabled(true)
+            .listRowBackground(Color.clear)
         }
     }
 

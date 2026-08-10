@@ -67,7 +67,9 @@ struct PartnerQuickTiles: View {
             }
             .frame(maxWidth: .infinity)
             .frame(height: 88)
-            .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
+            // `Theme` statt Systemfarbe — die Kacheln sollen wie die
+            // Chips überall in der App aussehen, nicht wie iOS.
+            .background(Theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
     }

@@ -40,7 +40,7 @@ struct BookingsScreen: View {
                 }
             }
             .navigationTitle("Termine")
-            .background(Color(.systemGroupedBackground))
+            .background(Theme.background)
             .task { await load() }
             .refreshable { await load() }
 

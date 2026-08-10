@@ -71,6 +71,7 @@ struct SearchScreen: View {
                     resultList
                 }
             }
+            .background(Theme.background)
             .navigationTitle("Suche")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -93,12 +94,13 @@ struct SearchScreen: View {
     private var searchField: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.textSecondary)
 
             TextField("Barber oder Ort suchen", text: $query)
                 .focused($isFieldFocused)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
+                .foregroundStyle(Theme.textPrimary)
                 .submitLabel(.search)
 
             if !query.isEmpty {
@@ -106,7 +108,7 @@ struct SearchScreen: View {
                     query = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.textSecondary)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Eingabe löschen")
@@ -114,7 +116,7 @@ struct SearchScreen: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 11)
-        .background(Color(.secondarySystemBackground), in: Capsule())
+        .background(Theme.surface, in: Capsule())
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
     }

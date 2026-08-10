@@ -12,16 +12,58 @@ enum SheetDetent: CaseIterable {
     case collapsed
     case expanded
 
-    /// Höhe in Punkten, abhängig von der Bildschirmhöhe.
+    /// Höhe in Punkten, abhängig von der verfügbaren Höhe.
     ///
     /// Unten bleibt genau eine Karte sichtbar. Das ist Absicht: Tippt
     /// man auf der Karte einen Pin an, sieht man den Shop sofort —
     /// ohne dass die Liste die Karte verdeckt.
-    func height(in total: CGFloat) -> CGFloat {
+    ///
+    /// Höhe des Streifens am unteren Rand, auf dem die Tab-Leiste liegt.
+    ///
+    /// iOS zeigt die Tab-Leiste als schwebende Kapsel ÜBER dem Inhalt.
+    /// Sie gehört damit nicht zum Layout, gegen das man ausrichten
+    /// könnte — man muss ihren Platz von Hand freihalten.
+    /// Frühere Werte waren 96 und 100 — dabei stand zwischen der
+    /// Bedienleiste und der Tab-Leiste eine auffällig leere Fläche, die
+    /// nichts tat, aber Karte verdeckte. 72 lässt genug Luft, dass sich
+    /// beides nicht berührt, verschenkt aber keinen Platz mehr.
+    static let tabBarInset: CGFloat = 72
+
+    /// Abstand, den das Sheet oben zur Suchleiste hält.
+    ///
+    /// Die Suchleiste schwebt über der Karte. Ohne diesen Abstand schob
+    /// sich das aufgeklappte Sheet darunter und die Knopfreihe
+    /// verschwand hinter dem Suchfeld.
+    static let topInset: CGFloat = 132
+
+    /// Die sichtbare Höhe des INHALTS — ohne den Streifen, auf dem die
+    /// Tab-Leiste liegt.
+    ///
+    /// Zugeklappt bleibt genau die Bedienleiste stehen: Pfeil (10 + 14),
+    /// Abstand (8), Knopfreihe (34), Abschluss (15). Macht 81 — keine
+    /// einzige Barber-Karte mehr.
+    ///
+    /// Das war vorher anders: Es blieb bewusst eine Karte sichtbar, damit
+    /// ein angetippter Kartenpin sofort etwas anzeigt. In der Anwendung
+    /// überwog aber der Nachteil — man bekam die Liste nie ganz weg.
+    /// Die Bedienelemente bleiben trotzdem stehen: "Sofort" ist der Knopf
+    /// für den spontanen Fall und darf nicht hinter einer Geste liegen.
+    func contentHeight(in total: CGFloat) -> CGFloat {
         switch self {
-        case .collapsed: return 210
-        case .expanded:  return total * 0.92
+        case .collapsed: return 81
+        case .expanded:  return max(total - Self.topInset - Self.tabBarInset, 0)
         }
+    }
+
+    /// Die Höhe der dunklen Fläche.
+    ///
+    /// Immer der Inhalt PLUS der Tab-Leisten-Streifen: Die Fläche reicht
+    /// dadurch bis zum unteren Bildrand und die Liste verschwindet hinter
+    /// der Tab-Leiste, statt darüber abzubrechen. Ohne das blieb zwischen
+    /// Bedienleiste und Tab-Leiste ein Streifen Landkarte stehen — das
+    /// sah aus, als hinge die Leiste in der Luft.
+    func height(in total: CGFloat) -> CGFloat {
+        contentHeight(in: total) + Self.tabBarInset
     }
 
     /// Die jeweils andere Stufe — fürs Antippen des Griffs.
@@ -67,6 +109,10 @@ struct BarberListSheet: View {
     /// Verschiebung während des Ziehens. 0, sobald losgelassen wurde.
     @State private var dragOffset: CGFloat = 0
 
+    /// Kurzschreibweise — die Werte stehen bei `SheetDetent`, weil die
+    /// Höhenberechnung dort liegt.
+    static let tabBarInset = SheetDetent.tabBarInset
+
     var body: some View {
         GeometryReader { geometry in
             let totalHeight = geometry.size.height
@@ -87,15 +133,45 @@ struct BarberListSheet: View {
                     grabber(totalHeight: totalHeight)
                     list
                 }
-                .frame(height: currentHeight)
+                // Zwei Höhen: Die innere begrenzt, wie viel Liste zu
+                // sehen ist — sie endet über der Tab-Leiste, deshalb
+                // bricht dort sauber ab. Die äußere ist die dunkle
+                // Fläche; sie läuft bis zum Bildrand durch, damit
+                // darunter kein Streifen Landkarte hervorschaut.
+                .frame(height: max(currentHeight - Self.tabBarInset, 0))
+                // Hier abschneiden, nicht erst außen.
+                //
+                // `.frame(…)` begrenzt nur den Platz, den die View
+                // beansprucht — der Inhalt darf trotzdem darüber
+                // hinausragen. Lag das `.clipped()` erst hinter dem
+                // äußeren Rahmen, wurde auch erst dort geschnitten, und
+                // die erste Barber-Karte schaute unter der Bedienleiste
+                // hervor. Das fiel lange nicht auf, weil die Tab-Leiste
+                // sie zufällig genau verdeckte.
+                .clipped()
+                .frame(height: currentHeight, alignment: .top)
+                // Glänzendes Schwarz statt mattiertem Glas.
+                //
+                // Das Glas nahm die graue Landkarte darunter auf und
+                // wirkte dadurch selbst grau — die Liste sah aus wie ein
+                // Stück Karte statt wie eine Fläche, auf der man etwas
+                // antippt. Der Verlauf ist oben eine Spur heller als
+                // unten und gibt der Fläche Tiefe, ohne sie aufzuhellen.
                 .background(
-                    Color(.systemGroupedBackground),
+                    Theme.glossyPanel,
                     in: UnevenRoundedRectangle(
-                        topLeadingRadius: 20,
-                        topTrailingRadius: 20
+                        topLeadingRadius: 22,
+                        topTrailingRadius: 22
                     )
                 )
-                .shadow(color: .black.opacity(0.15), radius: 12, y: -2)
+                // Feine helle Kante an der Oberseite — die Abrisskante
+                // zwischen Karte und Panel, sonst verlaufen beide
+                // ineinander.
+                .overlay {
+                    UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22)
+                        .strokeBorder(Color.white.opacity(0.12), lineWidth: 1)
+                }
+                .shadow(color: .black.opacity(0.45), radius: 14, y: -3)
             }
         }
         .ignoresSafeArea(edges: .bottom)
@@ -104,11 +180,16 @@ struct BarberListSheet: View {
     // MARK: - Griff und Kopfzeile
 
     private func grabber(totalHeight: CGFloat) -> some View {
-        VStack(spacing: 10) {
-            Capsule()
-                .fill(.tertiary)
-                .frame(width: 40, height: 5)
-                .padding(.top, 8)
+        VStack(spacing: 8) {
+            // Ein Pfeil statt des üblichen Striches. Der Strich sagt nur
+            // "hier kann man ziehen", der Pfeil sagt zusätzlich, wohin —
+            // und er dreht sich um, sobald die Liste offen ist.
+            Image(systemName: "chevron.up")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Theme.textSecondary)
+                .rotationEffect(.degrees(detent == .expanded ? 180 : 0))
+                .animation(.snappy, value: detent)
+                .padding(.top, 10)
 
             // Dieselbe Zeile wie über den Suchergebnissen — sie liegt
             // deshalb in `BarberListHeader` und nicht hier.
@@ -120,7 +201,11 @@ struct BarberListSheet: View {
                 onOpenFilter: onOpenFilter
             )
             .padding(.horizontal, 16)
-            .padding(.bottom, 10)
+            // Muss zur Höhe in `SheetDetent.collapsed` passen: zusammen
+            // mit Pfeil und Knopfreihe ergibt das genau die Leiste. Ist
+            // der Abstand kleiner, schaut die Oberkante der ersten Karte
+            // darunter hervor.
+            .padding(.bottom, 13)
         }
         // Der gesamte Kopfbereich ist die Ziehfläche — nicht nur der
         // schmale Strich, den träfe man kaum.
@@ -183,19 +268,35 @@ struct BarberListSheet: View {
                 }
             }
             .padding(.horizontal, 16)
-            .padding(.bottom, 90)   // Platz für die Tab-Leiste
+            // Kleiner Puffer nach oben: Er stellt sicher, dass im
+            // zugeklappten Zustand wirklich NICHTS von der ersten Karte
+            // zu sehen ist, auch wenn die Kopfzeile je nach
+            // Schriftgröße ein, zwei Punkte höher ausfällt als
+            // gerechnet. Aufgeklappt ist es einfach der Abstand zur
+            // Kopfzeile.
+            .padding(.top, 10)
+            .padding(.bottom, 12)
         }
         .scrollIndicators(.hidden)
     }
 
+    /// Der Hinweis, wenn kein Barber übrig bleibt.
+    ///
+    /// Die Farben stehen hier ausdrücklich als `Theme`-Werte und nicht
+    /// als `.secondary`. Grund: Seit das Panel auf mattiertem Glas liegt,
+    /// rechnet SwiftUI abgestufte Farben wie `.secondary` gegen den
+    /// Untergrund (Vibrancy). Auf dieser dunklen, kontrastarmen Fläche
+    /// blieb davon nichts übrig — der Hinweis war schlicht unsichtbar,
+    /// und bei aktivem "Sofort"-Filter stand man vor einer leeren Liste
+    /// ohne jede Erklärung. Feste Farben umgehen die Verrechnung.
     private var emptyState: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 10) {
             Image(systemName: emptyStateSymbol)
                 .font(.title)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.textSecondary)
             Text(emptyStateText)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.textPrimary)
                 .multilineTextAlignment(.center)
         }
         .padding(.top, 40)
@@ -257,6 +358,6 @@ private struct BarberListRow: View {
     /// Durchsichtig statt gar kein Rahmen — so ist es ein einziger
     /// Ausdruck ohne Bedingung im View-Aufbau.
     private var borderColor: Color {
-        isHighlighted ? Color.accentColor : Color.clear
+        isHighlighted ? Theme.accent : Color.clear
     }
 }

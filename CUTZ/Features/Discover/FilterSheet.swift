@@ -57,6 +57,7 @@ struct FilterSheet: View {
                 .padding(20)
                 .padding(.bottom, 80)
             }
+            .background(Theme.background)
             .navigationTitle("Filter")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -234,13 +235,12 @@ struct FilterSheet: View {
             // Die Zahl im Knopf ist der eigentliche Trick: Man sieht schon
             // VOR dem Bestätigen, ob die Auswahl noch etwas übrig lässt.
             Text(applyLabel(count))
-                .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.borderedProminent)
-        .controlSize(.large)
+        .buttonStyle(.primary)
         .disabled(count == 0)
+        .opacity(count == 0 ? 0.4 : 1)
         .padding()
-        .background(.bar)
+        .background(Theme.background)
     }
 
     private func applyLabel(_ count: Int) -> String {
@@ -292,11 +292,11 @@ private struct Chip: View {
     }
 
     private var background: Color {
-        isSelected ? Color.accentColor : Color(.secondarySystemBackground)
+        isSelected ? Theme.accent : Theme.surface
     }
 
     private var foreground: Color {
-        isSelected ? Color.white : Color.primary
+        isSelected ? Theme.accentForeground : Theme.textPrimary
     }
 }
 

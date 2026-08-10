@@ -66,6 +66,7 @@ struct PartnerOverviewScreen: View {
                     )
                 }
             }
+            .background(Theme.background)
             .navigationTitle("Übersicht")
             .navigationBarTitleDisplayMode(.inline)
             // Aufgeschoben statt als Blatt von unten: Es sind Orte in
@@ -163,7 +164,7 @@ struct PartnerOverviewScreen: View {
             timeline
         }
         .padding(16)
-        .background(Color(.secondarySystemBackground).opacity(0.5),
+        .background(Theme.surface,
                     in: RoundedRectangle(cornerRadius: 20))
     }
 
@@ -254,7 +255,7 @@ struct PartnerOverviewScreen: View {
                     .font(.subheadline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
-                    .background(Color(.secondarySystemBackground),
+                    .background(Theme.surfaceElevated,
                                 in: RoundedRectangle(cornerRadius: 12))
             }
             .buttonStyle(.plain)
@@ -309,7 +310,7 @@ struct PartnerOverviewScreen: View {
                         .accessibilityLabel("Sperre entfernen")
                     }
                     .padding(12)
-                    .background(Color(.secondarySystemBackground),
+                    .background(Theme.surfaceElevated,
                                 in: RoundedRectangle(cornerRadius: 12))
                 }
             }
@@ -364,6 +365,7 @@ struct PartnerOverviewScreen: View {
             )
             .navigationTitle("Benachrichtigungen")
             .navigationBarTitleDisplayMode(.inline)
+            .background(Theme.background)
         }
         .presentationDetents([.medium])
     }

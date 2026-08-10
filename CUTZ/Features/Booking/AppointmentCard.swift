@@ -23,7 +23,7 @@ struct NextAppointmentCard: View {
             actions
         }
         .padding(18)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18))
     }
 
     private var headline: some View {
@@ -31,7 +31,7 @@ struct NextAppointmentCard: View {
             Text(AvailabilityText.long(for: booking.startsAt))
                 .font(.title3)
                 .fontWeight(.bold)
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(Theme.accent)
 
             Text(booking.shopName)
                 .font(.title3)
@@ -72,12 +72,12 @@ struct NextAppointmentCard: View {
 
     private var actions: some View {
         VStack(spacing: 8) {
-            Button(action: onNavigate) {
+            Button {
+                onNavigate()
+            } label: {
                 Label("Navigation", systemImage: "arrow.triangle.turn.up.right.circle.fill")
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            .buttonStyle(.primary)
 
             HStack(spacing: 8) {
                 Button(action: onReschedule) {
@@ -85,6 +85,7 @@ struct NextAppointmentCard: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
+                .tint(Theme.textPrimary)
 
                 Button(role: .destructive, action: onCancel) {
                     Text("Stornieren")
@@ -139,10 +140,11 @@ struct PastAppointmentRow: View {
                     .fontWeight(.medium)
             }
             .buttonStyle(.bordered)
+            .tint(Theme.textPrimary)
             .controlSize(.small)
         }
         .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12))
         .opacity(booking.isCancelled ? 0.7 : 1)
     }
 }
@@ -177,5 +179,5 @@ struct PastAppointmentRow: View {
         }
         .padding()
     }
-    .background(Color(.systemGroupedBackground))
+    .background(Theme.background)
 }

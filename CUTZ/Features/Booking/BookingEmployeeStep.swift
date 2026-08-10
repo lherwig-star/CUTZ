@@ -51,7 +51,7 @@ struct BookingEmployeeStep: View {
             HStack(spacing: 14) {
                 Image(systemName: "bolt.fill")
                     .font(.title3)
-                    .foregroundStyle(selection == nil ? Color.accentColor : .secondary)
+                    .foregroundStyle(selection == nil ? Theme.accent : Theme.textSecondary)
                     .frame(width: 32)
 
                 VStack(alignment: .leading, spacing: 3) {
@@ -65,10 +65,10 @@ struct BookingEmployeeStep: View {
                 Spacer()
             }
             .padding(16)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
             .overlay {
                 RoundedRectangle(cornerRadius: 14)
-                    .strokeBorder(selection == nil ? Color.accentColor : Color.clear, lineWidth: 2)
+                    .strokeBorder(selection == nil ? Theme.accent : Color.clear, lineWidth: 2)
             }
         }
         .buttonStyle(.plain)
@@ -101,7 +101,7 @@ private struct EmployeeCard: View {
                     HStack(spacing: 4) {
                         Image(systemName: "star.fill")
                             .font(.system(size: 9))
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Theme.star)
                         Text(AppText.number(employee.rating))
                             .font(.caption)
                             .fontWeight(.medium)
@@ -115,10 +115,10 @@ private struct EmployeeCard: View {
                 Spacer(minLength: 0)
             }
             .padding(14)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
             .overlay {
                 RoundedRectangle(cornerRadius: 14)
-                    .strokeBorder(isSelected ? Color.accentColor : Color.clear, lineWidth: 2)
+                    .strokeBorder(isSelected ? Theme.accent : Color.clear, lineWidth: 2)
             }
         }
         .buttonStyle(.plain)
@@ -133,5 +133,5 @@ private struct EmployeeCard: View {
         )
         .padding()
     }
-    .background(Color(.systemGroupedBackground))
+    .background(Theme.background)
 }

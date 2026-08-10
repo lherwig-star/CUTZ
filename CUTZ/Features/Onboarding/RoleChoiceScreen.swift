@@ -19,16 +19,20 @@ struct RoleChoiceScreen: View {
             Spacer()
 
             VStack(spacing: 10) {
-                Image(systemName: "scissors")
-                    .font(.system(size: 44, weight: .light))
-                    .foregroundStyle(.tint)
+                // Das CUTZ-Zeichen statt einer Schere. Das ist der
+                // allererste Bildschirm der App — hier zuerst eine
+                // Systemgrafik zu zeigen, wäre eine vertane Gelegenheit.
+                CutzMark()
+                    .fill(Theme.accent)
+                    .frame(width: 66, height: 44)
 
                 Text("Willkommen bei CUTZ")
                     .font(.largeTitle.bold())
+                    .foregroundStyle(Theme.textPrimary)
 
                 Text("Wie möchtest du CUTZ nutzen?")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.textSecondary)
             }
             .multilineTextAlignment(.center)
             .padding(.horizontal, 32)
@@ -54,12 +58,14 @@ struct RoleChoiceScreen: View {
 
             Text("Das lässt sich später jederzeit im Profil ändern.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
                 .padding(.top, 22)
                 .padding(.bottom, 28)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.background)
     }
 }
 
@@ -80,17 +86,17 @@ private struct RoleCard: View {
             HStack(alignment: .top, spacing: 14) {
                 Image(systemName: symbol)
                     .font(.title2)
-                    .foregroundStyle(.tint)
+                    .foregroundStyle(Theme.accent)
                     .frame(width: 34, height: 34)
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
                         .font(.headline)
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(Theme.textPrimary)
 
                     Text(subtitle)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -100,14 +106,14 @@ private struct RoleCard: View {
                 // Arabischen mitdreht.
                 Image(systemName: "chevron.forward")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Theme.textSecondary.opacity(0.6))
                     .padding(.top, 4)
             }
             .multilineTextAlignment(.leading)
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                Color(.secondarySystemGroupedBackground),
+                Theme.surfaceElevated,
                 in: RoundedRectangle(cornerRadius: 16)
             )
         }

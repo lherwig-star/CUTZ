@@ -27,10 +27,10 @@ struct DiscoverTopBar: View {
         Button(action: onSearchTap) {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.textSecondary)
 
-                Text("Barber oder Ort suchen")
-                    .foregroundStyle(.secondary)
+                Text("Suche nach Friseuren, Orten …")
+                    .foregroundStyle(Theme.textSecondary)
                     .lineLimit(1)
 
                 Spacer(minLength: 0)
@@ -38,8 +38,11 @@ struct DiscoverTopBar: View {
             .font(.subheadline)
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
-            .background(.regularMaterial, in: Capsule())
-            .shadow(color: .black.opacity(0.12), radius: 8, y: 2)
+            .background(Theme.surface, in: Capsule())
+            .overlay {
+                Capsule().strokeBorder(Theme.divider, lineWidth: 1)
+            }
+            .shadow(color: .black.opacity(0.3), radius: 8, y: 2)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Suchen")
@@ -47,12 +50,15 @@ struct DiscoverTopBar: View {
 
     private var profileButton: some View {
         Button(action: onProfileTap) {
-            Image(systemName: "person.crop.circle")
-                .font(.title2)
-                .foregroundStyle(.primary)
+            Image(systemName: "person")
+                .font(.title3)
+                .foregroundStyle(Theme.textPrimary)
                 .frame(width: 44, height: 44)
-                .background(.regularMaterial, in: Circle())
-                .shadow(color: .black.opacity(0.12), radius: 8, y: 2)
+                .background(Theme.surface, in: Circle())
+                .overlay {
+                    Circle().strokeBorder(Theme.divider, lineWidth: 1)
+                }
+                .shadow(color: .black.opacity(0.3), radius: 8, y: 2)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Profil")

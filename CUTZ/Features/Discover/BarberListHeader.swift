@@ -66,11 +66,14 @@ struct BarberListHeader: View {
     }
 
     private var availableNowBackground: Color {
-        isAvailableNowActive ? .green : Color(.secondarySystemGroupedBackground)
+        // `surfaceElevated`, nicht `surface`: Die Knöpfe liegen AUF dem
+        // schwarzen Panel und müssen sich davon abheben, sonst sieht man
+        // nicht mehr, dass man sie antippen kann.
+        isAvailableNowActive ? .green : Theme.surfaceElevated
     }
 
     private var availableNowForeground: Color {
-        isAvailableNowActive ? .white : .primary
+        isAvailableNowActive ? .white : Theme.textPrimary
     }
 
     private var filterButton: some View {
@@ -83,16 +86,17 @@ struct BarberListHeader: View {
                     Text("\(activeFilterCount)")
                         .font(.caption2)
                         .fontWeight(.bold)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Theme.accentForeground)
                         .frame(width: 18, height: 18)
-                        .background(Color.accentColor, in: Circle())
+                        .background(Theme.accent, in: Circle())
                 }
             }
             .font(.subheadline)
             .fontWeight(.medium)
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .background(Color(.secondarySystemGroupedBackground), in: Capsule())
+            .background(Theme.surfaceElevated, in: Capsule())
+            .foregroundStyle(Theme.textPrimary)
         }
         .buttonStyle(.plain)
     }
@@ -113,4 +117,6 @@ struct BarberListHeader: View {
         )
     }
     .padding()
+    .background(Theme.background)
+    .preferredColorScheme(.dark)
 }

@@ -16,11 +16,51 @@ struct DiscoverMap: View {
 
     @Binding var cameraPosition: MapCameraPosition
 
+    /// Wird beim Antippen eines Pins aufgerufen und öffnet das Profil.
+    ///
+    /// Vorher setzte ein Tipp nur die Auswahl. Solange unten noch eine
+    /// Barber-Karte sichtbar war, reichte das — man sah den Shop sofort
+    /// darunter. Seit die Liste ganz zuklappt, passierte beim Antippen
+    /// aber sichtbar gar nichts mehr, und damit war die Karte nutzlos:
+    /// Genau dafür ist sie ja da, dass man von einem Ort zum Barber kommt.
+    let onOpenShop: (Barbershop) -> Void
+
+    /// Der eigene Standort, falls freigegeben.
+    ///
+    /// Wird gebraucht, um den blauen Punkt an der richtigen Stelle ÜBER
+    /// die Karte zu legen — siehe `userDot`.
+    var userLocation: CLLocationCoordinate2D?
+
+    /// Zählt bei jeder Kamerabewegung hoch.
+    ///
+    /// Der Wert selbst ist bedeutungslos. Er ist nur der Anlass für
+    /// SwiftUI, den blauen Punkt neu zu zeichnen: Der liegt über der
+    /// Karte und muss seine Bildschirmposition neu ausrechnen, sobald
+    /// man die Karte verschiebt oder zoomt.
+    @State private var cameraTick = 0
+
     var body: some View {
+        MapReader { proxy in
+            mapContent
+                .overlay { userDot(proxy: proxy) }
+                .onMapCameraChange(frequency: .continuous) { _ in
+                    cameraTick &+= 1
+                }
+        }
+    }
+
+    private var mapContent: some View {
         Map(position: $cameraPosition) {
 
-            // Blauer Punkt für den eigenen Standort.
-            UserAnnotation()
+            // Apples Standortpunkt wird bewusst LEER gelassen.
+            //
+            // Er muss trotzdem dastehen, damit MapKit den Standort
+            // weiterhin verfolgt und der Zielen-Knopf funktioniert.
+            // Sichtbar gezeichnet wird der Punkt aber außerhalb der
+            // Karte — sonst würde ihn der Graustufenfilter erwischen.
+            UserAnnotation { _ in
+                EmptyView()
+            }
 
             ForEach(shops) { shop in
                 Annotation(shop.name, coordinate: shop.coordinate) {
@@ -29,67 +69,196 @@ struct DiscoverMap: View {
                         isSelected: selectedShopID == shop.id
                     )
                     .onTapGesture {
+                        // Erst hervorheben, dann öffnen. Die Hervorhebung
+                        // bleibt bestehen — kommt man vom Profil zurück,
+                        // weiß man noch, welchen Pin man angetippt hatte.
                         withAnimation(.snappy) {
-                            // Nochmal antippen hebt die Auswahl auf.
-                            selectedShopID = selectedShopID == shop.id ? nil : shop.id
+                            selectedShopID = shop.id
                         }
+                        onOpenShop(shop)
                     }
                 }
             }
         }
+        // ── Der Schwarz-Weiß-Look ───────────────────────────
+        //
+        // MapKit lässt kein eigenes Farbschema zu (anders als etwa Google
+        // Maps mit seinen Style-Dateien). Apples Dunkelmodus allein ist
+        // aber noch bunt: grüne Parks, blaues Wasser, gelbe Straßen und
+        // vor allem die farbigen Symbole für Supermärkte, Kinos, Bahnhöfe.
+        //
+        // Zwei Schritte führen trotzdem zum Ziel:
+        //
+        //  1. `pointsOfInterest: .excludingAll` blendet sämtliche fremden
+        //     Symbole aus. Das ist der größere Effekt — übrig bleibt eine
+        //     reine Stadtkarte, auf der unsere eigenen Pins die einzigen
+        //     Marken sind.
+        //  2. `.grayscale(1)` zieht der restlichen Karte die Farbe. Wichtig:
+        //     Der Effekt liegt NUR auf der Karte, nicht auf den Pins —
+        //     deshalb steht er hier und nicht weiter außen.
+        //
+        // `elevation: .flat` schaltet zusätzlich das 3D-Gelände ab; es
+        // kostet Rechenzeit und ist bei einer Stadtkarte ohnehin nicht zu
+        // sehen.
+        .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
+        // Vollständig entsättigt — die Karte wird echt schwarz-weiß.
+        //
+        // Der Filter trifft alles INNERHALB der Karte, also auch die
+        // Pins. Das ist hier erwünscht: Die Pins sind ohnehin schwarz-
+        // weiß. Nur der Standortpunkt soll blau bleiben, und der liegt
+        // deshalb als Überlagerung darüber statt in der Karte.
+        //
+        // Nebenbei ausprobiert und verworfen: Sättigung wirkt zwar
+        // multiplikativ, ein innen hochgedrehter Wert lässt sich also
+        // theoretisch gegen den äußeren rechnen. In der Praxis geht das
+        // nicht — Blau ist bereits voll gesättigt und hat nach oben
+        // keinen Spielraum, der Boost verpufft und der Punkt bleibt blass.
+        .grayscale(1)
+        // Etwas Kontrast, damit die Karte nach dem Entsättigen nicht flau
+        // wirkt — aber bewusst zurückhaltend.
+        //
+        // Ein erster Versuch mit deutlich mehr Kontrast und abgesenkter
+        // Helligkeit ließ die Karte fast vollständig schwarz werden.
+        // Das sah zwar edel aus, aber Straßen, Flüsse und Stadtviertel
+        // waren kaum noch auseinanderzuhalten — und eine Karte, auf der
+        // man sich nicht mehr orientieren kann, hat ihren Zweck verfehlt.
+        // Die Werte hier lassen die Struktur der Stadt sichtbar.
+        .contrast(1.25)
+        .brightness(-0.03)
         .mapControls {
             MapUserLocationButton()
         }
     }
+
+    /// Der blaue Standortpunkt — über der Karte statt darin.
+    ///
+    /// Das ist der ganze Trick: Die Farbfilter liegen auf der Karte.
+    /// Was als `.overlay` darüberkommt, wird davon nicht mehr erfasst
+    /// und behält seine Farbe. Deshalb ist der Punkt blau, während die
+    /// Karte darunter schwarz-weiß bleibt.
+    ///
+    /// Der Preis dafür: Die Bildschirmposition muss selbst ausgerechnet
+    /// werden (`proxy.convert`), und das passiert nur, wenn SwiftUI die
+    /// View neu zeichnet — daher `cameraTick`.
+    @ViewBuilder
+    private func userDot(proxy: MapProxy) -> some View {
+        // Ohne diese Zeile wüsste SwiftUI nicht, dass die Überlagerung
+        // von der Kamera abhängt, und würde sie beim Verschieben der
+        // Karte nicht neu berechnen. Der Punkt bliebe dann kleben.
+        let _ = cameraTick
+
+        if let userLocation,
+           let point = proxy.convert(userLocation, to: .local) {
+            UserLocationDot()
+                .position(point)
+                // Sonst würde der Punkt Tipper schlucken, die eigentlich
+                // der Karte gelten.
+                .allowsHitTesting(false)
+        }
+    }
 }
 
-/// Der Pin: eine Sprechblase mit dem Startpreis.
+/// Der Pin: ein schlichtes rundes Zeichen mit Scheren-Symbol.
 ///
-/// Warum der Preis und nicht nur eine Nadel? Weil man auf der Karte
-/// als Erstes vergleicht, und Preis plus Lage die zwei Dinge sind, die
-/// man dabei gegeneinander abwägt. Eine reine Nadel zwingt zum Antippen.
+/// Bewusst OHNE Preis-Blase: Der Preis steht bereits in jeder Zeile der
+/// Liste darunter. Auf der Karte selbst zählt nur die Lage — ein reines
+/// Icon ist auf einen Blick lesbar und wirkt nicht überladen, wenn viele
+/// Pins nah beieinanderliegen.
 private struct MapPin: View {
 
     let shop: Barbershop
     let isSelected: Bool
 
+    /// Breite des Pins. Die Höhe fällt etwas größer aus, weil unten
+    /// die Spitze dazukommt.
+    private let width: CGFloat = 32
+
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 4) {
-                Image(systemName: "scissors")
-                    .font(.caption2)
+        ZStack {
+            PinShape()
+                .fill(isSelected ? Theme.accent : Theme.pinBody)
 
-                if let cheapest = shop.cheapestService {
-                    Text(cheapest.priceShort)
-                        .font(.caption2)
-                        .fontWeight(.bold)
-                }
-            }
-            .padding(.horizontal, 9)
-            .padding(.vertical, 6)
-            .background(isSelected ? Color.accentColor : Color(.systemBackground))
-            .foregroundStyle(isSelected ? Color.white : Color.primary)
-            .clipShape(Capsule())
-            .shadow(radius: 3, y: 1)
-
-            // Kleines Dreieck, das nach unten auf die Position zeigt.
-            PinTriangle()
-                .fill(isSelected ? Color.accentColor : Color(.systemBackground))
-                .frame(width: 10, height: 6)
-                .shadow(radius: 1, y: 1)
+            // Das Zeichen sitzt im runden Kopf, nicht in der Mitte der
+            // Gesamtform — sonst rutschte es in die Spitze.
+            CutzMark()
+                .fill(isSelected ? Theme.accentForeground : Theme.textPrimary)
+                .frame(width: width * 0.58, height: width * 0.40)
+                .offset(y: -width * 0.14)
         }
-        .scaleEffect(isSelected ? 1.18 : 1.0)
+        .frame(width: width, height: width * 1.32)
+        .shadow(color: .black.opacity(0.55), radius: 3, y: 2)
+        .scaleEffect(isSelected ? 1.15 : 1.0)
     }
 }
 
-/// Ein nach unten zeigendes Dreieck.
-private struct PinTriangle: Shape {
+/// Der eigene Standort — Apples blauer Punkt, selbst gezeichnet.
+///
+/// Warum nachgebaut statt `UserAnnotation()` ohne Inhalt zu nehmen?
+/// Weil Apples Punkt vom Farbfilter der Karte erfasst wird und grau
+/// herauskommt. Ein eigener Punkt lässt sich dagegen mit
+/// `DiscoverMap.colorBoost` gegenrechnen und behält sein Blau.
+private struct UserLocationDot: View {
+
+    /// Dasselbe Blau wie das Prüfsiegel — und dasselbe, das iOS für
+    /// den Standort verwendet.
+    private let blue = Theme.verified
+
+    var body: some View {
+        ZStack {
+            // Der weiche Schein außen herum.
+            Circle()
+                .fill(blue.opacity(0.22))
+                .frame(width: 44, height: 44)
+                .blur(radius: 6)
+
+            // Weißer Ring als Absetzung zur Karte — ohne ihn geht der
+            // Punkt auf dunklen Flächen unter.
+            Circle()
+                .fill(.white)
+                .frame(width: 20, height: 20)
+                .shadow(color: .black.opacity(0.35), radius: 3, y: 1)
+
+            Circle()
+                .fill(blue)
+                .frame(width: 15, height: 15)
+        }
+    }
+}
+
+/// Die klassische Kartennadel: oben ein runder Kopf, unten eine Spitze,
+/// die genau auf die Position zeigt.
+///
+/// Gezeichnet als zwei sich überlappende Teilflächen — Kreis und Dreieck.
+/// Beim Füllen verschmelzen sie zu einer einzigen Form, weil SwiftUI
+/// standardmäßig nach der Nonzero-Regel füllt: Überlappungen zählen als
+/// innen, nicht als Loch. Das ist deutlich einfacher (und weniger
+/// fehleranfällig) als die Tangenten zwischen Kreis und Spitze von Hand
+/// auszurechnen.
+///
+/// Wichtig: Deshalb nur `.fill()` verwenden, kein `.stroke()` — beim
+/// Nachzeichnen der Kontur käme die Kante zwischen beiden Teilflächen
+/// als Strich mitten durch den Pin zum Vorschein.
+private struct PinShape: Shape {
+
     func path(in rect: CGRect) -> Path {
         var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+
+        // Der Kopf: ein Kreis, so breit wie die ganze Form.
+        let head = CGRect(
+            x: rect.minX,
+            y: rect.minY,
+            width: rect.width,
+            height: rect.width
+        )
+        path.addEllipse(in: head)
+
+        // Die Spitze: ein Dreieck, dessen obere Kante im Kreis liegt.
+        let halfBase = rect.width * 0.30
+        path.move(to: CGPoint(x: rect.midX - halfBase, y: head.maxY - rect.width * 0.22))
+        path.addLine(to: CGPoint(x: rect.midX + halfBase, y: head.maxY - rect.width * 0.22))
         path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
         path.closeSubpath()
+
         return path
     }
 }

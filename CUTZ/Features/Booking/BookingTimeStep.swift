@@ -82,10 +82,10 @@ struct BookingTimeStep: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
                             .background(
-                                isSelected ? Color.accentColor : Color(.secondarySystemGroupedBackground),
+                                isSelected ? Theme.accent : Theme.surface,
                                 in: RoundedRectangle(cornerRadius: 10)
                             )
-                            .foregroundStyle(isSelected ? Color.white : Color.primary)
+                            .foregroundStyle(isSelected ? Theme.accentForeground : Theme.textPrimary)
                     }
                     .buttonStyle(.plain)
                 }
@@ -112,7 +112,7 @@ private struct DayChip: View {
             }
             .frame(width: 52, height: 62)
             .background(
-                isSelected ? Color.accentColor : Color(.secondarySystemGroupedBackground),
+                isSelected ? Theme.accent : Theme.surface,
                 in: RoundedRectangle(cornerRadius: 12)
             )
             .foregroundStyle(foreground)
@@ -145,9 +145,9 @@ private struct DayChip: View {
     }
 
     private var foreground: Color {
-        if isSelected { return .white }
+        if isSelected { return Theme.accentForeground }
         // Ruhetage blass, damit man den Unterschied ohne Antippen sieht.
-        return isOpen ? .primary : .secondary.opacity(0.4)
+        return isOpen ? Theme.textPrimary : Theme.textSecondary.opacity(0.4)
     }
 }
 
@@ -168,5 +168,5 @@ private struct DayChip: View {
         selectedSlot: .constant(nil)
     )
     .padding()
-    .background(Color(.systemGroupedBackground))
+    .background(Theme.background)
 }

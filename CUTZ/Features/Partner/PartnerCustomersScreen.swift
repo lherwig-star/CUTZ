@@ -36,8 +36,10 @@ struct PartnerCustomersScreen: View {
                     }
                 }
                 .listStyle(.plain)
+                .scrollContentBackground(.hidden)
             }
         }
+        .background(Theme.background)
         .navigationTitle("Kunden")
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchText, prompt: Text("Name"))
@@ -50,7 +52,7 @@ struct PartnerCustomersScreen: View {
             Text(initials(of: customer.name))
                 .font(.caption.weight(.semibold))
                 .frame(width: 38, height: 38)
-                .background(Color(.secondarySystemBackground), in: Circle())
+                .background(Theme.surfaceElevated, in: Circle())
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(customer.name)

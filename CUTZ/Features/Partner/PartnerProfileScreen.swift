@@ -21,6 +21,9 @@ struct PartnerProfileScreen: View {
                 appSection
                 accountSection
             }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background)
+            .listRowBackground(Theme.surface)
             .navigationTitle("Profil")
             .navigationBarTitleDisplayMode(.inline)
         }
@@ -44,7 +47,7 @@ struct PartnerProfileScreen: View {
                         if appModel.partner.status == .approved {
                             Image(systemName: "checkmark.seal.fill")
                                 .font(.caption)
-                                .foregroundStyle(.tint)
+                                .foregroundStyle(Theme.verified)
                         }
                     }
 

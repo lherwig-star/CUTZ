@@ -61,6 +61,7 @@ struct ShopProfileScreen: View {
                     .padding(.bottom, 12)
             }
         }
+        .background(Theme.background)
         .ignoresSafeArea(edges: .top)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -94,7 +95,8 @@ struct ShopProfileScreen: View {
     // MARK: - Kopfbereich
 
     private var headerImage: some View {
-        ShopImage(seed: shop.id.uuidString, url: shop.imageURL, symbolSize: 54)
+        ShopImage(seed: shop.id.uuidString, url: shop.imageURL,
+                  bundledImageName: shop.imageName, symbolSize: 54)
             .frame(height: 260)
             .frame(maxWidth: .infinity)
     }
@@ -112,7 +114,7 @@ struct ShopProfileScreen: View {
             HStack(spacing: 6) {
                 Image(systemName: "star.fill")
                     .font(.caption)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Theme.star)
 
                 Text(ratingText)
                     .fontWeight(.semibold)
@@ -226,6 +228,7 @@ struct ShopProfileScreen: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
+                .tint(Theme.textPrimary)
 
                 if let phone = shop.phone,
                    let url = URL(string: "tel:\(phone.replacingOccurrences(of: " ", with: ""))") {
@@ -234,6 +237,7 @@ struct ShopProfileScreen: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
+                    .tint(Theme.textPrimary)
                 }
             }
             .font(.subheadline)
@@ -268,7 +272,7 @@ struct ShopProfileScreen: View {
             }
         }
         .padding(20)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
         .padding(.horizontal, 20)
     }
 
@@ -279,15 +283,13 @@ struct ShopProfileScreen: View {
             isBookingShown = true
         } label: {
             Text("Termin buchen")
-                .fontWeight(.semibold)
-                .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.borderedProminent)
-        .controlSize(.large)
+        .buttonStyle(.primary)
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .background(.bar)
+        .background(Theme.background)
         .disabled(shop.services.isEmpty)
+        .opacity(shop.services.isEmpty ? 0.4 : 1)
     }
 
     // MARK: - Helfer
@@ -364,7 +366,7 @@ private struct EmployeeChip: View {
             HStack(spacing: 3) {
                 Image(systemName: "star.fill")
                     .font(.system(size: 9))
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Theme.star)
                 Text(AppText.number(employee.rating))
                     .font(.caption2)
             }
