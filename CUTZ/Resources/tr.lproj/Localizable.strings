@@ -1,0 +1,410 @@
+/*
+   CUTZ — Türkçe
+
+   Soldaki ANAHTAR Almanca cümlenin kendisidir, sağdaki ise ekranda
+   görünen metindir. Almanca metin kodda değişirse anahtar da değişir —
+   o zaman bu dosyayı da güncellemek gerekir, yoksa Türkçe kullanan
+   birine Almanca metin görünür.
+
+   Yer tutucular:
+     %@      bir metin
+     %lld    bir tam sayı
+     %1$@    BİRİNCİ değer — sıralama dile göre değişiyorsa gerekir
+*/
+
+/* ── Haftanın günleri, kısa ── */
+"weekday.short.sunday" = "Paz";
+"weekday.short.monday" = "Pzt";
+"weekday.short.tuesday" = "Sal";
+"weekday.short.wednesday" = "Çar";
+"weekday.short.thursday" = "Per";
+"weekday.short.friday" = "Cum";
+"weekday.short.saturday" = "Cmt";
+
+/* ── Haftanın günleri, tam ── */
+"weekday.long.sunday" = "Pazar";
+"weekday.long.monday" = "Pazartesi";
+"weekday.long.tuesday" = "Salı";
+"weekday.long.wednesday" = "Çarşamba";
+"weekday.long.thursday" = "Perşembe";
+"weekday.long.friday" = "Cuma";
+"weekday.long.saturday" = "Cumartesi";
+
+/* ── Uygunluk ── %1$@ gün/saat, %2$@ saat ── */
+"availability.today" = "Bugün %@";
+"availability.tomorrow" = "Yarın %@";
+"availability.weekday" = "%1$@ %2$@";
+"availability.date" = "%1$@ %2$@";
+"availability.long.today" = "Bugün · %@";
+"availability.long.tomorrow" = "Yarın · %@";
+"availability.long.date" = "%1$@, %2$@ · %3$@";
+
+/* Gün ve ay. %1$@ = gün, %2$@ = ay, ikisi de iki haneli. */
+"date.dayMonth" = "%1$@.%2$@.";
+
+/* ── Çalışma saatleri ── */
+"opening.openUntil" = "Şu an açık · %@ saatine kadar";
+"opening.closedUntil" = "Kapalı · %1$@ %2$@ açılıyor";
+"opening.closedIndefinitely" = "Şu anda kapalı";
+"opening.today" = "bugün";
+"opening.tomorrow" = "yarın";
+"geschlossen" = "kapalı";
+
+/* ── Mesafe, fiyat, süre ── */
+"distance.meters" = "%lld m";
+"distance.kilometers" = "%@ km";
+"price.short" = "%lld €";
+"price.from" = "%@ üzeri";
+"service.duration" = "%lld dk.";
+
+/* ── Süreler: "20 dk", "3 sa", "2 sa 20 dk" ── */
+"duration.short.minutes" = "%lld dk";
+"duration.short.hours" = "%lld sa";
+"duration.short.hoursMinutes" = "%1$lld sa %2$lld dk";
+"duration.minutes" = "%lld dakika";
+
+/* ── Sekme çubuğu ── */
+"Favoriten" = "Favoriler";
+"Entdecken" = "Keşfet";
+"Termine" = "Randevular";
+
+/* ── Keşfet ── */
+"Barber oder Ort suchen" = "Berber veya yer ara";
+"Suche nach Friseuren, Orten …" = "Berber, yer ara …";
+"Suchen" = "Ara";
+"Hineinzoomen" = "Yakınlaştır";
+"Herauszoomen" = "Uzaklaştır";
+"Profil" = "Profil";
+"Sofort" = "Hemen";
+"Filter" = "Filtre";
+"Nur sofort verfügbare Termine" = "Sadece hemen uygun randevular";
+"Kein Barber passt zu deinen Filtern." = "Filtrelerine uyan berber yok.";
+"Gerade ist nirgendwo kurzfristig etwas frei. Schalte „Sofort“ aus, um spätere Termine zu sehen." = "Şu an hiçbir yerde kısa vadede yer yok. Daha sonraki randevuları görmek için “Hemen” seçeneğini kapat.";
+"%lld Barber" = "%lld berber";
+
+/* ── Berber kartı ── */
+"%@ verfügbar" = "%@ müsait";
+"Zurzeit kein freier Termin" = "Şu anda boş randevu yok";
+"· %lld Bewertungen" = "· %lld değerlendirme";
+"Zu Favoriten hinzufügen" = "Favorilere ekle";
+"Aus Favoriten entfernen" = "Favorilerden çıkar";
+
+/* ── Filtre ── */
+"Zurücksetzen" = "Sıfırla";
+"Abbrechen" = "İptal";
+"Wann?" = "Ne zaman?";
+"Service" = "Hizmet";
+"Entfernung" = "Mesafe";
+"Preis" = "Fiyat";
+"Bewertung" = "Puan";
+"Sortieren nach" = "Sıralama";
+"Nur sofort verfügbar" = "Sadece hemen müsait";
+"Egal" = "Fark etmez";
+"Heute" = "Bugün";
+"Morgen" = "Yarın";
+"Diese Woche" = "Bu hafta";
+"Empfohlen" = "Önerilen";
+"filter.upToDistance" = "%lld km içinde";
+"filter.upToPrice" = "%lld € altında";
+"filter.fromRating" = "%@ ★ üzeri";
+"filter.showOne" = "1 berberi göster";
+"filter.showMany" = "%lld berberi göster";
+
+/* ── Hizmet türleri ── */
+"Haircut" = "Saç kesimi";
+"Skin Fade" = "Skin Fade";
+"Hair + Beard" = "Saç + Sakal";
+"Beard" = "Sakal";
+
+/* ── Arama ── */
+"Suche" = "Arama";
+"Fertig" = "Bitti";
+"Eingabe löschen" = "Girişi sil";
+"Zu streng gefiltert" = "Filtreler çok dar";
+"Nimm einen Filter zurück, dann tauchen wieder Barber auf." = "Bir filtreyi kaldır, berberler yeniden görünsün.";
+
+/* ── Favoriler ── */
+"Noch keine Favoriten" = "Henüz favori yok";
+"Tippe bei einem Barber auf das Herz, dann findest du ihn hier wieder." = "Bir berberde kalbe dokun, onu burada yeniden bulursun.";
+
+/* ── Dükkân profili ── */
+"Team" = "Ekip";
+"Arbeiten" = "Çalışmalar";
+"Services & Preise" = "Hizmetler ve fiyatlar";
+"Standort" = "Konum";
+"Navigation" = "Yol tarifi";
+"Anrufen" = "Ara";
+"Termin buchen" = "Randevu al";
+"Schließen" = "Kapat";
+
+/* ── Değerlendirmeler ── */
+"Bewertungen" = "Değerlendirmeler";
+"Noch keine Bewertungen." = "Henüz değerlendirme yok.";
+"Keine Bewertung passt zu diesem Filter." = "Bu filtreye uyan değerlendirme yok.";
+"%lld von %lld Bewertungen" = "%lld / %lld değerlendirme";
+"%lld Bewertungen" = "%lld değerlendirme";
+"Sortieren" = "Sırala";
+"Filtern" = "Filtrele";
+"Sortieren und filtern" = "Sırala ve filtrele";
+"Bewertungen sortieren und filtern" = "Değerlendirmeleri sırala ve filtrele";
+"Alle" = "Tümü";
+"Ab 3 Sternen" = "3 yıldız ve üzeri";
+"Ab 4 Sternen" = "4 yıldız ve üzeri";
+"Nur 5 Sterne" = "Sadece 5 yıldız";
+"Neueste zuerst" = "Önce en yeni";
+"Beste zuerst" = "Önce en iyi";
+"Schlechteste zuerst" = "Önce en kötü";
+
+/* ── Randevu alma ── */
+"Was möchtest du?" = "Ne istiyorsun?";
+"Wer soll dich schneiden?" = "Kim kessin?";
+"Wann passt es dir?" = "Ne zaman uygun?";
+"Passt alles?" = "Her şey doğru mu?";
+"Schnellster Termin" = "En yakın randevu";
+"Egal welcher Barber" = "Berber fark etmez";
+"Oder direkt jemanden wählen" = "Ya da doğrudan birini seç";
+"Zurück" = "Geri";
+"Weiter" = "Devam";
+"Service wählen" = "Hizmet seç";
+"Uhrzeit wählen" = "Saat seç";
+"booking.continueAt" = "Devam · %@";
+"booking.confirmWithPrice" = "Randevu al · %@";
+"booking.withEmployee" = "%@ ile";
+"Der Shop hat an diesem Tag geschlossen." = "Dükkân bu gün kapalı.";
+"An diesem Tag sind keine Termine mehr frei." = "Bu gün için boş randevu kalmadı.";
+"Barber" = "Berber";
+"Termin" = "Randevu";
+"Gesamt" = "Toplam";
+"Antippen, um %@ zu ändern" = "%@ değiştirmek için dokun";
+
+/* ── Onay ── */
+"Termin gebucht" = "Randevu alındı";
+"In deinen Kalender eingetragen" = "Takvimine eklendi";
+"Nicht im Kalender gespeichert" = "Takvime kaydedilmedi";
+"Navigation starten" = "Yol tarifini başlat";
+
+/* ── Randevularım ── */
+"Nächster Termin" = "Sıradaki randevu";
+"Weitere Termine" = "Diğer randevular";
+"Vergangen" = "Geçmiş";
+"Noch keine Termine" = "Henüz randevu yok";
+"Such dir unter Entdecken einen Barber und buche deinen ersten Termin." = "Keşfet bölümünden bir berber seç ve ilk randevunu al.";
+"Umbuchen" = "Değiştir";
+"Stornieren" = "İptal et";
+"Erneut buchen" = "Tekrar al";
+"Termin stornieren?" = "Randevu iptal edilsin mi?";
+"Termin stornieren" = "Randevuyu iptal et";
+"Behalten" = "Vazgeç";
+"· Abgesagt" = "· İptal edildi";
+"%@ bei %@\nam %@" = "%@ — %@\n%@";
+
+/* ── Profil ── */
+"Noch nicht angemeldet" = "Henüz giriş yapılmadı";
+"Mit einem Konto siehst du deine Termine auf allen Geräten." = "Hesapla randevularını tüm cihazlarında görürsün.";
+"Anmelden" = "Giriş yap";
+"Account" = "Hesap";
+"Name" = "Ad";
+"E-Mail" = "E-posta";
+"Telefon" = "Telefon";
+"Einstellungen" = "Ayarlar";
+"Benachrichtigungen" = "Bildirimler";
+"Sprache" = "Dil";
+"Systemsprache" = "Sistem dili";
+"Standort in den iOS-Einstellungen ändern" = "Konumu iOS ayarlarından değiştir";
+"Erlaubt" = "İzin verildi";
+"Nicht erlaubt" = "İzin verilmedi";
+"Noch nicht gefragt" = "Henüz sorulmadı";
+"Support" = "Destek";
+"Hilfe" = "Yardım";
+"Problem melden" = "Sorun bildir";
+"Datenschutz" = "Gizlilik";
+"Impressum" = "Künye";
+"CUTZ · Version 0.1.0" = "CUTZ · Sürüm 0.1.0";
+
+/* ── Hata mesajları ── */
+"Dieser Termin existiert nicht mehr." = "Bu randevu artık mevcut değil.";
+"Absagen fehlgeschlagen" = "İptal başarısız";
+
+/* ── VoiceOver ── */
+"rating.outOfFive" = "Puan 5 üzerinden %@";
+"rating.reviewCountSuffix" = ", %lld değerlendirme";
+
+/* ── İlk açılışta rol seçimi ── */
+"Willkommen bei CUTZ" = "CUTZ'a hoş geldin";
+"Wie möchtest du CUTZ nutzen?" = "CUTZ'u nasıl kullanmak istersin?";
+"Ich suche einen Termin" = "Randevu arıyorum";
+"Barbershops in deiner Nähe finden, vergleichen und direkt buchen." = "Yakınındaki berberleri bul, karşılaştır ve hemen randevu al.";
+"Ich bin Friseur" = "Ben berberim";
+"Meinen Laden eintragen, Termine verwalten und neue Kunden gewinnen." = "Dükkânımı kaydet, randevuları yönet ve yeni müşteriler kazan.";
+"Das lässt sich später jederzeit im Profil ändern." = "Bunu daha sonra profilden istediğin zaman değiştirebilirsin.";
+
+/* ── Müşteri profilindeki not ── */
+"Bist du Friseur?" = "Berber misin?";
+"Trag deinen Laden ein und verwalte Termine direkt in CUTZ." = "Dükkânını kaydet ve randevuları doğrudan CUTZ'ta yönet.";
+
+/* ── Berber tarafı: sekme çubuğu ── */
+"Übersicht" = "Genel bakış";
+"Buchungen" = "Randevular";
+"Kunden" = "Müşteriler";
+
+/* ── Berber tarafı: kapalı zamanlar ── */
+"Pause" = "Mola";
+"Urlaub" = "Tatil";
+"Geschlossen" = "Kapalı";
+
+/* ── Berber tarafı: dükkân kaydı ── */
+"Laden eintragen" = "Dükkânı kaydet";
+"Dein Laden" = "Dükkânın";
+"Name des Salons" = "Salonun adı";
+"Straße und Hausnummer" = "Cadde ve numara";
+"PLZ" = "Posta kodu";
+"Stadt" = "Şehir";
+"Wir rufen unter dieser Nummer an, um zu prüfen, dass der Laden wirklich dir gehört." = "Dükkânın gerçekten sana ait olduğunu doğrulamak için bu numaradan arıyoruz.";
+"Zur Prüfung einreichen" = "İncelemeye gönder";
+"Als Kunde nutzen" = "Müşteri olarak kullan";
+"In Prüfung" = "İncelemede";
+"Wir prüfen deinen Laden" = "Dükkânını inceliyoruz";
+"Das dauert meistens einen Werktag. Wir melden uns telefonisch bei dir." = "Bu genelde bir iş günü sürer. Seni telefonla ararız.";
+"Noch ohne Server — es kann niemand freigeben." = "Henüz sunucu yok — kimse onaylayamaz.";
+"Zum Ausprobieren selbst freigeben" = "Denemek için kendin onayla";
+"Eintrag zurückziehen" = "Kaydı geri çek";
+"Eintrag abgelehnt" = "Kayıt reddedildi";
+"Möglicherweise ist der Laden schon eingetragen. Melde dich bei uns, dann klären wir das." = "Dükkân zaten kayıtlı olabilir. Bize ulaş, birlikte çözelim.";
+"Erneut versuchen" = "Tekrar dene";
+
+/* ── Berber tarafı: hata mesajları ── */
+"Diese Sperrzeit existiert nicht mehr." = "Bu kapalı zaman artık mevcut değil.";
+"Dieser Laden existiert nicht mehr." = "Bu dükkân artık mevcut değil.";
+
+/* ── Berber tarafı: genel bakış ── */
+"Geprüfter Laden" = "Doğrulanmış dükkân";
+"Statistiken" = "İstatistikler";
+"Kein Laden verknüpft" = "Bağlı dükkân yok";
+"Trag deinen Laden ein, dann siehst du hier deine Termine." = "Dükkânını kaydet, randevularını burada görürsün.";
+"An diesem Tag geschlossen" = "Bu gün kapalı";
+"Öffnungszeiten änderst du im Profil." = "Çalışma saatlerini profilden değiştirirsin.";
+"Zur Kundenansicht wechseln" = "Müşteri görünümüne geç";
+"Profil bearbeiten" = "Profili düzenle";
+"Keine Benachrichtigungen" = "Bildirim yok";
+"Sobald jemand bucht oder absagt, steht es hier." = "Biri randevu alır veya iptal ederse burada görünür.";
+"Termin von Hand eintragen" = "Randevuyu elle ekle";
+"Frei" = "Boş";
+"Gebucht" = "Dolu";
+"Sperre entfernen" = "Kapalı zamanı kaldır";
+/* Seçilen günün adı ve tarihi: "Pazartesi, 11.08." */
+"partner.dayTitle" = "%1$@, %2$@";
+
+/* ── Berber tarafı: randevusuz müşteri ── */
+"Termin eintragen" = "Randevu ekle";
+"Wer kommt?" = "Kim geliyor?";
+"Leistung" = "Hizmet";
+"Wer schneidet?" = "Kim kesiyor?";
+"Eintragen" = "Ekle";
+"Zu wenig Zeit" = "Yeterli zaman yok";
+"In diese Lücke passt keine deiner Leistungen." = "Bu boşluğa hiçbir hizmetin sığmıyor.";
+"Beginn" = "Başlangıç";
+"Die freie Lücke geht bis %@." = "Boş aralık %@ saatine kadar.";
+
+/* ── Berber tarafı: profili düzenle ── */
+"Speichern" = "Kaydet";
+"Adresse" = "Adres";
+"Kontakt" = "İletişim";
+"Beschreibung" = "Açıklama";
+"Was macht deinen Laden aus?" = "Dükkânını özel kılan ne?";
+"Steht auf der Kundenseite unter deinem Namen." = "Müşteri tarafında adının altında görünür.";
+"Bilder" = "Fotoğraflar";
+"Noch keine Bilder" = "Henüz fotoğraf yok";
+"Fotos hochladen geht, sobald der Bildspeicher steht." = "Fotoğraf yükleme, görsel deposu hazır olunca mümkün olacak.";
+/* Karakter sayacı: ilk sayı mevcut uzunluk, ikincisi üst sınır. */
+"profile.characterCount" = "%1$lld/%2$lld";
+
+/* ── Berber tarafı: çalışma saatleri ── */
+"Öffnungszeiten" = "Çalışma saatleri";
+"Geöffnet" = "Açık";
+"Öffnet" = "Açılış";
+"Schließt" = "Kapanış";
+"Die Schließzeit muss nach der Öffnungszeit liegen." = "Kapanış saati açılıştan sonra olmalı.";
+"Ausnahmen wie Urlaub oder ein früherer Feierabend trägst du im Kalender ein." = "Tatil veya erken kapanış gibi istisnaları takvime eklersin.";
+
+/* ── Berber tarafı: hizmetler ── */
+"Services verwalten" = "Hizmetleri yönet";
+"Noch keine Leistungen" = "Henüz hizmet yok";
+"Ohne mindestens eine Leistung kann niemand bei dir buchen." = "En az bir hizmet olmadan kimse senden randevu alamaz.";
+"Halte eine Zeile gedrückt, um sie zu verschieben. Ganz oben steht, was am häufigsten gebucht wird." = "Taşımak için bir satırı basılı tut. En üstte en çok alınan hizmet durur.";
+"Neuen Service hinzufügen" = "Yeni hizmet ekle";
+"Neue Leistung" = "Yeni hizmet";
+"Leistung bearbeiten" = "Hizmeti düzenle";
+"z. B. Herrenhaarschnitt" = "örn. erkek saç kesimi";
+"Art" = "Tür";
+"Dauer" = "Süre";
+"Die Dauer bestimmt, wie viel Zeit im Kalender blockiert wird." = "Süre, takvimde ne kadar zamanın kapatılacağını belirler.";
+
+/* ── Berber tarafı: takvim ve kapalı zamanlar ── */
+"Zeit sperren" = "Zamanı kapat";
+"Gesperrte Zeiten" = "Kapalı zamanlar";
+"Grund" = "Sebep";
+"Ganzer Tag" = "Tüm gün";
+"Von" = "Başlangıç";
+"Bis" = "Bitiş";
+"Ende" = "Bitiş saati";
+"Das Ende muss nach dem Beginn liegen." = "Bitiş, başlangıçtan sonra olmalı.";
+"In dieser Zeit bietet CUTZ deinen Kunden keine Termine an." = "Bu süre boyunca CUTZ müşterilerine randevu önermez.";
+"Notiz" = "Not";
+"Optional, z. B. Fortbildung" = "İsteğe bağlı, örn. eğitim";
+"Sperren" = "Kapat";
+
+/* ── Berber tarafı: randevular ── */
+"Kommende" = "Yaklaşan";
+"Abgesagt" = "İptal edilen";
+"Zeitraum" = "Dönem";
+"Name oder Leistung" = "Ad veya hizmet";
+"Ohne Namen" = "İsimsiz";
+"Keine Buchungen" = "Randevu yok";
+"Hier stehen alle Termine deines Ladens." = "Dükkânının tüm randevuları burada.";
+"Zu dieser Suche gibt es nichts." = "Bu aramaya uyan bir şey yok.";
+"Absagen" = "İptal et";
+"Termin absagen?" = "Randevu iptal edilsin mi?";
+"Termin absagen" = "Randevuyu iptal et";
+
+/* ── Berber tarafı: müşteriler ── */
+"Noch keine Kunden" = "Henüz müşteri yok";
+"Sobald jemand bei dir war, steht er hier." = "Biri sana geldiğinde burada görünür.";
+"Zu dieser Suche gibt es niemanden." = "Bu aramaya uyan kimse yok.";
+"Neuer Kunde" = "Yeni müşteri";
+"Nächster" = "Sıradaki";
+"Besuche" = "Ziyaret";
+"Zuletzt" = "Son";
+"Meistens" = "Genelde";
+/* İlk sayı: ziyaret sayısı. İkinci değer: son ziyaretin tarihi. */
+"customer.visitsAndLast" = "%1$lld× geldi · son %2$@";
+
+/* ── Berber tarafı: istatistikler ── */
+"Letzte 7 Tage" = "Son 7 gün";
+"Letzte 30 Tage" = "Son 30 gün";
+"Umsatz" = "Ciro";
+"Gebuchte Zeit" = "Dolu süre";
+"Gefragteste Leistungen" = "En çok alınan hizmetler";
+"Der Umsatz ist geschätzt: gebuchte Leistungen mal aktueller Preis." = "Ciro tahminidir: alınan hizmetler çarpı güncel fiyat.";
+"Noch keine Zahlen" = "Henüz veri yok";
+"Sobald Termine gebucht werden, steht hier, wie es läuft." = "Randevular gelmeye başlayınca işlerin nasıl gittiği burada görünür.";
+"Noch keine Bewertungen. Sie kommen von deinen Kunden über CUTZ." = "Henüz değerlendirme yok. Müşterilerinden CUTZ üzerinden gelir.";
+/* Dönemdeki iptal sayısı. */
+"stats.cancelled" = "%lld iptal";
+/* Bir hizmetin kaç kez alındığı: "8×". */
+"stats.serviceCount" = "%lld×";
+
+/* ── Berber tarafı: tekrarlayan kapalı zamanlar ── */
+"Wiederholung" = "Tekrar";
+"Einmalig" = "Bir kez";
+"Jeden Tag" = "Her gün";
+"Jede Woche" = "Her hafta";
+/* Haftalık kapalı zamanın günü: "Her Pazartesi". */
+"timeBlock.everyWeekday" = "Her %@";
+"Gilt ab dem gewählten Tag, bis du die Sperre wieder löschst." = "Seçilen günden itibaren, sen silene kadar geçerlidir.";
+
+/* ── Berber tarafı: gün planındaki boş yerler ── */
+"Services" = "Hizmetler";
+"Zu kurz für einen Termin" = "Randevu için çok kısa";
+"Vorbei" = "Geçti";
+/* Bir saat alanı için sesli okuma: "09:30 için randevu ekle". */
+"partner.addAt" = "%@ için randevu ekle";

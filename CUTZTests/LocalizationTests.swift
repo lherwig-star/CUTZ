@@ -17,7 +17,7 @@ import XCTest
 /// Ausführen in Xcode mit ⌘U.
 final class LocalizationTests: XCTestCase {
 
-    private let languages = ["de", "en", "ar"]
+    private let languages = ["de", "en", "ar", "tr"]
 
     /// Liest eine Sprachdatei als Wörterbuch ein.
     private func strings(for language: String) throws -> [String: String] {
@@ -73,36 +73,55 @@ final class LocalizationTests: XCTestCase {
 
     func testNothingIsLeftUntranslated() throws {
         // Ein Wert, der genau dem deutschen entspricht, ist meist
-        // vergessen worden. Ausnahmen sind Fachbegriffe und reine
-        // Platzhalter-Formate.
+        // vergessen worden.
+        //
+        // Geprüft wird jede Sprache einzeln — vorher nur Englisch. Mit
+        // Türkisch als vierter Sprache wäre das eine Lücke geworden:
+        // Eine vergessene Übersetzung fällt in der App nur auf, wenn
+        // jemand zufällig diesen einen Bildschirm in dieser einen
+        // Sprache öffnet.
         let german = try strings(for: "de")
-        let allowed: Set<String> = [
-            "Haircut", "Skin Fade", "Hair + Beard", "Beard",     // Fachbegriffe
-            "Name", "Service", "Services", "Team", "Barber",      // in en identisch
-            "Filter",
-            "Account", "Support", "Navigation",
+
+        // Fachbegriffe und reine Platzhalter-Formate dürfen überall
+        // gleich bleiben.
+        let allowedEverywhere: Set<String> = [
+            "Haircut", "Skin Fade", "Hair + Beard", "Beard",
             "CUTZ · Version 0.1.0",
-            "availability.weekday", "availability.date",          // nur Platzhalter
-            "availability.long.date", "distance.meters",
-            "distance.kilometers", "price.short",
-            "profile.characterCount",
-            "partner.dayTitle", "stats.serviceCount"   // nur Platzhalter
+            "availability.weekday", "availability.date",
+            "availability.long.date", "date.dayMonth",
+            "distance.meters", "distance.kilometers", "price.short",
+            "profile.characterCount", "partner.dayTitle",
+            "stats.serviceCount"
         ]
 
-        let english = try strings(for: "en")
-        var suspicious: [String] = []
+        // Wörter, die ausgerechnet in DIESER Sprache genauso heißen.
+        // Bewusst je Sprache und nicht in einem Topf: "Team" ist auf
+        // Englisch zufällig gleich, auf Türkisch heißt es "Ekip" —
+        // stünde es im gemeinsamen Topf, fiele ein vergessenes
+        // türkisches "Team" nicht mehr auf.
+        let allowedPerLanguage: [String: Set<String>] = [
+            "en": ["Name", "Service", "Services", "Team", "Barber",
+                   "Filter", "Account", "Support", "Navigation"],
+            "ar": [],
+            "tr": ["Profil", "Telefon"]
+        ]
 
-        for (key, germanValue) in german {
-            guard !allowed.contains(key) else { continue }
-            if english[key] == germanValue {
-                suspicious.append(key)
-            }
+        for language in languages where language != "de" {
+            let translated = try strings(for: language)
+            let allowed = allowedEverywhere.union(allowedPerLanguage[language] ?? [])
+
+            let suspicious = german
+                .filter { key, value in
+                    !allowed.contains(key) && translated[key] == value
+                }
+                .keys
+                .sorted()
+
+            XCTAssertTrue(
+                suspicious.isEmpty,
+                "In \(language) sind diese Texte identisch mit dem deutschen: \(suspicious)"
+            )
         }
-
-        XCTAssertTrue(
-            suspicious.isEmpty,
-            "Diese englischen Texte sind identisch mit dem deutschen: \(suspicious.sorted())"
-        )
     }
 
     // MARK: - Platzhalter

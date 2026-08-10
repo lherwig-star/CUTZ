@@ -91,6 +91,7 @@ targets:
           - de
           - en
           - ar
+          - tr
         UILaunchScreen:
           UIColorName: ""
         UISupportedInterfaceOrientations:
@@ -135,7 +136,7 @@ schemes:
     # unabhängig `LocalizationTests` direkt in den Sprachdateien.
     #
     # Zum Ausprobieren der anderen Sprachen in Xcode: hier kurz auf
-    # "en" bzw. "ar" stellen, ./scripts/setup.sh, starten.
+    # "en", "ar" oder "tr" stellen, ./scripts/setup.sh, starten.
     run:
       config: Debug
       language: de

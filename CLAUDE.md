@@ -111,8 +111,8 @@ möglichst nicht anfassen und umgekehrt.
 richtet sich nach der Region des Geräts, nicht nach der App-Sprache.
 Die Namen stehen als übersetzbare Texte in `AvailabilityText`.
 
-**Die App spricht Deutsch, Englisch und Arabisch.** Texte liegen in
-`CUTZ/Resources/<sprache>.lproj/Localizable.strings`. Der Schlüssel ist
+**Die App spricht Deutsch, Englisch, Arabisch und Türkisch.** Texte
+liegen in `CUTZ/Resources/<sprache>.lproj/Localizable.strings`. Der Schlüssel ist
 der deutsche Satz selbst — `Text("Termin buchen")` funktioniert also
 ohne Zutun.
 
@@ -126,8 +126,8 @@ Drei Fallstricke:
    **Nicht** Apples `String(localized:)` — das ignoriert den
    Sprachschalter. Siehe unten.
 3. **Ändert man einen deutschen Text**, ändert sich der Schlüssel — dann
-   greifen `en` und `ar` nicht mehr und englische Nutzer sehen Deutsch.
-   Beide Dateien mitziehen. `LocalizationTests` fängt das ab.
+   greifen `en`, `ar` und `tr` nicht mehr und englische Nutzer sehen
+   Deutsch. Alle drei Dateien mitziehen. `LocalizationTests` fängt das ab.
 
 **Die Sprache wird in der App umgestellt, nicht in den iOS-Einstellungen.**
 Im Profil gibt es dafür eine Zeile (`AccountScreen`, Abschnitt
@@ -157,7 +157,7 @@ statt `chevron.right` — nur die spiegeln mit.
 die App nach dem Rechner — auf dem englischen Mac bei GitHub kommt
 dann "Today 18:30" heraus, während der Test "Heute 18:30" erwartet.
 Zum Ausprobieren der anderen Sprachen dort kurz auf `en` oder `ar`
-stellen und `./scripts/setup.sh` laufen lassen.
+stellen (oder `tr`) und `./scripts/setup.sh` laufen lassen.
 
 ## Konventionen
 

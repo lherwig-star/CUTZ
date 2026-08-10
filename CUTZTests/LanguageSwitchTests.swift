@@ -98,8 +98,8 @@ final class LanguageSwitchTests: XCTestCase {
         XCTAssertEqual(AppLanguage.arabic.displayName, "العربية")
     }
 
-    func testAllFourChoicesAreOffered() {
-        XCTAssertEqual(AppLanguage.allCases.count, 4)
+    func testAllChoicesAreOffered() {
+        XCTAssertEqual(AppLanguage.allCases.count, 5)
     }
 
     // MARK: - Speichern

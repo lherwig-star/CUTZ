@@ -11,13 +11,18 @@ import SwiftUI
 /// App-Namen scrollen und dort nachsehen.
 ///
 /// Für CUTZ ist das der falsche Weg. Ein Teil unserer Zielgruppe
-/// spricht zu Hause Arabisch und hat das Telefon trotzdem auf Deutsch
-/// stehen. Wer die App zum ersten Mal öffnet, soll die Sprache dort
-/// wechseln können, wo er gerade ist.
+/// spricht zu Hause Arabisch oder Türkisch und hat das Telefon
+/// trotzdem auf Deutsch stehen. Wer die App zum ersten Mal öffnet,
+/// soll die Sprache dort wechseln können, wo er gerade ist.
+///
+/// Türkisch ist dabei kein Nachgedanke: In vielen deutschen Städten
+/// wird ein großer Teil der Barbershops von türkischsprachigen
+/// Familien geführt — auf der Friseurseite ist die Sprache damit
+/// mindestens so wichtig wie auf der Kundenseite.
 ///
 /// ── Warum die Namen NICHT übersetzt werden ────────────────
 ///
-/// "Deutsch", "English", "العربية" stehen jeweils in ihrer eigenen
+/// "Deutsch", "English", "العربية", "Türkçe" stehen jeweils in ihrer eigenen
 /// Sprache da, nicht in der gerade eingestellten. Das ist Absicht:
 /// Wer aus Versehen auf Arabisch umstellt und kein Wort versteht,
 /// findet "Deutsch" trotzdem wieder. Übersetzte Sprachnamen wären
@@ -29,6 +34,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case german
     case english
     case arabic
+    case turkish
 
     var id: String { rawValue }
 
@@ -40,6 +46,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .german:  return "de"
         case .english: return "en"
         case .arabic:  return "ar"
+        case .turkish: return "tr"
         }
     }
 
@@ -53,6 +60,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .german:  return "Deutsch"
         case .english: return "English"
         case .arabic:  return "العربية"
+        case .turkish: return "Türkçe"
         }
     }
 
