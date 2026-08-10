@@ -195,7 +195,9 @@ struct DiscoverMap: View {
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
                 .frame(width: 42, height: 42)
-                .background(Theme.surfaceElevated)
+                // Weiß und nicht die graue Chip-Fläche: Die Knöpfe liegen
+                // auf der hellgrauen Karte. Grau auf Grau sieht man nicht.
+                .background(Theme.background)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)

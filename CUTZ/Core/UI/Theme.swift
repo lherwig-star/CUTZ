@@ -100,6 +100,16 @@ enum Theme {
     /// etwa 4,5:1 und erfüllt damit die Lesbarkeitsregel für Text.
     static let accentInk = Color(red: 0.33, green: 0.51, blue: 0.03)
 
+    /// Ein fast schwarzer, gefüllter Chip — und die Schrift darauf.
+    ///
+    /// Im Entwurf sind „Sofort" und „Filter" über der Liste schwarze
+    /// Pillen. Das ist kein Zierrat: Auf einer weißen Fläche ist Schwarz
+    /// der stärkste Kontrast, den es gibt, und die beiden Knöpfe sind das
+    /// Einzige, was man dort überhaupt bedienen kann. Grün bleibt
+    /// daneben für "ausgewählt" frei.
+    static let darkChip = Color(red: 0.09, green: 0.09, blue: 0.08)
+    static let darkChipForeground = Color.white
+
     /// Der Körper einer Kartennadel. Fast schwarz, damit sich der Pin
     /// klar von der hellgrauen Karte abhebt.
     ///

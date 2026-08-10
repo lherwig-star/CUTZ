@@ -38,7 +38,10 @@ struct DiscoverTopBar: View {
             .font(.subheadline)
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
-            .background(Theme.surface, in: Capsule())
+            // Weiß, nicht die graue Kartenfläche: Die Leiste schwebt über
+            // der hellgrauen Landkarte und soll sich davon abheben. Grau
+            // auf Grau verschwindet.
+            .background(Theme.background, in: Capsule())
             .overlay {
                 Capsule().strokeBorder(Theme.divider, lineWidth: 1)
             }
@@ -54,7 +57,7 @@ struct DiscoverTopBar: View {
                 .font(.title3)
                 .foregroundStyle(Theme.textPrimary)
                 .frame(width: 44, height: 44)
-                .background(Theme.surface, in: Circle())
+                .background(Theme.background, in: Circle())
                 .overlay {
                     Circle().strokeBorder(Theme.divider, lineWidth: 1)
                 }

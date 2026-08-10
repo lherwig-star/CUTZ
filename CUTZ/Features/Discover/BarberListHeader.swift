@@ -65,20 +65,19 @@ struct BarberListHeader: View {
         .accessibilityAddTraits(isAvailableNowActive ? .isSelected : [])
     }
 
+    /// Aus: schwarze Pille. An: limettengrüne Pille.
+    ///
+    /// Beide Zustände sind kräftig gefüllt, und das ist Absicht. Die
+    /// Knöpfe liegen auf dem weißen Panel und sind dort das Einzige zum
+    /// Antippen — ein hellgrauer Chip wäre auf Weiß kaum zu sehen. Der
+    /// Wechsel von Schwarz auf Grün ist außerdem auf einen Blick zu
+    /// erkennen, ohne dass irgendwo ein Häkchen dazukommen müsste.
     private var availableNowBackground: Color {
-        // `surfaceElevated`, nicht `surface`: Die Knöpfe liegen AUF dem
-        // hellen Panel und müssen sich davon abheben, sonst sieht man
-        // nicht mehr, dass man sie antippen kann.
-        //
-        // Eingeschaltet ist der Chip limettengrün — dieselbe Farbe, die
-        // überall in der App "das hier ist ausgewählt" bedeutet. Vorher
-        // war es das Systemgrün; das hieß dasselbe, sah aber aus wie von
-        // woanders.
-        isAvailableNowActive ? Theme.accent : Theme.surfaceElevated
+        isAvailableNowActive ? Theme.accent : Theme.darkChip
     }
 
     private var availableNowForeground: Color {
-        isAvailableNowActive ? Theme.accentForeground : Theme.textPrimary
+        isAvailableNowActive ? Theme.accentForeground : Theme.darkChipForeground
     }
 
     private var filterButton: some View {
@@ -100,8 +99,8 @@ struct BarberListHeader: View {
             .fontWeight(.medium)
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .background(Theme.surfaceElevated, in: Capsule())
-            .foregroundStyle(Theme.textPrimary)
+            .background(Theme.darkChip, in: Capsule())
+            .foregroundStyle(Theme.darkChipForeground)
         }
         .buttonStyle(.plain)
     }
