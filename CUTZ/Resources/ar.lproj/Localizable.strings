@@ -145,6 +145,7 @@
 
 /* ── Bewertungen ── */
 "Bewertungen" = "التقييمات";
+"Gesamtbewertung" = "التقييم العام";
 "Noch keine Bewertungen." = "لا توجد تقييمات بعد.";
 "Keine Bewertung passt zu diesem Filter." = "لا يوجد تقييم يطابق هذه التصفية.";
 "%lld von %lld Bewertungen" = "%1$lld من %2$lld تقييمًا";

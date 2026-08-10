@@ -18,6 +18,14 @@ struct ReviewsSection: View {
     var averageRating: Double?
     var totalReviewCount: Int?
 
+    /// Die Barber des Ladens mit ihrer jeweiligen Note.
+    ///
+    /// Die Gesamtnote oben wird aus genau diesen Werten gerechnet
+    /// (`TeamRating`) — deshalb stehen sie direkt darunter und nicht
+    /// irgendwo anders im Profil. Wer wissen will, wie eine 4,8
+    /// zustande kommt, sieht es ohne zu scrollen.
+    var employees: [BarberEmployee] = []
+
     // Filter und Sortierung stehen bewusst HIER und nicht im
     // `ShopProfileScreen` darüber.
     //
@@ -41,6 +49,10 @@ struct ReviewsSection: View {
         VStack(alignment: .leading, spacing: 16) {
             header
             summary
+
+            if !employees.isEmpty {
+                TeamRatingList(employees: employees)
+            }
 
             if isLoading {
                 ProgressView()
@@ -76,16 +88,26 @@ struct ReviewsSection: View {
     @ViewBuilder
     private var summary: some View {
         if let averageRating {
-            HStack(alignment: .center, spacing: 14) {
-                Text(AppText.number(averageRating))
-                    .font(.system(size: 44, weight: .semibold, design: .rounded))
+            VStack(alignment: .leading, spacing: 6) {
+                // Die Beschriftung sagt, worauf sich die große Zahl
+                // bezieht — auf den ganzen Laden, nicht auf die
+                // einzelnen Barber darunter.
+                Text("Gesamtbewertung")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.textSecondary)
 
-                VStack(alignment: .leading, spacing: 4) {
-                    RatingStars(rating: averageRating, showsNumber: false)
-                    if let totalReviewCount {
-                        Text("\(totalReviewCount) Bewertungen")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                HStack(alignment: .center, spacing: 14) {
+                    Text(AppText.number(averageRating))
+                        .font(.system(size: 44, weight: .semibold, design: .rounded))
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        RatingStars(rating: averageRating, showsNumber: false)
+
+                        if let totalReviewCount {
+                            Text("\(totalReviewCount) Bewertungen")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
             }

@@ -50,7 +50,8 @@ struct ShopProfileScreen: View {
                     reviews: reviews,
                     isLoading: isLoadingReviews,
                     averageRating: shop.averageRating,
-                    totalReviewCount: shop.reviewCount
+                    totalReviewCount: shop.reviewCount,
+                    employees: shop.employees
                 )
                 .padding(.horizontal, 20)
 

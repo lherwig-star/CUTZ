@@ -13,10 +13,24 @@ import Foundation
 /// Umständen ein paar Hundert Meter neben der Hausnummer. Vor einem
 /// echten Start müssen sie einmal sauber nachgeschlagen werden.
 ///
-/// **Platzhalter:** Beschreibung, Preise, Dauer, Mitarbeiter,
-/// Bewertung und Anzahl der Bewertungen. Diese Werte sind marktüblich
-/// gewählt, damit sich die App vorführen lässt — sie stammen NICHT von
-/// den Betrieben.
+/// **Platzhalter:** Beschreibung, Preise und Dauern. Diese Werte sind
+/// marktüblich gewählt, damit sich die App vorführen lässt — sie
+/// stammen NICHT von den Betrieben.
+///
+/// **Frei erfunden: die Teams und damit die Noten.** Erst standen hier
+/// die Bewertungen, die in Branchenverzeichnissen und bei Google zu
+/// finden waren. Die sind raus. Zwei Gründe:
+///
+/// Erstens gehören sie uns nicht — eine echte Note von einer fremden
+/// Plattform in die eigene App zu schreiben, ist etwas anderes, als
+/// eine Adresse nachzuschlagen.
+///
+/// Zweitens passten sie nicht zusammen: Oben stand eine Gesamtnote aus
+/// fremder Quelle, darunter Barber ohne jede Note. Jetzt hat jeder
+/// Barber eine erfundene Note, und die Gesamtnote des Ladens wird
+/// daraus gerechnet (`TeamRating`). Beide Zahlen können sich damit
+/// nicht mehr widersprechen — und man sieht, wie es später mit echten
+/// Bewertungen aussehen wird.
 ///
 /// **Die Titelbilder** liegen in `CUTZ/Resources/` und stammen aus
 /// unserer eigenen Sammlung (`<laden>-title.jpg`). Sie werden über
@@ -57,10 +71,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "holysnip-title",
             priceLevel: 1,
-            averageRating: 4.6,
-            reviewCount: 118,
+            averageRating: TeamRating.average(of: holyTeam),
+            reviewCount: TeamRating.reviewCount(of: holyTeam),
             services: cheapServices("a1"),
-            openingHours: everyDayExceptSunday(from: 9, to: 19)
+            openingHours: everyDayExceptSunday(from: 9, to: 19),
+            employees: holyTeam
         ),
 
         Barbershop(
@@ -76,10 +91,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "alisbarbershop-title",
             priceLevel: 2,
-            averageRating: 4.7,
-            reviewCount: 142,
+            averageRating: TeamRating.average(of: alisTeam),
+            reviewCount: TeamRating.reviewCount(of: alisTeam),
             services: standardServices("a2"),
-            openingHours: everyDayExceptSunday(from: 9, to: 19)
+            openingHours: everyDayExceptSunday(from: 9, to: 19),
+            employees: alisTeam
         ),
 
         Barbershop(
@@ -95,10 +111,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "classicgentle-title",
             priceLevel: 2,
-            averageRating: 4.8,
-            reviewCount: 65,
+            averageRating: TeamRating.average(of: classicTeam),
+            reviewCount: TeamRating.reviewCount(of: classicTeam),
             services: standardServices("a4"),
-            openingHours: weekdaysAndShorterSaturday(from: 9, to: 19, saturdayTo: 18)
+            openingHours: weekdaysAndShorterSaturday(from: 9, to: 19, saturdayTo: 18),
+            employees: classicTeam
         ),
 
         Barbershop(
@@ -114,10 +131,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "memos-title",
             priceLevel: 1,
-            averageRating: 4.7,
-            reviewCount: 98,
+            averageRating: TeamRating.average(of: memosTeam),
+            reviewCount: TeamRating.reviewCount(of: memosTeam),
             services: cheapServices("a5"),
-            openingHours: everyDayExceptSunday(from: 9, to: 18)
+            openingHours: everyDayExceptSunday(from: 9, to: 18),
+            employees: memosTeam
         ),
 
         Barbershop(
@@ -133,10 +151,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "cutline-title",
             priceLevel: 1,
-            averageRating: 4.5,
-            reviewCount: 74,
+            averageRating: TeamRating.average(of: cutTeam),
+            reviewCount: TeamRating.reviewCount(of: cutTeam),
             services: cheapServices("a6"),
-            openingHours: everyDayExceptSunday(from: 9, to: 19)
+            openingHours: everyDayExceptSunday(from: 9, to: 19),
+            employees: cutTeam
         ),
 
         Barbershop(
@@ -152,10 +171,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "burhan-title",
             priceLevel: 1,
-            averageRating: 4.4,
-            reviewCount: 61,
+            averageRating: TeamRating.average(of: burhanTeam),
+            reviewCount: TeamRating.reviewCount(of: burhanTeam),
             services: cheapServices("a7"),
-            openingHours: everyDayExceptSunday(from: 9, to: 20)
+            openingHours: everyDayExceptSunday(from: 9, to: 20),
+            employees: burhanTeam
         ),
 
         Barbershop(
@@ -171,10 +191,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "starcut-title",
             priceLevel: 2,
-            averageRating: 4.6,
-            reviewCount: 87,
+            averageRating: TeamRating.average(of: starcutTeam),
+            reviewCount: TeamRating.reviewCount(of: starcutTeam),
             services: standardServices("a8"),
-            openingHours: everyDayExceptSunday(from: 9, to: 20)
+            openingHours: everyDayExceptSunday(from: 9, to: 20),
+            employees: starcutTeam
         ),
 
         Barbershop(
@@ -190,10 +211,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "sino-title",
             priceLevel: 2,
-            averageRating: 4.5,
-            reviewCount: 52,
+            averageRating: TeamRating.average(of: sinoTeam),
+            reviewCount: TeamRating.reviewCount(of: sinoTeam),
             services: standardServices("a9"),
-            openingHours: MockData.standardHours
+            openingHours: MockData.standardHours,
+            employees: sinoTeam
         ),
 
         Barbershop(
@@ -209,10 +231,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "hanans-title",
             priceLevel: 1,
-            averageRating: 4.3,
-            reviewCount: 38,
+            averageRating: TeamRating.average(of: hanansTeam),
+            reviewCount: TeamRating.reviewCount(of: hanansTeam),
             services: cheapServices("aa"),
-            openingHours: MockData.standardHours
+            openingHours: MockData.standardHours,
+            employees: hanansTeam
         ),
 
         Barbershop(
@@ -228,8 +251,8 @@ enum KasselShops {
             imageURL: nil,
             imageName: "keremkirali-title",
             priceLevel: 3,
-            averageRating: 4.9,
-            reviewCount: 156,
+            averageRating: TeamRating.average(of: keremTeam),
+            reviewCount: TeamRating.reviewCount(of: keremTeam),
             services: premiumServices("ab"),
             // Öffentlich standen nur Dienstag und Mittwoch — die
             // übrigen Tage sind angenommen.
@@ -239,7 +262,8 @@ enum KasselShops {
                 OpeningHour(weekday: 5, from: 10, to: 18),
                 OpeningHour(weekday: 6, from: 10, to: 18),
                 OpeningHour(weekday: 7, from: 9, to: 16)
-            ]
+            ],
+            employees: keremTeam
         ),
 
         Barbershop(
@@ -255,10 +279,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "gentlemens-title",
             priceLevel: 2,
-            averageRating: 4.8,
-            reviewCount: 71,
+            averageRating: TeamRating.average(of: gentlemensTeam),
+            reviewCount: TeamRating.reviewCount(of: gentlemensTeam),
             services: standardServices("ac"),
-            openingHours: weekdaysAndShorterSaturday(from: 9, to: 19, saturdayTo: 18)
+            openingHours: weekdaysAndShorterSaturday(from: 9, to: 19, saturdayTo: 18),
+            employees: gentlemensTeam
         ),
 
         Barbershop(
@@ -274,10 +299,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "newstyle-title",
             priceLevel: 1,
-            averageRating: 4.2,
-            reviewCount: 44,
+            averageRating: TeamRating.average(of: newstyleTeam),
+            reviewCount: TeamRating.reviewCount(of: newstyleTeam),
             services: cheapServices("ad"),
-            openingHours: MockData.standardHours
+            openingHours: MockData.standardHours,
+            employees: newstyleTeam
         ),
 
         Barbershop(
@@ -293,10 +319,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "friseurvip2-title",
             priceLevel: 1,
-            averageRating: 4.4,
-            reviewCount: 99,
+            averageRating: TeamRating.average(of: friseurTeam),
+            reviewCount: TeamRating.reviewCount(of: friseurTeam),
             services: cheapServices("ae"),
-            openingHours: everyDayExceptSunday(from: 9, to: 20)
+            openingHours: everyDayExceptSunday(from: 9, to: 20),
+            employees: friseurTeam
         ),
 
         Barbershop(
@@ -312,10 +339,11 @@ enum KasselShops {
             imageURL: nil,
             imageName: "hairstar-title",
             priceLevel: 1,
-            averageRating: 4.5,
-            reviewCount: 66,
+            averageRating: TeamRating.average(of: hairTeam),
+            reviewCount: TeamRating.reviewCount(of: hairTeam),
             services: cheapServices("af"),
-            openingHours: MockData.standardHours
+            openingHours: MockData.standardHours,
+            employees: hairTeam
         ),
 
         Barbershop(
@@ -331,8 +359,8 @@ enum KasselShops {
             imageURL: nil,
             imageName: "kasselerfrise-title",
             priceLevel: 2,
-            averageRating: 4.6,
-            reviewCount: 57,
+            averageRating: TeamRating.average(of: kasselerTeam),
+            reviewCount: TeamRating.reviewCount(of: kasselerTeam),
             services: standardServices("b0"),
             // Mittwochs geschlossen — das steht so in den Verzeichnissen.
             openingHours: [
@@ -341,9 +369,164 @@ enum KasselShops {
                 OpeningHour(weekday: 5, from: 9, to: 18),
                 OpeningHour(weekday: 6, from: 9, to: 18),
                 OpeningHour(weekday: 7, from: 8, to: 16)
-            ]
+            ],
+            employees: kasselerTeam
         )
     ]
+
+    // MARK: - Die Teams
+
+    // ⚠️ Alle Namen, Noten und Bewertungszahlen hier sind ERFUNDEN.
+    //    Wir wissen nicht, wer in diesen Läden arbeitet.
+    //
+    //    Sie stehen trotzdem drin, weil die Gesamtnote des Ladens aus
+    //    ihnen abgeleitet wird (`TeamRating`): Beim Friseur sucht man
+    //    sich die Person aus, nicht den Laden. Eine Note ohne Gesicht
+    //    dahinter wäre für CUTZ die falsche Zahl.
+
+    /// Erfunden — siehe Hinweis oben. Holy Snip Barbershop.
+    private static let holyTeam: [BarberEmployee] = [
+        barber("b1", 1, "Yusuf", rating: 4.7, reviews: 78,
+                specialties: [.haircut, .skinFade]),
+        barber("b1", 2, "Deniz", rating: 4.5, reviews: 41,
+                specialties: [.beard, .hairAndBeard])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Ali's Barber Shop.
+    private static let alisTeam: [BarberEmployee] = [
+        barber("b2", 1, "Baran", rating: 4.8, reviews: 96,
+                specialties: [.skinFade, .beard]),
+        barber("b2", 2, "Emre", rating: 4.6, reviews: 54,
+                specialties: [.haircut]),
+        barber("b2", 3, "Timo", rating: 4.4, reviews: 22,
+                specialties: [.haircut, .hairAndBeard])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Classic Gentle Barber.
+    private static let classicTeam: [BarberEmployee] = [
+        barber("b4", 1, "Murat", rating: 4.9, reviews: 52,
+                specialties: [.haircut, .beard]),
+        barber("b4", 2, "Kaan", rating: 4.6, reviews: 29,
+                specialties: [.skinFade])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Memos Barbershop.
+    private static let memosTeam: [BarberEmployee] = [
+        barber("b5", 1, "Sinan", rating: 4.8, reviews: 71,
+                specialties: [.skinFade, .haircut]),
+        barber("b5", 2, "Jonas", rating: 4.5, reviews: 33,
+                specialties: [.beard])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Cut Line Friseur.
+    private static let cutTeam: [BarberEmployee] = [
+        barber("b6", 1, "Hakan", rating: 4.6, reviews: 48,
+                specialties: [.haircut]),
+        barber("b6", 2, "Volkan", rating: 4.3, reviews: 26,
+                specialties: [.beard, .hairAndBeard])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Haarstudio Burhan.
+    private static let burhanTeam: [BarberEmployee] = [
+        barber("b7", 1, "Serkan", rating: 4.5, reviews: 39,
+                specialties: [.haircut, .skinFade]),
+        barber("b7", 2, "Mehmet", rating: 4.2, reviews: 24,
+                specialties: [.beard])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Haarstudio Star Cut by Ömer.
+    private static let starcutTeam: [BarberEmployee] = [
+        barber("b8", 1, "Tolga", rating: 4.7, reviews: 63,
+                specialties: [.skinFade, .hairAndBeard]),
+        barber("b8", 2, "Fatih", rating: 4.4, reviews: 31,
+                specialties: [.haircut])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Sino Friseurstudio.
+    private static let sinoTeam: [BarberEmployee] = [
+        barber("b9", 1, "Lea", rating: 4.6, reviews: 34,
+                specialties: [.haircut]),
+        barber("b9", 2, "Nadja", rating: 4.3, reviews: 19,
+                specialties: [.hairAndBeard])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Hanan's Friseursalon.
+    private static let hanansTeam: [BarberEmployee] = [
+        barber("ba", 1, "Rana", rating: 4.4, reviews: 27,
+                specialties: [.haircut]),
+        barber("ba", 2, "Amira", rating: 4.1, reviews: 14,
+                specialties: [.hairAndBeard])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Kerem Kirali – Hairstylist & Barber.
+    private static let keremTeam: [BarberEmployee] = [
+        barber("bb", 1, "Selin", rating: 5.0, reviews: 84,
+                specialties: [.haircut, .hairAndBeard]),
+        barber("bb", 2, "Aylin", rating: 4.8, reviews: 47,
+                specialties: [.haircut]),
+        barber("bb", 3, "Devran", rating: 4.6, reviews: 25,
+                specialties: [.skinFade, .beard])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Gentlemen's Barbershop.
+    private static let gentlemensTeam: [BarberEmployee] = [
+        barber("bc", 1, "Ardit", rating: 4.9, reviews: 46,
+                specialties: [.beard, .skinFade]),
+        barber("bc", 2, "Faton", rating: 4.7, reviews: 28,
+                specialties: [.haircut])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Haarstudio New Style.
+    private static let newstyleTeam: [BarberEmployee] = [
+        barber("bd", 1, "Kemal", rating: 4.3, reviews: 31,
+                specialties: [.haircut]),
+        barber("bd", 2, "Onur", rating: 4.0, reviews: 17,
+                specialties: [.beard])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Friseur VIP 2.
+    private static let friseurTeam: [BarberEmployee] = [
+        barber("be", 1, "Hasan", rating: 4.5, reviews: 62,
+                specialties: [.haircut, .skinFade]),
+        barber("be", 2, "Cem", rating: 4.2, reviews: 38,
+                specialties: [.beard])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Hair Star.
+    private static let hairTeam: [BarberEmployee] = [
+        barber("bf", 1, "Ferhat", rating: 4.6, reviews: 44,
+                specialties: [.skinFade]),
+        barber("bf", 2, "Berat", rating: 4.3, reviews: 23,
+                specialties: [.haircut, .beard])
+    ]
+
+    /// Erfunden — siehe Hinweis oben. Kasseler Frise.
+    private static let kasselerTeam: [BarberEmployee] = [
+        barber("c0", 1, "Sabine", rating: 4.7, reviews: 36,
+                specialties: [.haircut]),
+        barber("c0", 2, "Thomas", rating: 4.4, reviews: 21,
+                specialties: [.hairAndBeard])
+    ]
+
+    /// Ein erfundener Barber. Die Kennung entsteht wie bei den
+    /// Leistungen aus Kürzel und Nummer, damit sie über Neustarts
+    /// hinweg dieselbe bleibt.
+    private static func barber(
+        _ prefix: String,
+        _ number: Int,
+        _ name: String,
+        rating: Double,
+        reviews: Int,
+        specialties: [ServiceCategory]
+    ) -> BarberEmployee {
+        BarberEmployee(
+            id: serviceID(prefix, number),
+            name: name,
+            rating: rating,
+            reviewCount: reviews,
+            specialties: specialties
+        )
+    }
 
     // MARK: - Öffnungszeiten
 
