@@ -16,14 +16,22 @@ struct DiscoverMap: View {
 
     @Binding var cameraPosition: MapCameraPosition
 
-    /// Wird beim Antippen eines Pins aufgerufen und öffnet das Profil.
+    /// Wird beim Antippen eines Pins aufgerufen. `DiscoverScreen` zeigt
+    /// daraufhin die Vorschau des Ladens.
     ///
-    /// Vorher setzte ein Tipp nur die Auswahl. Solange unten noch eine
+    /// Zuerst setzte ein Tipp nur die Auswahl. Solange unten noch eine
     /// Barber-Karte sichtbar war, reichte das — man sah den Shop sofort
     /// darunter. Seit die Liste ganz zuklappt, passierte beim Antippen
     /// aber sichtbar gar nichts mehr, und damit war die Karte nutzlos:
     /// Genau dafür ist sie ja da, dass man von einem Ort zum Barber kommt.
-    let onOpenShop: (Barbershop) -> Void
+    ///
+    /// Danach öffnete ein Tipp sofort das ganze Profil. Das war ein zu
+    /// harter Schnitt — Begründung bei `BarberPreviewCard`.
+    ///
+    /// Die Karte selbst entscheidet das nicht: Sie meldet nur, dass
+    /// jemand einen Pin angetippt hat. Was daraufhin passiert, steht in
+    /// `DiscoverScreen`.
+    let onTapPin: (Barbershop) -> Void
 
     /// Der eigene Standort, falls freigegeben.
     ///
@@ -81,13 +89,13 @@ struct DiscoverMap: View {
                         isSelected: selectedShopID == shop.id
                     )
                     .onTapGesture {
-                        // Erst hervorheben, dann öffnen. Die Hervorhebung
+                        // Erst hervorheben, dann melden. Die Hervorhebung
                         // bleibt bestehen — kommt man vom Profil zurück,
                         // weiß man noch, welchen Pin man angetippt hatte.
                         withAnimation(.snappy) {
                             selectedShopID = shop.id
                         }
-                        onOpenShop(shop)
+                        onTapPin(shop)
                     }
                 }
             }
