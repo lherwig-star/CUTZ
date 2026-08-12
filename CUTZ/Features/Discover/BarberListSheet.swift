@@ -55,7 +55,7 @@ enum SheetDetent: CaseIterable {
         }
     }
 
-    /// Die Höhe der dunklen Fläche.
+    /// Die Höhe der weißen Fläche.
     ///
     /// Immer der Inhalt PLUS der Tab-Leisten-Streifen: Die Fläche reicht
     /// dadurch bis zum unteren Bildrand und die Liste verschwindet hinter
@@ -135,7 +135,7 @@ struct BarberListSheet: View {
                 }
                 // Zwei Höhen: Die innere begrenzt, wie viel Liste zu
                 // sehen ist — sie endet über der Tab-Leiste, deshalb
-                // bricht dort sauber ab. Die äußere ist die dunkle
+                // bricht dort sauber ab. Die äußere ist die weiße
                 // Fläche; sie läuft bis zum Bildrand durch, damit
                 // darunter kein Streifen Landkarte hervorschaut.
                 .frame(height: max(currentHeight - Self.tabBarInset, 0))
@@ -150,13 +150,13 @@ struct BarberListSheet: View {
                 // sie zufällig genau verdeckte.
                 .clipped()
                 .frame(height: currentHeight, alignment: .top)
-                // Glänzendes Schwarz statt mattiertem Glas.
+                // Deckendes Weiß statt mattiertem Glas.
                 //
-                // Das Glas nahm die graue Landkarte darunter auf und
-                // wirkte dadurch selbst grau — die Liste sah aus wie ein
-                // Stück Karte statt wie eine Fläche, auf der man etwas
-                // antippt. Der Verlauf ist oben eine Spur heller als
-                // unten und gibt der Fläche Tiefe, ohne sie aufzuhellen.
+                // Das Glas nahm die Landkarte darunter auf und wirkte
+                // dadurch selbst grau — die Liste sah aus wie ein Stück
+                // Karte statt wie eine Fläche, auf der man etwas antippt.
+                // Der Verlauf ist unten eine Spur grauer als oben und
+                // gibt der Fläche Gewicht, ohne sie abzudunkeln.
                 .background(
                     Theme.glossyPanel,
                     in: UnevenRoundedRectangle(
@@ -164,14 +164,16 @@ struct BarberListSheet: View {
                         topTrailingRadius: 22
                     )
                 )
-                // Feine helle Kante an der Oberseite — die Abrisskante
-                // zwischen Karte und Panel, sonst verlaufen beide
-                // ineinander.
+                // Feine Kante an der Oberseite — die Abrisskante zwischen
+                // Karte und Panel, sonst verlaufen beide ineinander.
                 .overlay {
                     UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22)
-                        .strokeBorder(Color.white.opacity(0.12), lineWidth: 1)
+                        .strokeBorder(Theme.divider, lineWidth: 1)
                 }
-                .shadow(color: .black.opacity(0.45), radius: 14, y: -3)
+                // Der Schatten trennt Panel und Karte. Auf Weiß darf er
+                // nur angedeutet sein — der frühere Wert (0.45) stammt
+                // vom dunklen Auftritt und sähe hier aus wie Schmutz.
+                .shadow(color: .black.opacity(0.12), radius: 14, y: -3)
             }
         }
         .ignoresSafeArea(edges: .bottom)
@@ -283,10 +285,10 @@ struct BarberListSheet: View {
     /// Der Hinweis, wenn kein Barber übrig bleibt.
     ///
     /// Die Farben stehen hier ausdrücklich als `Theme`-Werte und nicht
-    /// als `.secondary`. Grund: Seit das Panel auf mattiertem Glas liegt,
-    /// rechnet SwiftUI abgestufte Farben wie `.secondary` gegen den
-    /// Untergrund (Vibrancy). Auf dieser dunklen, kontrastarmen Fläche
-    /// blieb davon nichts übrig — der Hinweis war schlicht unsichtbar,
+    /// als `.secondary`. Grund: Als das Panel noch auf mattiertem Glas
+    /// lag, rechnete SwiftUI abgestufte Farben wie `.secondary` gegen den
+    /// Untergrund (Vibrancy). Auf der kontrastarmen Fläche blieb davon
+    /// nichts übrig — der Hinweis war schlicht unsichtbar,
     /// und bei aktivem "Sofort"-Filter stand man vor einer leeren Liste
     /// ohne jede Erklärung. Feste Farben umgehen die Verrechnung.
     private var emptyState: some View {

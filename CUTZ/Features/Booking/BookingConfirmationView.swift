@@ -39,10 +39,15 @@ struct BookingConfirmationView: View {
 
     // MARK: - Bestandteile
 
+    /// Der Haken nach dem Buchen.
+    ///
+    /// Lime statt Grün: Der gefüllte Kreis ist eine Fläche, und Flächen
+    /// dürfen Lime sein — der Haken darin bleibt weiß ausgespart. Grün
+    /// gibt es im Entwurf nicht.
     private var successMark: some View {
         Image(systemName: "checkmark.circle.fill")
             .font(.system(size: 72))
-            .foregroundStyle(.green)
+            .foregroundStyle(Theme.accent)
             .padding(.bottom, 20)
     }
 

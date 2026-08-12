@@ -54,6 +54,9 @@ struct PartnerBookingsScreen: View {
                         }
                     }
                     .pickerStyle(.segmented)
+                    // Derselbe Lime-Schalter wie in den Statistiken —
+                    // dieselbe Sache soll auch gleich aussehen.
+                    .tint(Theme.accent)
                 }
             }
         }

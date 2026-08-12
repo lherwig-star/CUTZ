@@ -140,10 +140,13 @@ struct ShopProfileScreen: View {
     @ViewBuilder
     private var availabilityLine: some View {
         if let slot = appModel.nextSlots[shop.id] {
+            // Tinte, nicht Grün: Die Zeile ist Schrift. Betont wird sie
+            // über das Schriftgewicht — die Zeile darunter ist dagegen
+            // abgeblendet.
             Label("\(AvailabilityText.short(for: slot)) verfügbar", systemImage: "clock")
                 .font(.subheadline)
                 .fontWeight(.medium)
-                .foregroundStyle(.green)
+                .foregroundStyle(Theme.textPrimary)
         } else {
             Label("Zurzeit kein freier Termin", systemImage: "clock")
                 .font(.subheadline)
@@ -248,10 +251,18 @@ struct ShopProfileScreen: View {
     private var openingHoursSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             let status = shop.openingStatus()
+            // Geöffnet in Tinte, geschlossen abgeblendet — der Unterschied
+            // liegt in der Stärke, nicht in der Farbe.
+            //
+            // Vorher stand „geöffnet" in Grün. Auf dem dunklen Grund war
+            // das gut lesbar, auf Weiß ist Apples Grün zu hell für so
+            // kleine Schrift. Und im Entwurf gibt es außer Lime keine
+            // zweite Farbe — Lime wiederum ist eine Fläche und keine
+            // Schrift, dafür fehlt ihr auf Weiß der Kontrast.
             Text(status.text)
                 .font(.subheadline)
                 .fontWeight(.medium)
-                .foregroundStyle(status.isOpen ? Color.green : Color.secondary)
+                .foregroundStyle(status.isOpen ? Theme.textPrimary : Theme.textSecondary)
 
             // Wochentage in gewohnter Reihenfolge Mo–So durchgehen.
             // (2 = Montag … 7 = Samstag, dann 1 = Sonntag)

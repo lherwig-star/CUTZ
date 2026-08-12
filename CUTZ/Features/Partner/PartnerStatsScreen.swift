@@ -45,6 +45,14 @@ struct PartnerStatsScreen: View {
                     }
                 }
                 .pickerStyle(.segmented)
+                // Lime für den gewählten Zeitraum — im Entwurf ist das
+                // die auffälligste Fläche des Bildschirms.
+                //
+                // Ausdrücklich hier und nicht von weiter oben geerbt: Die
+                // Vorgabe für Antippbares ist die Tinte (siehe `CutzApp`),
+                // weil Lime als Schrift auf Weiß nicht zu lesen ist. Als
+                // Fläche mit dunkler Schrift darauf ist es genau richtig.
+                .tint(Theme.accent)
 
                 if stats.isEmpty {
                     emptyHint
@@ -148,6 +156,10 @@ struct PartnerStatsScreen: View {
 
                         ProgressView(value: Double(item.count), total: Double(max(1, most)))
                             .progressViewStyle(.linear)
+                            // Lime-Balken auf hellgrauer Schiene, wie im
+                            // Entwurf. Ein Balken ist eine Fläche — hier
+                            // ist Lime richtig.
+                            .tint(Theme.accent)
                     }
                 }
             }

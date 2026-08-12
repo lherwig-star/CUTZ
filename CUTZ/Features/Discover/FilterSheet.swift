@@ -89,7 +89,10 @@ struct FilterSheet: View {
                     Label("Nur sofort verfügbar", systemImage: "bolt.fill")
                         .font(.subheadline)
                 }
-                .tint(.green)
+                // Lime statt Grün: derselbe Zustand wie der „Sofort"-Knopf
+                // über der Liste, also dieselbe Farbe. Grün gibt es im
+                // Entwurf nicht.
+                .tint(Theme.accent)
 
                 ChipStrip {
                     ForEach(TimingFilter.allCases) { option in

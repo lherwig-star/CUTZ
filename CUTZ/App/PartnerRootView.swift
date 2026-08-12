@@ -19,9 +19,9 @@ import SwiftUI
 /// und auf einer Kachel in der Übersicht. Sie beantwortet keine Frage,
 /// die während der Arbeit aufkommt.
 ///
-/// Dunkel ist die ganze App, nicht nur dieser Teil — das steht
-/// einmal in `CutzApp`. Früher stand es hier, weil die Kundenseite
-/// noch dem Gerät folgte.
+/// Hell ist die ganze App, nicht nur dieser Teil — das steht einmal in
+/// `CutzApp`. Früher stand es hier, weil die Kundenseite noch dem Gerät
+/// folgte.
 struct PartnerRootView: View {
 
     @Environment(AppModel.self) private var appModel
@@ -65,27 +65,34 @@ struct PartnerRootView: View {
 
     private var tabs: some View {
         TabView(selection: $selection) {
+            // Das `.tint` an jedem Tab holt für den Inhalt die Tinte
+            // zurück — Lime endet an der Tab-Leiste. Ausführlich steht
+            // das in `CustomerRootView`.
             PartnerOverviewScreen()
+                .tint(Theme.textPrimary)
                 .tabItem { Label("Übersicht", systemImage: "house") }
                 .tag(Tab.overview)
 
             PartnerBookingsScreen()
+                .tint(Theme.textPrimary)
                 .tabItem { Label("Buchungen", systemImage: "checkmark.square") }
                 .tag(Tab.bookings)
 
             PartnerStatsScreen()
+                .tint(Theme.textPrimary)
                 .tabItem { Label("Statistiken", systemImage: "chart.bar") }
                 .tag(Tab.stats)
 
             PartnerProfileScreen()
+                .tint(Theme.textPrimary)
                 .tabItem { Label("Profil", systemImage: "person") }
                 .tag(Tab.profile)
         }
-        // Cremeweiß statt Systemblau für den ausgewählten Tab — dieselbe
+        // Lime statt Systemblau für den ausgewählten Tab — dieselbe
         // Auswahlfarbe wie auf der Kundenseite.
         //
-        // Das dunkle Erscheinungsbild selbst kommt nicht mehr von hier:
-        // `.preferredColorScheme(.dark)` steht einmal in `CutzApp` und
+        // Das helle Erscheinungsbild selbst kommt nicht von hier:
+        // `.preferredColorScheme(.light)` steht einmal in `CutzApp` und
         // gilt damit für die ganze App.
         .tint(Theme.accent)
     }

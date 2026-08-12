@@ -81,5 +81,5 @@ struct PartnerQuickTiles: View {
         onReviews: {}, onServices: {}, onOpeningHours: {}, onCustomers: {}
     )
     .padding()
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

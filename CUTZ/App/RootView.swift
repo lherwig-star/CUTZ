@@ -6,7 +6,7 @@ import SwiftUI
 ///
 ///   1. Noch nichts gewählt → der Auswahlbildschirm
 ///   2. Kunde  → `CustomerRootView` (drei Tabs, wie gehabt)
-///   3. Friseur → `PartnerRootView`  (fünf Tabs, dunkel)
+///   3. Friseur → `PartnerRootView`  (vier Tabs)
 ///
 /// Warum hier und nicht in `CutzApp`? Weil `CutzApp` sich um Umgebung
 /// und Sprache kümmert. Was angezeigt wird, ist eine andere Frage —

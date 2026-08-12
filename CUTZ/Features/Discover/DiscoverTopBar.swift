@@ -38,11 +38,16 @@ struct DiscoverTopBar: View {
             .font(.subheadline)
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
-            .background(Theme.surface, in: Capsule())
+            // `floating` (Weiß), nicht `surface`: Die Leiste liegt auf der
+            // hellgrauen Karte. Eine graue Kapsel darauf verschwämme mit
+            // dem Untergrund — im Entwurf ist das Suchfeld strahlend weiß.
+            .background(Theme.floating, in: Capsule())
             .overlay {
                 Capsule().strokeBorder(Theme.divider, lineWidth: 1)
             }
-            .shadow(color: .black.opacity(0.3), radius: 8, y: 2)
+            // Auf Weiß reicht ein Hauch Schatten. Der frühere Wert (0.3)
+            // stammt vom dunklen Auftritt.
+            .shadow(color: .black.opacity(0.10), radius: 8, y: 2)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Suchen")
@@ -54,11 +59,11 @@ struct DiscoverTopBar: View {
                 .font(.title3)
                 .foregroundStyle(Theme.textPrimary)
                 .frame(width: 44, height: 44)
-                .background(Theme.surface, in: Circle())
+                .background(Theme.floating, in: Circle())
                 .overlay {
                     Circle().strokeBorder(Theme.divider, lineWidth: 1)
                 }
-                .shadow(color: .black.opacity(0.3), radius: 8, y: 2)
+                .shadow(color: .black.opacity(0.10), radius: 8, y: 2)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Profil")

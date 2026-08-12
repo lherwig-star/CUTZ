@@ -102,8 +102,8 @@ private struct RegistrationForm: View {
             }
         }
         // Wie im Account-Bereich: `Form`/`List` bringen sonst Apples
-        // eigenen Systemhintergrund mit, der im erzwungenen Dark Mode
-        // ein anderes, helleres Grau ist als unser `Theme.background`.
+        // eigenen Systemhintergrund mit — ein blaustichiges Grau, das
+        // neben unserem weißen `Theme.background` sofort auffällt.
         .scrollContentBackground(.hidden)
         .background(Theme.background)
         .listRowBackground(Theme.surface)
@@ -141,9 +141,12 @@ private struct PendingView: View {
         VStack(spacing: 18) {
             Spacer()
 
+            // Tinte statt Lime: ein großes Symbol in Lime hätte auf Weiß
+            // fast keinen Kontrast. Lime ist im Entwurf immer eine
+            // Fläche, nie eine Linie.
             Image(systemName: "clock.badge.checkmark")
                 .font(.system(size: 46, weight: .light))
-                .foregroundStyle(Theme.accent)
+                .foregroundStyle(Theme.textPrimary)
 
             VStack(spacing: 8) {
                 Text("Wir prüfen deinen Laden")

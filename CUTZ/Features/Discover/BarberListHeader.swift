@@ -65,15 +65,21 @@ struct BarberListHeader: View {
         .accessibilityAddTraits(isAvailableNowActive ? .isSelected : [])
     }
 
+    /// Aus: schwarze Kapsel, an: Lime.
+    ///
+    /// So steht es im Entwurf, und es ist auch der stärkste Kontrast, den
+    /// die Palette hergibt: Auf dem weißen Panel ist Schwarz die
+    /// auffälligste Fläche — deutlich auffälliger als ein Grau, das man
+    /// für eine Beschriftung halten könnte.
+    ///
+    /// Vorher war die eingeschaltete Kapsel grün. Grün gibt es im Entwurf
+    /// nicht mehr; „an" heißt in der ganzen App jetzt Lime.
     private var availableNowBackground: Color {
-        // `surfaceElevated`, nicht `surface`: Die Knöpfe liegen AUF dem
-        // schwarzen Panel und müssen sich davon abheben, sonst sieht man
-        // nicht mehr, dass man sie antippen kann.
-        isAvailableNowActive ? .green : Theme.surfaceElevated
+        isAvailableNowActive ? Theme.accent : Theme.strong
     }
 
     private var availableNowForeground: Color {
-        isAvailableNowActive ? .white : Theme.textPrimary
+        isAvailableNowActive ? Theme.accentForeground : Theme.strongForeground
     }
 
     private var filterButton: some View {
@@ -95,8 +101,10 @@ struct BarberListHeader: View {
             .fontWeight(.medium)
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .background(Theme.surfaceElevated, in: Capsule())
-            .foregroundStyle(Theme.textPrimary)
+            // Dieselbe schwarze Kapsel wie „Sofort" — die beiden stehen
+            // nebeneinander und sind im Entwurf gleich gebaut.
+            .background(Theme.strong, in: Capsule())
+            .foregroundStyle(Theme.strongForeground)
         }
         .buttonStyle(.plain)
     }
@@ -118,5 +126,5 @@ struct BarberListHeader: View {
     }
     .padding()
     .background(Theme.background)
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

@@ -44,10 +44,15 @@ struct PartnerTimeBlockEditor: View {
                     }
                     .pickerStyle(.segmented)
                     .labelsHidden()
+                    // Lime für das Gewählte — wie jeder Segment-Schalter
+                    // in der App.
+                    .tint(Theme.accent)
                 }
 
                 Section {
+                    // Eingeschaltet heißt Lime, wie bei allen Schaltern.
                     Toggle("Ganzer Tag", isOn: $lastsAllDay)
+                        .tint(Theme.accent)
 
                     if lastsAllDay {
                         DatePicker("Von", selection: $startsAt, displayedComponents: .date)
@@ -118,6 +123,7 @@ struct PartnerTimeBlockEditor: View {
                     }
                 }
                 .pickerStyle(.segmented)
+                .tint(Theme.accent)
                 .labelsHidden()
             } header: {
                 Text("Wiederholung")

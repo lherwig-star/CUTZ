@@ -39,9 +39,9 @@ struct BarberCard: View {
             Spacer(minLength: 0)
         }
         .padding(12)
-        // `surfaceElevated`: Die Karten liegen auf dem schwarzen Panel
+        // `surfaceElevated`: Die Karten liegen auf dem weißen Panel
         // der Liste und sollen als eigene, antippbare Flächen erkennbar
-        // bleiben.
+        // bleiben. Deshalb hellgrau und nicht selbst weiß.
         .background(Theme.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
     }
 
@@ -156,5 +156,5 @@ struct BarberCard: View {
     }
     .background(Theme.background)
     .environment(AppModel())
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

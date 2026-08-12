@@ -37,7 +37,7 @@ Kunde oder Friseur ist (`RoleChoiceScreen`), danach gabelt sich
 | | Kunde | Friseur |
 |---|---|---|
 | Tabs | Favoriten · **Entdecken** · Termine | **Übersicht** · Buchungen · Statistiken · Profil |
-| Aussehen | dunkel (wie alles) | dunkel (wie alles) |
+| Aussehen | hell (wie alles) | hell (wie alles) |
 | Ordner | `Features/<Name>/` | `Features/Partner/` |
 | Daten | `BarbershopRepository` | `ShopRepository` |
 
@@ -62,18 +62,31 @@ ausführen. Niemals die `.xcodeproj` von Hand bearbeiten oder committen.
 **Info.plist wird ebenfalls generiert** — aus dem `info:`-Block in
 `project.yml`. Neue Berechtigungen dort eintragen, nicht in der Plist.
 
-**Das Aussehen ist festgelegt, nicht geerbt.** CUTZ ist immer dunkel:
-eine Zeile in `CutzApp` (`.preferredColorScheme(.dark)`). Ohne sie
-folgte die App dem iPhone und sähe auf einem hell eingestellten Gerät
+**Das Aussehen ist festgelegt, nicht geerbt.** CUTZ ist immer hell:
+eine Zeile in `CutzApp` (`.preferredColorScheme(.light)`). Ohne sie
+folgte die App dem iPhone und sähe auf einem dunkel eingestellten Gerät
 völlig anders aus als auf allen Screenshots.
 
-Die Akzentfarbe — alles Antippbare, der Haken hinter dem Ladennamen,
-der gewählte Tab — steht in `CUTZ/Assets.xcassets/AccentColor`. Damit
-sie überhaupt als Akzentfarbe gilt, braucht es die Zeile
-`ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME` in `project.yml`;
-in einem von Xcode angelegten Projekt stünde sie automatisch drin.
-Farbe ändern heißt also: diese eine Datei ändern, nicht `Color(...)`
-im Code suchen.
+Die Farbwerte stehen in `Core/UI/Theme.swift`, und dort steht auch die
+Regel dahinter. Kurzfassung — es gibt nur drei Rollen:
+
+| Rolle | Farbe | wofür |
+|---|---|---|
+| Grund | Weiß bis helles Grau | Seite, Karten, Chips |
+| Tinte | Fast Schwarz | Schrift, Symbole, Kartennadeln |
+| Lime | `Theme.accent` | Ausgewähltes, Balken, Sterne |
+
+**Lime ist eine Fläche, keine Schrift.** Ein Wort oder ein dünnes Symbol
+in Lime ist auf Weiß nicht zu lesen. Liegt Lime hinten, kommt
+`Theme.accentForeground` (Tinte) darauf.
+
+Dasselbe Lime steht zusätzlich in `CUTZ/Assets.xcassets/AccentColor` —
+für alles, was wir nicht selbst zeichnen (Tab-Leiste, Schalter,
+Fortschrittsbalken, Textmarke). Damit es überhaupt als Akzentfarbe
+gilt, braucht es die Zeile `ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME`
+in `project.yml`; in einem von Xcode angelegten Projekt stünde sie
+automatisch drin. Wird das Lime geändert, muss es an diesen **zwei**
+Stellen geändert werden — mehr Doppelung gibt es im Projekt nicht.
 
 **Datenquelle ist ausgetauschbar.** Die App kennt nur die Protokolle
 `BarbershopRepository` (Kunden) und `ShopRepository` (Friseure). Aktuell

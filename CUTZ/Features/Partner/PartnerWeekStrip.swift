@@ -74,5 +74,5 @@ struct PartnerWeekStrip: View {
     // Xcode-Version übersetzbar.
     PartnerWeekStrip(selectedDay: .constant(.now))
         .padding()
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
 }

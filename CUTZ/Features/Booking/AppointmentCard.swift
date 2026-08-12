@@ -28,10 +28,15 @@ struct NextAppointmentCard: View {
 
     private var headline: some View {
         VStack(alignment: .leading, spacing: 8) {
+            // Der Termin steht in Tinte, nicht in Lime: Lime ist im
+            // Entwurf immer eine Fläche. Als Schrift auf Weiß hätte es zu
+            // wenig Kontrast — die wichtigste Zeile der Karte wäre die
+            // am schlechtesten lesbare. Die Betonung macht hier die
+            // Schriftgröße.
             Text(AvailabilityText.long(for: booking.startsAt))
                 .font(.title3)
                 .fontWeight(.bold)
-                .foregroundStyle(Theme.accent)
+                .foregroundStyle(Theme.textPrimary)
 
             Text(booking.shopName)
                 .font(.title3)

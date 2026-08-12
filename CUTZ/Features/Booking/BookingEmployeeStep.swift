@@ -49,9 +49,11 @@ struct BookingEmployeeStep: View {
             withAnimation(.snappy(duration: 0.2)) { selection = nil }
         } label: {
             HStack(spacing: 14) {
+                // Tinte statt Lime, wenn gewählt: Lime ist im Entwurf
+                // eine Fläche — die liegt hier hinter der ganzen Zeile.
                 Image(systemName: "bolt.fill")
                     .font(.title3)
-                    .foregroundStyle(selection == nil ? Theme.accent : Theme.textSecondary)
+                    .foregroundStyle(selection == nil ? Theme.textPrimary : Theme.textSecondary)
                     .frame(width: 32)
 
                 VStack(alignment: .leading, spacing: 3) {
@@ -65,7 +67,12 @@ struct BookingEmployeeStep: View {
                 Spacer()
             }
             .padding(16)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
+            // Angedeutetes Lime für die Auswahl, voller Lime-Rahmen dazu
+            // — dieselbe Behandlung wie bei den Leistungen.
+            .background(
+                selection == nil ? Theme.accentSoft : Theme.surface,
+                in: RoundedRectangle(cornerRadius: 14)
+            )
             .overlay {
                 RoundedRectangle(cornerRadius: 14)
                     .strokeBorder(selection == nil ? Theme.accent : Color.clear, lineWidth: 2)
@@ -115,7 +122,10 @@ private struct EmployeeCard: View {
                 Spacer(minLength: 0)
             }
             .padding(14)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
+            .background(
+                isSelected ? Theme.accentSoft : Theme.surface,
+                in: RoundedRectangle(cornerRadius: 14)
+            )
             .overlay {
                 RoundedRectangle(cornerRadius: 14)
                     .strokeBorder(isSelected ? Theme.accent : Color.clear, lineWidth: 2)

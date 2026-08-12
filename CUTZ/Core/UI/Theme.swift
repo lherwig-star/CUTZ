@@ -1,95 +1,162 @@
 import SwiftUI
 
-/// Das feste, dunkle Erscheinungsbild der App.
+/// Das feste, helle Erscheinungsbild der App — genau nach Designentwurf.
 ///
 /// Bewusst KEINE dynamischen Systemfarben (`Color(.systemBackground)` usw.):
 /// Die App soll immer gleich aussehen, unabhängig davon, ob das iPhone auf
-/// Hell oder Dunkel steht. Deshalb erzwingt `RootView` zusätzlich
-/// `.preferredColorScheme(.dark)` — beides zusammen ergibt den festen,
-/// eleganten Look aus den Entwürfen: fast schwarzer Grund, warme
-/// Farbverläufe bei den Bildplatzhaltern, cremeweiße Auswahl-Chips statt Blau.
+/// Hell oder Dunkel steht. Deshalb erzwingt `CutzApp` zusätzlich
+/// `.preferredColorScheme(.light)` — beides zusammen ergibt den Auftritt
+/// aus den Entwürfen: weißer Grund, sehr helle Grauflächen, schwarze
+/// Schrift und Lime als einzige Farbe.
 ///
-/// Grün (Verfügbarkeit) und Orange (Sterne) bleiben unverändert `.green`
-/// und `.orange` — beide lesen sich auf dunklem Grund bereits gut und
-/// tauchen so auch in den Entwürfen auf. Nur wo bisher `.accentColor`
-/// (Blau) für "ausgewählt" stand, wird jetzt `Theme.accent` benutzt.
+/// ── Die Regel hinter den Farben ───────────────────────────
+///
+/// Es gibt nur drei Rollen. Wer eine neue Fläche baut, ordnet sie einer
+/// davon zu, statt eine neue Farbe zu erfinden:
+///
+/// | Rolle | Farbe | wofür |
+/// |---|---|---|
+/// | Grund   | Weiß bis helles Grau | Seite, Karten, Chips |
+/// | Tinte   | Fast Schwarz         | Schrift, Symbole, Kartennadeln |
+/// | Lime    | `accent`             | Ausgewähltes, Balken, Sterne |
+///
+/// **Lime ist eine Fläche, keine Schrift.** Liegt Lime hinten, kommt die
+/// Tinte (`accentForeground`) darauf. Umgekehrt geht nicht: Lime auf Weiß
+/// hat kaum Kontrast, ein Wort in Lime wäre nicht zu lesen. Genau so
+/// steht es auch im Entwurf — dort ist jedes Lime eine gefüllte Kapsel,
+/// eine Kachel oder ein Balken, nie ein Buchstabe.
+///
+/// Die beiden Ausnahmen sind Absicht und stehen ebenfalls so im Entwurf:
+/// die Sterne (`star`) und der Haken am geprüften Laden (`verified`).
+///
+/// ── Warum die Werte hier und nicht im Asset-Katalog stehen ─
+///
+/// `Assets.xcassets/AccentColor` gibt es trotzdem, und es enthält
+/// dasselbe Lime. Das braucht iOS für alles, was wir nicht selbst
+/// zeichnen: Tab-Leiste, Schalter, Textmarke. Diese Datei ist für
+/// unsere eigenen Flächen. Wird das Lime geändert, muss es an beiden
+/// Stellen geändert werden — mehr Doppelung ist im Projekt nicht.
 enum Theme {
 
-    /// Bildschirmhintergrund. Praktisch Schwarz.
-    static let background = Color(red: 0.02, green: 0.02, blue: 0.024)
+    /// Bildschirmhintergrund. Reines Weiß.
+    static let background = Color.white
 
-    /// Karten, Zeilen, Sheets — nur eine Spur heller als der Hintergrund.
+    /// Karten, Zeilen, Sheets — eine Spur dunkler als der Hintergrund.
     ///
-    /// Bewusst sehr dunkel und nicht das frühere Mittelgrau: Die Flächen
-    /// lagen farblich zu nah an der Landkarte darunter und sahen dadurch
-    /// aus wie ein Stück Karte statt wie etwas Bedienbares. Jetzt hebt
-    /// sich Schwarz klar gegen das Grau der Karte ab.
-    ///
-    /// Der Unterschied zum Hintergrund ist absichtlich klein — die Kante
-    /// macht ohnehin der feine helle Rand (`divider`), nicht die Fläche.
-    static let surface = Color(red: 0.055, green: 0.055, blue: 0.062)
+    /// Im hellen Auftritt macht nicht die Farbe die Kante, sondern der
+    /// kleine Helligkeitsunterschied. Er ist absichtlich klein: Im
+    /// Entwurf sind die Karten nur zu erahnen, nicht abgesetzt. Wird der
+    /// Abstand größer, sieht die Seite kachelig aus.
+    static let surface = Color(red: 0.957, green: 0.957, blue: 0.965)
 
-    /// Eine Stufe darüber: Chips und Kacheln, die auf einer `surface`
-    /// liegen und trotzdem noch antippbar aussehen sollen.
-    static let surfaceElevated = Color(red: 0.10, green: 0.10, blue: 0.11)
+    /// Eine Stufe darüber: Chips, Kacheln und Listenzeilen, die auf einer
+    /// `surface` liegen und trotzdem noch antippbar aussehen sollen.
+    static let surfaceElevated = Color(red: 0.918, green: 0.918, blue: 0.933)
+
+    /// Alles, was ÜBER der Landkarte schwebt: Suchfeld, die runden
+    /// Knöpfe, die Zoom-Tasten.
+    ///
+    /// Eigener Wert und nicht `surface`: Die Karte ist selbst hellgrau.
+    /// Eine hellgraue Kapsel darauf verschwindet, eine weiße hebt sich
+    /// ab — im Entwurf sind diese Flächen deshalb strahlend weiß, während
+    /// die Karten auf der Seite grau sind.
+    static let floating = Color.white
 
     /// Der Verlauf für große Flächen wie das Listen-Panel.
     ///
-    /// Oben eine Spur heller als unten. Das ahmt nach, wie Licht auf eine
-    /// glänzende schwarze Oberfläche fällt — die Fläche wirkt dadurch
-    /// tief statt flach, ohne dass sie heller wird.
+    /// Oben Weiß, unten eine Spur grau. Dadurch bekommt die Fläche unten
+    /// Gewicht und wirkt nicht wie ein aufgeklebtes Blatt Papier.
     static let glossyPanel = LinearGradient(
         colors: [
-            Color(red: 0.085, green: 0.085, blue: 0.095),
-            Color(red: 0.02, green: 0.02, blue: 0.024)
+            Color.white,
+            Color(red: 0.976, green: 0.976, blue: 0.984)
         ],
         startPoint: .top,
         endPoint: .bottom
     )
 
-    /// Feine Trennlinie auf dunklem Grund.
-    static let divider = Color.white.opacity(0.08)
-
-    static let textPrimary = Color.white.opacity(0.95)
-    static let textSecondary = Color.white.opacity(0.6)
-
-    /// Die Auswahl-/Aktionsfarbe: warmes Cremeweiß statt Blau. Liegt ein
-    /// Chip, Pin oder Knopf in dieser Farbe, braucht der Text darauf
-    /// `accentForeground` (dunkel) statt Weiß — sonst fehlt der Kontrast.
-    static let accent = Color(red: 0.96, green: 0.94, blue: 0.90)
-    static let accentForeground = Color(red: 0.08, green: 0.07, blue: 0.06)
-
-    /// Der Körper einer Kartennadel. Fast schwarz, damit sich der Pin
-    /// klar von der grauen Karte abhebt — so wie im Entwurf.
+    /// Feine Trennlinie auf hellem Grund.
     ///
-    /// Eigener Wert und nicht `surface`: Die Farbfilter der Karte
-    /// (Graustufen, Kontrast) wirken auch auf die Pins. `surface` würde
-    /// dabei ins Mittelgrau rutschen und mit dem Untergrund verschwimmen.
-    static let pinBody = Color(red: 0.05, green: 0.05, blue: 0.06)
+    /// Schwarz mit wenig Deckkraft und nicht ein festes Grau: So bleibt
+    /// die Linie auf Weiß wie auf Hellgrau gleich zurückhaltend.
+    static let divider = Color.black.opacity(0.10)
 
-    /// Das Blau des Prüfsiegels an einem freigegebenen Laden.
+    /// Die Tinte. Nicht ganz Schwarz — reines Schwarz auf reinem Weiß
+    /// flimmert bei langen Texten.
+    static let textPrimary = Color(red: 0.06, green: 0.06, blue: 0.07)
+
+    /// Nebensächliches: Adresse, Anzahl, Erklärungen.
+    static let textSecondary = Color(red: 0.42, green: 0.42, blue: 0.45)
+
+    /// Die Auswahl-/Aktionsfarbe des Entwurfs: Lime.
     ///
-    /// Die einzige Stelle neben dem Standortpunkt, an der Blau vorkommt —
-    /// und das mit Absicht: Ein blaues Häkchen heißt seit Twitter und
-    /// Instagram überall dasselbe. In Cremeweiß sähe es aus wie
-    /// Verzierung statt wie eine Aussage.
+    /// Liegt ein Chip, Pin, Balken oder Knopf in dieser Farbe, braucht
+    /// der Text darauf `accentForeground` (Tinte) statt Weiß — auf Lime
+    /// ist Weiß nicht zu lesen.
+    static let accent = Color(red: 0.808, green: 0.949, blue: 0.235)
+    static let accentForeground = Color(red: 0.07, green: 0.08, blue: 0.03)
+
+    /// Lime, aber nur angedeutet.
+    ///
+    /// Für große Flächen, die ausgewählt sind und trotzdem lesbaren Text
+    /// tragen müssen — eine ganze Zeile in vollem Lime wäre zu laut, ein
+    /// Rahmen allein auf hellem Grund zu leise. Im Entwurf ist es der
+    /// Ton, in dem der Knopf des gewählten Tabs liegt.
+    ///
+    /// Deckkraft statt eigener Farbwert: So bleibt es dasselbe Lime,
+    /// auch wenn `accent` einmal geändert wird.
+    static let accentSoft = accent.opacity(0.3)
+
+    /// Die dunklen Flächen des Entwurfs: die Knöpfe „Sofort" und
+    /// „Filter" über der Liste sowie die Kartennadeln.
+    ///
+    /// Im hellen Auftritt ist Schwarz die stärkste Betonung, die es gibt
+    /// — stärker als Lime. Deshalb tragen genau die Elemente sie, die
+    /// aus ihrer Umgebung herausstechen müssen: ein Pin aus der Karte,
+    /// ein Knopf aus dem weißen Panel.
+    ///
+    /// Eigener Wert und nicht `textPrimary`: Als Fläche darf es eine Spur
+    /// dunkler sein als Schrift. Bei Schrift flimmert reines Schwarz,
+    /// eine Kapsel oder eine Kartennadel wirkt dagegen umso klarer.
+    static let strong = Color(red: 0.055, green: 0.055, blue: 0.065)
+
+    /// Was auf `strong` liegt: Schrift, Symbole, das CUTZ-Zeichen im Pin.
+    static let strongForeground = Color.white
+
+    /// Der eigene Standort auf der Karte.
+    ///
+    /// Das eine Blau der App — und ausdrücklich NICHT die Akzentfarbe:
+    /// Ein blauer Punkt heißt auf jeder Landkarte „hier bin ich". In
+    /// Lime hielte man ihn für einen weiteren Laden. Im Designentwurf
+    /// kommt der Punkt nicht vor, hier gilt also die Gewohnheit aus iOS.
     ///
     /// Ausdrücklich als Wert und nicht über `.tint`: Ohne gesetzten Tint
     /// nimmt SwiftUI das Systemblau, und das wäre dann Zufall statt
     /// Entscheidung.
-    static let verified = Color(red: 0.0, green: 0.48, blue: 1.0)
+    static let userLocation = Color(red: 0.0, green: 0.48, blue: 1.0)
 
-    /// Die Sterne. Goldgelb statt Apples Orange — auf dem fast schwarzen
-    /// Grund wirkt Orange rötlich und billig, Gold dagegen wertig. Es ist
-    /// bewusst die EINZIGE Farbe auf einer Barber-Karte: Wo nur eine Sache
-    /// farbig ist, schaut man genau dorthin.
-    static let star = Color(red: 1.0, green: 0.78, blue: 0.16)
+    /// Das Prüfsiegel an einem freigegebenen Laden.
+    ///
+    /// Im Entwurf ist der Haken hinter dem Ladennamen Lime, nicht das
+    /// gewohnte Blau von Twitter oder Instagram. Das ist eine bewusste
+    /// Entscheidung des Entwurfs: Der Haken gehört damit zur Marke und
+    /// nicht zu einer fremden Konvention.
+    ///
+    /// Eigener Name, obwohl der Wert derzeit `accent` ist: Sollte das
+    /// Siegel später wieder blau werden, ist das eine Zeile hier statt
+    /// einer Suche durch zwei Bildschirme.
+    static let verified = accent
+
+    /// Die Sterne. Im Entwurf ebenfalls Lime — und damit die einzige
+    /// Farbe auf einer Barber-Karte. Wo nur eine Sache farbig ist,
+    /// schaut man genau dorthin.
+    static let star = accent
 }
 
-/// Der durchgehende Haupt-Knopf-Stil: cremefarbene Fläche, dunkler Text.
+/// Der durchgehende Haupt-Knopf-Stil: Lime-Fläche, dunkle Schrift.
 ///
-/// Ersetzt `.buttonStyle(.borderedProminent)`, das ohne Weiteres Blau
-/// eingefärbt hätte.
+/// Ersetzt `.buttonStyle(.borderedProminent)`, das den Knopf in einem
+/// blassen Lime-Ton mit weißer Schrift zeichnen würde — unlesbar.
 struct PrimaryButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {

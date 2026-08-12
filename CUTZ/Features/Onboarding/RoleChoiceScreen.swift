@@ -22,8 +22,13 @@ struct RoleChoiceScreen: View {
                 // Das CUTZ-Zeichen statt einer Schere. Das ist der
                 // allererste Bildschirm der App — hier zuerst eine
                 // Systemgrafik zu zeigen, wäre eine vertane Gelegenheit.
+                //
+                // In Tinte und nicht in Lime: Auf dem dunklen Grund war
+                // das Zeichen cremeweiß und damit der hellste Punkt des
+                // Bildschirms. Auf Weiß wäre Lime der blasseste. Schwarz
+                // auf Weiß ist derselbe starke Auftritt, nur umgedreht.
                 CutzMark()
-                    .fill(Theme.accent)
+                    .fill(Theme.textPrimary)
                     .frame(width: 66, height: 44)
 
                 Text("Willkommen bei CUTZ")
@@ -86,7 +91,7 @@ private struct RoleCard: View {
             HStack(alignment: .top, spacing: 14) {
                 Image(systemName: symbol)
                     .font(.title2)
-                    .foregroundStyle(Theme.accent)
+                    .foregroundStyle(Theme.textPrimary)
                     .frame(width: 34, height: 34)
 
                 VStack(alignment: .leading, spacing: 4) {

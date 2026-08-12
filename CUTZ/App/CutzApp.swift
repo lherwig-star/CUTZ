@@ -61,16 +61,38 @@ struct CutzApp: App {
 
                 // ── Ein festes Erscheinungsbild ───────────────────
                 //
-                // CUTZ ist durchgehend dunkel, unabhängig davon, was am
+                // CUTZ ist durchgehend hell, unabhängig davon, was am
                 // iPhone eingestellt ist. Ohne das stünde `Theme.background`
-                // (fast schwarz) im hellen Systemmodus neben plötzlich
-                // wieder hellen Systemflächen — Listen, Sheets, Menüs —
-                // und nichts würde mehr zusammenpassen.
+                // (Weiß) im dunklen Systemmodus neben plötzlich schwarzen
+                // Systemflächen — Listen, Sheets, Menüs, Tastatur — und
+                // nichts würde mehr zusammenpassen.
+                //
+                // Hier stand vorher `.dark`. Der Designentwurf ist hell:
+                // weißer Grund, schwarze Schrift, Lime als einzige Farbe.
+                // Die Farbwerte dazu stehen in `Theme`.
                 //
                 // Steht hier und nicht in den einzelnen Screens, damit es
                 // wirklich für ALLES gilt: Kundenseite, Friseurseite und
                 // die Rollenwahl davor.
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(.light)
+
+                // ── Die Vorgabe für alles Antippbare ──────────────
+                //
+                // `.tint` ist die Farbe, in der iOS Dinge zeichnet, die
+                // wir nicht selbst einfärben: Knöpfe in der
+                // Navigationsleiste, Knöpfe in Meldungen, Schalter,
+                // Ladekringel, die Textmarke im Eingabefeld.
+                //
+                // Ohne diese Zeile nimmt iOS `Assets.xcassets/AccentColor`
+                // — also Lime. Auf dem weißen Grund wäre ein Lime
+                // „Speichern" oben rechts praktisch unsichtbar: Lime hat
+                // gegen Weiß fast keinen Kontrast. Deshalb ist die Vorgabe
+                // die Tinte.
+                //
+                // Lime steht dort, wo wir es ausdrücklich hinschreiben —
+                // die Tab-Leiste, ausgewählte Chips, Balken, Sterne. Genau
+                // so ist es im Entwurf: Lime ist immer eine Fläche.
+                .tint(Theme.textPrimary)
         }
     }
 }

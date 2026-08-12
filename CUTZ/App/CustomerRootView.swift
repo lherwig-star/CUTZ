@@ -28,26 +28,47 @@ struct CustomerRootView: View {
 
     var body: some View {
         TabView(selection: $selection) {
+            // ── Warum an jedem Tab noch einmal `.tint` steht ───
+            //
+            // `.tint` unten färbt den ausgewählten Tab Lime — so wie im
+            // Entwurf. Es gilt aber für ALLES darunter, also auch für
+            // „Speichern" in einer Navigationsleiste oder „Behalten" in
+            // einer Meldung. Und Lime auf Weiß kann man nicht lesen.
+            //
+            // Deshalb bekommt der Inhalt jedes Tabs die Tinte zurück.
+            // Zwei Zeilen mehr, dafür ist die Grenze sichtbar: Lime
+            // endet an der Tab-Leiste.
             FavoritesScreen()
+                .tint(Theme.textPrimary)
                 .tabItem {
                     Label("Favoriten", systemImage: "heart")
                 }
                 .tag(Tab.favorites)
 
             DiscoverScreen()
+                .tint(Theme.textPrimary)
                 .tabItem {
                     Label("Entdecken", systemImage: "mappin.and.ellipse")
                 }
                 .tag(Tab.discover)
 
             BookingsScreen()
+                .tint(Theme.textPrimary)
                 .tabItem {
                     Label("Termine", systemImage: "calendar")
                 }
                 .tag(Tab.appointments)
         }
-        // Cremeweiß statt Blau für den ausgewählten Tab — passend zu
+        // Lime statt Blau für den ausgewählten Tab — passend zu
         // `Theme.accent`, der Auswahlfarbe der ganzen App.
+        //
+        // Wie das aussieht, entscheidet iOS und nicht wir: Auf iOS 26
+        // legt die Tab-Leiste eine Lime-Kapsel hinter den gewählten Tab
+        // und setzt Symbol und Text automatisch dunkel darauf — genau
+        // das Bild aus dem Entwurf. Auf iOS 18 gibt es die Kapsel nicht,
+        // dort wird nur das Symbol Lime eingefärbt und ist auf der
+        // hellen Leiste blass. Wem das auffällt: `Theme.textPrimary`
+        // hier einsetzen, dann ist der gewählte Tab schwarz.
         .tint(Theme.accent)
         // `.task` startet, sobald die View erscheint, und darf `await`
         // benutzen. Das ist der richtige Ort zum Nachladen von Daten.

@@ -36,9 +36,14 @@ private struct ServiceCard: View {
     var body: some View {
         Button(action: onTap) {
             HStack(spacing: 14) {
+                // Ausgewählt heißt: Symbol in Tinte statt abgeblendet.
+                // Nicht in Lime — Lime ist im Entwurf eine Fläche, als
+                // Symbolfarbe auf der hellen Karte wäre sie kaum zu
+                // sehen. Die Auswahl zeigt zusätzlich der Lime-Rahmen
+                // unten.
                 Image(systemName: service.category.symbolName)
                     .font(.title3)
-                    .foregroundStyle(isSelected ? Theme.accent : Theme.textSecondary)
+                    .foregroundStyle(isSelected ? Theme.textPrimary : Theme.textSecondary)
                     .frame(width: 32)
 
                 VStack(alignment: .leading, spacing: 3) {
@@ -56,7 +61,14 @@ private struct ServiceCard: View {
                     .fontWeight(.semibold)
             }
             .padding(16)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
+            // Die gewählte Leistung liegt in angedeutetem Lime, dazu der
+            // volle Lime-Rahmen. Auf dem dunklen Grund reichte der Rahmen
+            // allein — auf hellem Grau ist Lime gegen Grau zu schwach,
+            // die Auswahl wäre kaum zu erkennen.
+            .background(
+                isSelected ? Theme.accentSoft : Theme.surface,
+                in: RoundedRectangle(cornerRadius: 14)
+            )
             .overlay {
                 RoundedRectangle(cornerRadius: 14)
                     .strokeBorder(

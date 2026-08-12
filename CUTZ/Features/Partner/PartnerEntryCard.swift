@@ -258,5 +258,5 @@ struct PartnerEntryCard: View {
         }
     }
     .padding()
-    .preferredColorScheme(.dark)
+    .preferredColorScheme(.light)
 }

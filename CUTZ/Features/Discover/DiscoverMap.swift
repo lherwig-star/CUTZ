@@ -68,8 +68,8 @@ struct DiscoverMap: View {
             //
             // Er muss trotzdem dastehen, damit MapKit den Standort
             // weiterhin verfolgt und der Zielen-Knopf funktioniert.
-            // Sichtbar gezeichnet wird der Punkt aber außerhalb der
-            // Karte — sonst würde ihn der Graustufenfilter erwischen.
+            // Sichtbar gezeichnet wird der Punkt außerhalb der Karte —
+            // siehe `userDot`.
             UserAnnotation { _ in
                 EmptyView()
             }
@@ -92,51 +92,41 @@ struct DiscoverMap: View {
                 }
             }
         }
-        // ── Der Schwarz-Weiß-Look ───────────────────────────
+        // ── Die stille Karte ────────────────────────────────
         //
         // MapKit lässt kein eigenes Farbschema zu (anders als etwa Google
-        // Maps mit seinen Style-Dateien). Apples Dunkelmodus allein ist
-        // aber noch bunt: grüne Parks, blaues Wasser, gelbe Straßen und
-        // vor allem die farbigen Symbole für Supermärkte, Kinos, Bahnhöfe.
-        //
-        // Zwei Schritte führen trotzdem zum Ziel:
+        // Maps mit seinen Style-Dateien). Zwei Dinge sind uns möglich:
         //
         //  1. `pointsOfInterest: .excludingAll` blendet sämtliche fremden
-        //     Symbole aus. Das ist der größere Effekt — übrig bleibt eine
-        //     reine Stadtkarte, auf der unsere eigenen Pins die einzigen
-        //     Marken sind.
-        //  2. `.grayscale(1)` zieht der restlichen Karte die Farbe. Wichtig:
-        //     Der Effekt liegt NUR auf der Karte, nicht auf den Pins —
-        //     deshalb steht er hier und nicht weiter außen.
+        //     Symbole aus — die farbigen Marken für Supermärkte, Kinos,
+        //     Bahnhöfe. Das ist der größere Effekt: Übrig bleibt eine
+        //     reine Stadtkarte, auf der unsere Pins die einzigen Marken
+        //     sind. Apples helle Karte ist darunter fast farblos, ein
+        //     warmes Weiß mit grauen Straßen — nah am Entwurf.
+        //  2. `elevation: .flat` schaltet das 3D-Gelände ab; es kostet
+        //     Rechenzeit und ist bei einer Stadtkarte nicht zu sehen.
         //
-        // `elevation: .flat` schaltet zusätzlich das 3D-Gelände ab; es
-        // kostet Rechenzeit und ist bei einer Stadtkarte ohnehin nicht zu
-        // sehen.
+        // ── Warum hier KEIN `.grayscale(1)` mehr steht ────────
+        //
+        // Im dunklen Auftritt lag hier ein Graustufenfilter, dazu Kontrast
+        // und abgesenkte Helligkeit. Der Filter trifft aber alles
+        // innerhalb der Karte — auch unsere Pins. Solange die schwarz und
+        // cremeweiß waren, fiel das nicht auf.
+        //
+        // Nach dem Entwurf ist der ausgewählte Pin Lime. Entsättigt wird
+        // daraus ein helles Grau, und damit wäre auf der hellen Karte
+        // überhaupt nicht mehr zu sehen, welcher Laden gewählt ist. Genau
+        // das Gegenteil des Entwurfs.
+        //
+        // Gegenrechnen geht nicht: Ein innen hochgedrehter Sättigungswert
+        // läuft in die Begrenzung und kommt als blasses Graugrün heraus.
+        // Ausprobiert und verworfen — dasselbe Problem hatte vorher schon
+        // der blaue Standortpunkt.
+        //
+        // Der Preis: Parks bleiben blassgrün, die Fulda blassblau. Das ist
+        // der einzige Unterschied zum Entwurf, der sich nicht auflösen
+        // lässt, ohne die Pins aus der Karte herauszulösen.
         .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
-        // Vollständig entsättigt — die Karte wird echt schwarz-weiß.
-        //
-        // Der Filter trifft alles INNERHALB der Karte, also auch die
-        // Pins. Das ist hier erwünscht: Die Pins sind ohnehin schwarz-
-        // weiß. Nur der Standortpunkt soll blau bleiben, und der liegt
-        // deshalb als Überlagerung darüber statt in der Karte.
-        //
-        // Nebenbei ausprobiert und verworfen: Sättigung wirkt zwar
-        // multiplikativ, ein innen hochgedrehter Wert lässt sich also
-        // theoretisch gegen den äußeren rechnen. In der Praxis geht das
-        // nicht — Blau ist bereits voll gesättigt und hat nach oben
-        // keinen Spielraum, der Boost verpufft und der Punkt bleibt blass.
-        .grayscale(1)
-        // Etwas Kontrast, damit die Karte nach dem Entsättigen nicht flau
-        // wirkt — aber bewusst zurückhaltend.
-        //
-        // Ein erster Versuch mit deutlich mehr Kontrast und abgesenkter
-        // Helligkeit ließ die Karte fast vollständig schwarz werden.
-        // Das sah zwar edel aus, aber Straßen, Flüsse und Stadtviertel
-        // waren kaum noch auseinanderzuhalten — und eine Karte, auf der
-        // man sich nicht mehr orientieren kann, hat ihren Zweck verfehlt.
-        // Die Werte hier lassen die Struktur der Stadt sichtbar.
-        .contrast(1.25)
-        .brightness(-0.03)
         .mapControls {
             MapUserLocationButton()
         }
@@ -180,7 +170,10 @@ struct DiscoverMap: View {
         }
         .background(Theme.divider)
         .clipShape(RoundedRectangle(cornerRadius: 12))
-        .shadow(color: .black.opacity(0.4), radius: 6, y: 2)
+        // Auf hellem Grund reicht ein Hauch Schatten. Der frühere Wert
+        // (0.4) stammt vom dunklen Auftritt — auf Weiß sähe das aus wie
+        // ein Schmutzrand um den Knopf.
+        .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
         .padding(.trailing, 12)
     }
 
@@ -194,7 +187,10 @@ struct DiscoverMap: View {
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Theme.textPrimary)
                 .frame(width: 42, height: 42)
-                .background(Theme.surfaceElevated)
+                // `floating`, nicht `surfaceElevated`: Der Knopf liegt auf
+                // der hellgrauen Karte und muss weiß sein, um sich davon
+                // abzuheben — so wie im Entwurf.
+                .background(Theme.floating)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
@@ -227,10 +223,11 @@ struct DiscoverMap: View {
 
     /// Der blaue Standortpunkt — über der Karte statt darin.
     ///
-    /// Das ist der ganze Trick: Die Farbfilter liegen auf der Karte.
-    /// Was als `.overlay` darüberkommt, wird davon nicht mehr erfasst
-    /// und behält seine Farbe. Deshalb ist der Punkt blau, während die
-    /// Karte darunter schwarz-weiß bleibt.
+    /// Ursprünglich lag er hier, weil der Graustufenfilter auf der Karte
+    /// ihn sonst grau gefärbt hätte. Den Filter gibt es nicht mehr (siehe
+    /// `mapContent`), der eigene Punkt bleibt aber: So steht seine Farbe
+    /// als eine Zeile in `Theme` statt als Apple-Vorgabe, die sich mit
+    /// jeder iOS-Version ändern kann.
     ///
     /// Der Preis dafür: Die Bildschirmposition muss selbst ausgerechnet
     /// werden (`proxy.convert`), und das passiert nur, wenn SwiftUI die
@@ -270,33 +267,44 @@ private struct MapPin: View {
 
     var body: some View {
         ZStack {
+            // Schwarze Nadel, der ausgewählte Laden in Lime — genau wie
+            // im Entwurf. Das Zeichen darin wechselt mit: auf Schwarz
+            // weiß, auf Lime dunkel.
             PinShape()
-                .fill(isSelected ? Theme.accent : Theme.pinBody)
+                .fill(isSelected ? Theme.accent : Theme.strong)
 
             // Das Zeichen sitzt im runden Kopf, nicht in der Mitte der
             // Gesamtform — sonst rutschte es in die Spitze.
             CutzMark()
-                .fill(isSelected ? Theme.accentForeground : Theme.textPrimary)
+                .fill(isSelected ? Theme.accentForeground : Theme.strongForeground)
                 .frame(width: width * 0.58, height: width * 0.40)
                 .offset(y: -width * 0.14)
         }
         .frame(width: width, height: width * 1.32)
-        .shadow(color: .black.opacity(0.55), radius: 3, y: 2)
+        .shadow(color: .black.opacity(0.18), radius: 3, y: 2)
+        // Der weiche Lime-Schein um die ausgewählte Nadel. Auf der hellen
+        // Karte trägt die Farbe allein nicht genug — im Entwurf leuchtet
+        // der gewählte Pin, und genau das macht ihn auffindbar.
+        .background {
+            if isSelected {
+                Circle()
+                    .fill(Theme.accent.opacity(0.45))
+                    .frame(width: width * 1.5, height: width * 1.5)
+                    .blur(radius: 10)
+            }
+        }
         .scaleEffect(isSelected ? 1.15 : 1.0)
     }
 }
 
 /// Der eigene Standort — Apples blauer Punkt, selbst gezeichnet.
 ///
-/// Warum nachgebaut statt `UserAnnotation()` ohne Inhalt zu nehmen?
-/// Weil Apples Punkt vom Farbfilter der Karte erfasst wird und grau
-/// herauskommt. Ein eigener Punkt lässt sich dagegen mit
-/// `DiscoverMap.colorBoost` gegenrechnen und behält sein Blau.
+/// Das Blau ist das eine Blau der App (`Theme.userLocation`) und
+/// ausdrücklich nicht die Akzentfarbe: Ein blauer Punkt heißt auf jeder
+/// Landkarte „hier bin ich", in Lime hielte man ihn für einen Laden.
 private struct UserLocationDot: View {
 
-    /// Dasselbe Blau wie das Prüfsiegel — und dasselbe, das iOS für
-    /// den Standort verwendet.
-    private let blue = Theme.verified
+    private let blue = Theme.userLocation
 
     var body: some View {
         ZStack {
@@ -307,11 +315,11 @@ private struct UserLocationDot: View {
                 .blur(radius: 6)
 
             // Weißer Ring als Absetzung zur Karte — ohne ihn geht der
-            // Punkt auf dunklen Flächen unter.
+            // Punkt über dunklen Flächen der Karte unter.
             Circle()
                 .fill(.white)
                 .frame(width: 20, height: 20)
-                .shadow(color: .black.opacity(0.35), radius: 3, y: 1)
+                .shadow(color: .black.opacity(0.25), radius: 3, y: 1)
 
             Circle()
                 .fill(blue)

@@ -108,7 +108,11 @@ private struct PartnerOpeningHourEditor: View {
         NavigationStack {
             Form {
                 Section {
+                    // Eingeschaltet heißt Lime — dieselbe Regel wie beim
+                    // „Sofort"-Knopf und im Filter. Ohne die Zeile wäre
+                    // der Schalter schwarz (die Vorgabe aus `CutzApp`).
                     Toggle("Geöffnet", isOn: $isOpen)
+                        .tint(Theme.accent)
                 }
 
                 if isOpen {
